@@ -1,0 +1,4 @@
+# Paths left out of the public export (scripts/export_public.sh). One path or folder per line; the full history and these
+# files stay in the private repository. Owner decision 2026-12-05 (release review item 4).
+KAHUOLA_DRIVE_PHASE0.md
+PHASE1_PLAN.md

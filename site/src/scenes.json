@@ -1,0 +1,73 @@
+{
+  "_note": "Scenes of the replay site. Each scene is one recording (or, for the gallery, one recording per category) of a run on the QNX target. Label texts: {D} = a date, filled in at build time from the recording.",
+  "scenes": [
+    {
+      "id": "us", "recordings": ["us"], "lang": "en", "data": "event",
+      "title": {"en": "Chelan Hills Fire, Washington (real past event)", "fr": "Incendie de Chelan Hills, Washington (événement passé réel)", "es": "Incendio de Chelan Hills, Washington (evento pasado real)"},
+      "what": {"en": "A drive on US-97 past a real wildfire: quiet start, then ADVISORY, WATCH, WARNING and EVACUATE, and the way back.",
+               "fr": "Un trajet sur la US-97 près d'un incendie réel : départ calme, puis AVIS, VIGILANCE, AVERTISSEMENT et ÉVACUATION, puis le retour.",
+               "es": "Un trayecto por la US-97 junto a un incendio real: inicio tranquilo, luego AVISO, VIGILANCIA, ADVERTENCIA y EVACUACIÓN, y el regreso."},
+      "event": {"en": "the Chelan Hills Fire, Washington, 4 July 2026", "fr": "l'incendie de Chelan Hills, Washington, 4 juillet 2026", "es": "el incendio de Chelan Hills, Washington, 4 de julio de 2026"}
+    },
+    {
+      "id": "ca", "recordings": ["ca"], "lang": "fr", "data": "recorded",
+      "title": {"en": "Canada, Vancouver to Kamloops (French screen)", "fr": "Canada, de Vancouver à Kamloops (écran en français)", "es": "Canadá, de Vancouver a Kamloops (pantalla en francés)"},
+      "what": {"en": "Highway 1/5 in British Columbia with the screen in French: ADVISORY, WATCH and WARNING from Canadian and US sources.",
+               "fr": "Autoroutes 1/5 en Colombie-Britannique, écran en français : AVIS, VIGILANCE et AVERTISSEMENT à partir de sources canadiennes et américaines.",
+               "es": "Autopistas 1/5 en Columbia Británica, pantalla en francés: AVISO, VIGILANCIA y ADVERTENCIA de fuentes canadienses y estadounidenses."}
+    },
+    {
+      "id": "gallery", "recordings": "gallery", "lang": "en", "data": "synthetic",
+      "title": {"en": "Hazard category gallery (synthetic alerts)", "fr": "Galerie des catégories de danger (alertes synthétiques)", "es": "Galería de categorías de peligro (alertas sintéticas)"},
+      "what": {"en": "One category at a time: tornado, evacuation, wildfire, flood, winter, air quality, tsunami and more. Each level and route choice is computed on the target.",
+               "fr": "Une catégorie à la fois : tornade, évacuation, incendie, inondation, hiver, qualité de l'air, tsunami et plus. Chaque niveau et choix d'itinéraire est calculé sur la cible.",
+               "es": "Una categoría a la vez: tornado, evacuación, incendio, inundación, invierno, calidad del aire, tsunami y más. Cada nivel y elección de ruta se calcula en el objetivo."}
+    },
+    {
+      "id": "resilience", "recordings": ["resilience"], "lang": "en", "data": "recorded",
+      "title": {"en": "Resilience: internet cut, riskd killed", "fr": "Résilience : internet coupé, riskd arrêté", "es": "Resiliencia: internet cortado, riskd detenido"},
+      "what": {"en": "On the Canada drive: the target's internet link is cut, a WARNING still arrives from the cache, riskd is killed and restarted by the supervisor, then the link comes back.",
+               "fr": "Sur le trajet canadien : le lien internet de la cible est coupé, un AVERTISSEMENT arrive quand même depuis le cache, riskd est arrêté puis relancé par le superviseur, puis le lien revient.",
+               "es": "En el trayecto canadiense: se corta el enlace a internet del objetivo, aun así llega una ADVERTENCIA desde la caché, riskd se detiene y el supervisor lo reinicia, y luego vuelve el enlace."},
+      "extra": {"en": "During the run the target's internet link was cut and the riskd service was killed on purpose.",
+                "fr": "Pendant l'exécution, le lien internet de la cible a été coupé et le service riskd arrêté volontairement.",
+                "es": "Durante la ejecución se cortó a propósito el enlace a internet del objetivo y se detuvo el servicio riskd."}
+    }
+  ],
+  "labels": {
+    "rec": {"en": "Recording of a run on QNX 8.0 in QEMU ({D}), replayed in your browser by the real HMI page.",
+            "fr": "Enregistrement d'une exécution sur QNX 8.0 dans QEMU ({D}), rejoué dans votre navigateur par la vraie page de l'écran.",
+            "es": "Grabación de una ejecución en QNX 8.0 en QEMU ({D}), reproducida en su navegador por la página real de la pantalla."},
+    "event": {"en": "Hazard data: real, from the sources' public archives for {E}.",
+              "fr": "Données de danger : réelles, issues des archives publiques des sources pour {E}.",
+              "es": "Datos de peligro: reales, de los archivos públicos de las fuentes para {E}."},
+    "recorded": {"en": "Hazard data: real, recorded from public sources on {D}.",
+                 "fr": "Données de danger : réelles, enregistrées auprès de sources publiques le {D}.",
+                 "es": "Datos de peligro: reales, registrados de fuentes públicas el {D}."},
+    "synthetic": {"en": "Hazard data: synthetic. Made-up alerts that show each hazard category; not real events (dated {D}).",
+                  "fr": "Données de danger : synthétiques. Alertes inventées pour montrer chaque catégorie ; pas des événements réels (datées du {D}).",
+                  "es": "Datos de peligro: sintéticos. Alertas inventadas para mostrar cada categoría; no son eventos reales (fechadas el {D})."},
+    "syntheticNote": {"en": "On these screens the data line reads “synthetic” and alerts are named “Synthetic alert”: the HMI only has wording for real data, so the replay replaces those two texts.",
+                      "fr": "Sur ces écrans, la ligne de données indique « synthétique » et les alertes sont nommées « Alerte synthétique » : l'écran n'a de libellés que pour des données réelles, la relecture remplace donc ces deux textes.",
+                      "es": "En estas pantallas la línea de datos dice «sintéticos» y las alertas se llaman «Alerta sintética»: la pantalla solo tiene textos para datos reales, así que la reproducción sustituye esos dos textos."},
+    "drive": {"en": "Vehicle drive: simulated.", "fr": "Trajet du véhicule : simulé.", "es": "Trayecto del vehículo: simulado."},
+    "proto": {"en": "Prototype: not for real driving decisions.", "fr": "Prototype : ne pas utiliser pour de vraies décisions de conduite.", "es": "Prototipo: no apto para decisiones de conducción reales."},
+    "syntheticAlert": {"en": "Synthetic alert", "fr": "Alerte synthétique", "es": "Alerta sintética"},
+    "syntheticShort": {"en": "Synthetic data · simulated drive", "fr": "Données synthétiques · trajet simulé", "es": "Datos sintéticos · trayecto simulado"},
+    "syntheticLine": {"en": "Hazard data is synthetic (made-up alerts for this gallery, not real events). The vehicle drive is simulated.",
+                      "fr": "Données de danger synthétiques (alertes inventées pour cette galerie, pas des événements réels). Le trajet du véhicule est simulé.",
+                      "es": "Datos de peligro sintéticos (alertas inventadas para esta galería, no son eventos reales). El trayecto del vehículo es simulado."}
+  },
+  "categories": {
+    "tornado": {"en": "Tornado", "fr": "Tornade", "es": "Tornado"},
+    "evacuation": {"en": "Evacuation", "fr": "Évacuation", "es": "Evacuación"},
+    "wildfire": {"en": "Wildfire", "fr": "Incendie", "es": "Incendio"},
+    "civil": {"en": "Civil danger", "fr": "Danger civil", "es": "Peligro civil"},
+    "flood": {"en": "Flood", "fr": "Inondation", "es": "Inundación"},
+    "other": {"en": "Other alert", "fr": "Autre alerte", "es": "Otra alerta"},
+    "winter": {"en": "Winter weather", "fr": "Temps hivernal", "es": "Tiempo invernal"},
+    "air_quality": {"en": "Air quality", "fr": "Qualité de l'air", "es": "Calidad del aire"},
+    "tsunami": {"en": "Tsunami", "fr": "Tsunami", "es": "Tsunami"},
+    "none": {"en": "No hazard (quiet screen)", "fr": "Aucun danger (écran calme)", "es": "Sin peligro (pantalla tranquila)"}
+  }
+}

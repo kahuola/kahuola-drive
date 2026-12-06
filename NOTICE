@@ -1,0 +1,43 @@
+Kahu Ola Drive (prototype)
+Copyright 2026 Kahu Ola Team
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The licence covers the code and documents written for
+this project. The third-party items listed below keep their own licences.
+
+NO QNX SOFTWARE IS INCLUDED
+This repository contains no QNX software: no binaries, libraries, headers, SDP files or target image files.
+Building and running the target code requires QNX SDP 8.0 and the QNX 8.0 Quick Start image, which must be obtained
+separately from BlackBerry QNX under their own licence terms (for example the QNX Everywhere non-commercial licence).
+QNX is a trademark of BlackBerry Limited; this project is not affiliated with or endorsed by BlackBerry.
+
+THIRD-PARTY ITEMS INCLUDED IN THIS REPOSITORY
+
+Fonts (target/web/fonts/)
+  Barlow and Barlow Semi Condensed (woff2 subsets)
+  Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+  SIL Open Font License, Version 1.1 - full text in target/web/fonts/OFL.txt
+
+Basemap (target/web/data/basemap.json)
+  Derived from Natural Earth (naturalearthdata.com) - public domain
+
+Road geometry (target/routes/wa-us97-chelan.csv)
+  USDOT Bureau of Transportation Statistics, NTAD North American Roads - public domain
+  The other route and GPS files are approximate waypoints made for this project.
+
+Recorded hazard data (worker/fixtures/, target/tests/data/, target/web/mock/, spikes/G/)
+  Copies of public data as published by the sources below, recorded for repeatable tests and demos:
+  - NASA FIRMS (VIIRS NOAA-20/21, GOES via FIRMS) - NASA open data
+  - NOAA / National Weather Service (api.weather.gov) - US government work, public domain
+  - NOAA NESDIS Hazard Mapping System (smoke) - US government work, public domain
+  - AirNow / US EPA - US government data; AirNow data are preliminary and not fully verified
+  - National Interagency Fire Center: WFIGS perimeters, incident locations from IRWIN - US government data, no warranty
+  - Environment and Climate Change Canada, MSC GeoMet (alerts, AQHI) - Open Government Licence - Canada
+  - Natural Resources Canada, CWFIS (fire perimeters) - Open Government Licence - Canada
+  - BC Wildfire Service, Fire Locations - Current - Open Government Licence - British Columbia
+  Required statements:
+    Contains information licensed under the Open Government Licence - Canada.
+    Contains information licensed under the Open Government Licence - British Columbia.
+    Data Source: Environment and Climate Change Canada
+
+No third-party JavaScript libraries are bundled. The Worker's development dependency (wrangler) is installed from npm
+and is not part of this repository.

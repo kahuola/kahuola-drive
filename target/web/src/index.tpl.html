@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kahu Ola Drive</title>
+<style>/*@@FONTS@@*/
+/*@@CSS@@*/</style></head>
+<body>
+<div id="screen">
+  <!-- MOCK infotainment background (demo only, not part of the product) -->
+  <div class="mock" id="mock">
+    <div id="bgmap"></div>
+    <div id="rail" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H5v-9"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2 4 21l8-5 8 5z"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="8" cy="17" r="3"/><circle cx="18" cy="15" r="3"/><path d="M11 17V5l10-2v12"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+    </div>
+    <div class="mcard" id="navcard"><div class="sub" id="navsub">Navigation</div><div class="big" id="navbig">Continue</div><div class="sub" id="navroute"></div></div>
+    <div class="mcard" id="mediacard"><div class="sub" id="mnow">Now playing</div><div id="mmedia">Local radio · Morning show</div>
+      <div class="tag" id="mtag">Infotainment mock (demo) · Basemap: Natural Earth</div></div>
+  </div>
+  <div id="frame"></div>
+  <div id="overlay" data-mode="grey"></div>
+  <div id="startup"></div>
+
+  <!-- Detail view: the former dashboard, opened from an alert -->
+  <div id="detail">
+    <header><button id="back">Back</button><span class="brand">Kahu Ola Drive</span><span id="conn">…</span><span class="sp"></span><span id="data"></span><span class="langs"><button id="covbtn">What we monitor</button></span>
+      <span class="langs"><button data-l="en">EN</button> <button data-l="fr">FR</button> <button data-l="es">ES</button></span></header>
+    <div id="map"></div>
+    <div id="coverage"></div>
+    <div id="side">
+      <div id="eventd"></div>
+      <div id="banner"><div><span class="lvl" id="lvl">—</span><span class="lk" id="lk"></span></div><div class="msg" id="msg"></div><div class="why" id="why"></div></div>
+      <div id="unavail">HAZARD DATA UNAVAILABLE<small id="unavailWhy"></small></div>
+      <div id="stale"></div>
+      <div id="degraded"></div>
+      <div class="card"><h3 id="hRoute">Route</h3><div id="route"></div></div>
+      <div class="card"><h3 id="hHz">Nearby hazards</h3><div id="hz"></div></div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0"><h3 id="hLog">Alerts</h3><div id="log"></div></div>
+    </div>
+    <footer><span class="proto" id="proto"></span><span class="official" id="official">Official evacuation orders take priority over this display</span><span>Natural Earth · NASA FIRMS · NOAA · AirNow · ECCC · NRCan</span></footer>
+    <div id="lost"></div>
+  </div>
+  <button id="sound" title="Tap to enable alert sound" aria-label="Tap to enable alert sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</div>
+<script type="application/json" id="hmi-data">/*@@DATA@@*/</script>
+<script>/*@@JS@@*/</script>
+</body></html>

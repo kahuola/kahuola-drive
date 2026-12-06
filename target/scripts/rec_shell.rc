@@ -1,0 +1,6 @@
+# Neutral shell for screen recording (docs/VIDEO_SHOT_LIST.md, "Privacy before recording"): started by
+# `target/scripts/demo.sh rec-shell`. No user name, machine name or path in the prompt or the window title, and no
+# earlier history (HISTFILE=/dev/null, so the up arrow shows only this session's commands).
+PS1='demo $ '
+PROMPT_COMMAND='printf "\033]0;Kahu Ola Drive\007"'
+demo() { target/scripts/demo.sh "$@"; }

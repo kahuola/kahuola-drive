@@ -1,0 +1,11 @@
+# Demo route (public highway waypoints, approximate): US-93 Kalispell -> Whitefish -> Olney -> Stryker (MT)
+# lat,lon — synthetic test route, not a real trip. Stays inside tile -115_48 (recorded fixture tile).
+48.1958,-114.3129
+48.3000,-114.3200
+48.4106,-114.3375
+48.4400,-114.4000
+48.4700,-114.4700
+48.5100,-114.5300
+48.5455,-114.5850
+48.6200,-114.6300
+48.6866,-114.6600

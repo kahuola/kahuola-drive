@@ -1,0 +1,14 @@
+# Kahu Ola Drive replay site: static files only (no Worker code, no bindings, no logs).
+# Deploy (from the repository root, after the dashboard steps in site/README.md):
+#   python3 -I site/tools/build_site.py && (cd worker && npx wrangler deploy -c ../site/wrangler.toml)
+name = "kahuola-drive-demo"
+compatibility_date = "2026-12-01"
+workers_dev = false          # no *.workers.dev address: the site is only served at the custom domain below
+preview_urls = false
+routes = [{ pattern = "demo.kahuola.org", custom_domain = true }]
+
+[assets]
+directory = "./public"       # built by site/tools/build_site.py; _headers sets the Content-Security-Policy
+
+[observability]
+enabled = false

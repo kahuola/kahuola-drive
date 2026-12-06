@@ -1,0 +1,250 @@
+{
+  "id": "us-wa-chelan-hills-2026-07-04",
+  "label": "Chelan Hills Fire, Douglas County, WA (US-97), 4 July 2026",
+  "asOf": "2026-07-05T04:30:00.000Z",
+  "tz": "America/Los_Angeles",
+  "recordedOn": "2026-12-04T07:35:47.072Z",
+  "extendedOn": "2026-12-04T17:08:56.220Z",
+  "extended_files": 6,
+  "note": "Real hazard data from public archives, for asOf; nothing after asOf. URLs sanitised; no keys, no vehicle data. The drive is simulated.",
+  "tiles": "-122_46,-121_46,-120_46,-119_46,-122_47,-121_47,-120_47,-119_47,-122_48,-121_48,-120_48,-119_48,-123_46,-123_47,-123_48",
+  "features": 172,
+  "by_kind": {
+    "fire": 126,
+    "smoke": 7,
+    "fire_perimeter": 12,
+    "aqi": 27
+  },
+  "by_source": {
+    "firms": 126,
+    "hms": 7,
+    "wfigs": 12,
+    "airnow": 27
+  },
+  "sources": {
+    "nws": "skipped",
+    "firms": "ok",
+    "hms": "ok",
+    "airnow": "ok",
+    "wfigs": "ok",
+    "nifc": "skipped",
+    "eccc": "skipped",
+    "cwfis": "skipped",
+    "aqhi": "skipped",
+    "bcws": "skipped"
+  },
+  "not_recorded": {
+    "nws": "NWS alerts are not in this recording: api.weather.gov keeps only recent alerts, and the terms of the Iowa State (IEM) archive are unclear",
+    "nifc": "Incident reports are not in this recording (the reported-fire source was added after it was recorded)",
+    "bcws": "Canada only",
+    "eccc": "Canada only",
+    "cwfis": "Canada only",
+    "aqhi": "Canada only"
+  },
+  "files": [
+    {
+      "url": "https://files.airnowtech.org/airnow/2026/20260704/reportingarea.dat",
+      "file": "data/9a7f4054ecba5a5102d6a029fb75b498.bin",
+      "bytes": 2427017,
+      "sha256": "7c0c08e7ab6c2077c0ca6b8bb489811d029648f07621a45792525b46e8a225d6"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-119,46,-118,47/2/2026-07-04",
+      "file": "data/21a3aaa171c281b24a8b56cb5e9f510e.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-119,47,-118,48/2/2026-07-04",
+      "file": "data/391934d59b377dc996b4243be85312d6.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-119,48,-118,49/2/2026-07-04",
+      "file": "data/fe9d202aad2249a47b1eb8f2bd5fc162.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-120,46,-119,47/2/2026-07-04",
+      "file": "data/754892a2a7c7bfe49ddbc84c7495dc0f.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-120,47,-119,48/2/2026-07-04",
+      "file": "data/66a29b0b29c629a81bba03afc398c090.bin",
+      "bytes": 8280,
+      "sha256": "577ca7cd556c56900ffab856dea8e0a4b85e8bc7b23235f989a46a0597397538"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-120,48,-119,49/2/2026-07-04",
+      "file": "data/d22b30208ccfc2870bf33c52b5f8958d.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-121,46,-120,47/2/2026-07-04",
+      "file": "data/f9f514fc581132c7c248b13901a60ad0.bin",
+      "bytes": 624,
+      "sha256": "22678f8f13ed49c22c12afe4ab9be55d5a12b4cf6733e019066062f89ba0f204"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-121,47,-120,48/2/2026-07-04",
+      "file": "data/20048d8f3d9e91c4471a6115400343fa.bin",
+      "bytes": 1285,
+      "sha256": "12cb2d37fa35f6efc7b9f35dedeb4fdcb1f5e24bb9463f165945a0c55cbce0b0"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-121,48,-120,49/2/2026-07-04",
+      "file": "data/ae80f052e7bd290a7d8f58b4dfe52eca.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-122,46,-121,47/2/2026-07-04",
+      "file": "data/244cfcf4a8222d35ab8b4faf239d82ae.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-122,47,-121,48/2/2026-07-04",
+      "file": "data/1796fd3164dc0b5d56a329673cd1fb45.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-122,48,-121,49/2/2026-07-04",
+      "file": "data/e7e0c967a36b283b1d4e850b3190e875.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-123,46,-122,47/2/2026-07-04",
+      "file": "data/29dd50ad43959ed8a34505dd5189ca5e.bin",
+      "bytes": 621,
+      "sha256": "e57fd9753355d943cb1b6d35e933c056100914385f47d375457aa2f92437809f"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-123,47,-122,48/2/2026-07-04",
+      "file": "data/8b6e027babd11756a09acb47723c435a.bin",
+      "bytes": 376,
+      "sha256": "b3af692e6e4f4922a7a20f79b340be81c270ece2173e8be1b7f1213fe632b277"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_SP/-123,48,-122,49/2/2026-07-04",
+      "file": "data/f219c86b05ad2d7a8f674ff5526840de.bin",
+      "bytes": 538,
+      "sha256": "f20beff17400f360d868ed3dc1bff0d63abc1ea69c5837944cedd330e86f9861"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-119,46,-118,47/2/2026-07-04",
+      "file": "data/a93a96823ec0de9f23d6563c9481abff.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-119,47,-118,48/2/2026-07-04",
+      "file": "data/b814bb1c910a481274b5dc7e6c63d858.bin",
+      "bytes": 1182,
+      "sha256": "f2fbaaa527018a933e9a6fffa720e16a6cfa35e3addb6a01ba1fd76b627b5d50"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-119,48,-118,49/2/2026-07-04",
+      "file": "data/f679c23a0844df34699e7ecd0e0361ab.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-120,46,-119,47/2/2026-07-04",
+      "file": "data/278d01f6b27b9f5787d8e98599a4133b.bin",
+      "bytes": 289,
+      "sha256": "ddf827bbd4b1bbd43442494c6114ce30240c26025e7f7d8cd57091fe46eee320"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-120,47,-119,48/2/2026-07-04",
+      "file": "data/52e5c8cdc1541078930e079fa4c02c0c.bin",
+      "bytes": 6940,
+      "sha256": "cc047ea11c142d1490f4fe4ae821fc2a2e6efc4280b58e9dfb4579a5d9f05d8d"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-120,48,-119,49/2/2026-07-04",
+      "file": "data/f4a3d2e05205653a9aed40a5f5947378.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-121,46,-120,47/2/2026-07-04",
+      "file": "data/b77bbed368616ba5fab0af30c7f3746b.bin",
+      "bytes": 1342,
+      "sha256": "e94b49e36b67a3f6713cef05cbd4b65c4c1150fc2828612b311fab9422570b17"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-121,47,-120,48/2/2026-07-04",
+      "file": "data/b5855697a50d9fa4dc3df395c7525925.bin",
+      "bytes": 937,
+      "sha256": "b33791ab89f8be85f2e14d0460eed5ae3362d956d7076fc0b57bdd7e12add071"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-121,48,-120,49/2/2026-07-04",
+      "file": "data/4a6b68f02dfe10789c4ca687b1a98fca.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-122,46,-121,47/2/2026-07-04",
+      "file": "data/cf0656ae6a78460ebfb57a0270ea289b.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-122,47,-121,48/2/2026-07-04",
+      "file": "data/2ba3351dddf4ce241787bd649fcc56a3.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-122,48,-121,49/2/2026-07-04",
+      "file": "data/b14cec280f64efa6809eb49da7cc7134.bin",
+      "bytes": 127,
+      "sha256": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-123,46,-122,47/2/2026-07-04",
+      "file": "data/abeae7a3b649ae096daebd437b03f095.bin",
+      "bytes": 765,
+      "sha256": "e5d5ad1909cb0fc23c789c628fcc8429e818ca144e56b2d2298e6c6c0e978753"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-123,47,-122,48/2/2026-07-04",
+      "file": "data/85562c91357e122b33f496be385a0ef4.bin",
+      "bytes": 868,
+      "sha256": "9e1fdd1a16eef24ea7a99e3e441a3709f3d62d9c9f197c2f1de876385ee00ce3"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_SP/-123,48,-122,49/2/2026-07-04",
+      "file": "data/9f1110481d7ff5acf06342f3e33e00d1.bin",
+      "bytes": 375,
+      "sha256": "43f41acb6a85da3bd692c4087ac20c41a17c25836f96979791769d0db1f649e0"
+    },
+    {
+      "url": "https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/KML/2026/07/hms_smoke20260704.kml",
+      "file": "data/0017240df45432d0b3b357d7bcbd6a54.bin",
+      "bytes": 286814,
+      "sha256": "7dac44cdda85b5b79f1b9cfd3fa47e5b61802f2d2d619de548fcc0c027bf9fde"
+    },
+    {
+      "url": "https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/KML/2026/07/hms_smoke20260705.kml",
+      "file": "data/aadd0f1b0f9f34619ae9cce49ee3ee43.bin",
+      "bytes": 539845,
+      "sha256": "c5b4cf2ec2c6638b9dfb4948489223364978fd1b526d47a4b5d60e5a966c376f"
+    },
+    {
+      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters_YearToDate/FeatureServer/0/query?where=attr_FireDiscoveryDateTime%20%3C%3D%20TIMESTAMP%20'2026-07-05%2004%3A30%3A00'%20AND%20poly_PolygonDateTime%20%3C%3D%20TIMESTAMP%20'2026-07-05%2004%3A30%3A00'%20AND%20(attr_ContainmentDateTime%20IS%20NULL%20OR%20attr_ContainmentDateTime%20%3E%20TIMESTAMP%20'2026-07-05%2004%3A30%3A00')%20AND%20(attr_ControlDateTime%20IS%20NULL%20OR%20attr_ControlDateTime%20%3E%20TIMESTAMP%20'2026-07-05%2004%3A30%3A00')%20AND%20(attr_FireOutDateTime%20IS%20NULL%20OR%20attr_FireOutDateTime%20%3E%20TIMESTAMP%20'2026-07-05%2004%3A30%3A00')&outFields=poly_IncidentName%2Cpoly_GISAcres%2Cpoly_DateCurrent%2Cpoly_PolygonDateTime%2Cattr_IncidentTypeCategory%2Cattr_PercentContained%2Cattr_FireDiscoveryDateTime%2Cattr_UniqueFireIdentifier%2Cattr_POOState%2CGlobalID&outSR=4326&geometryPrecision=4&maxAllowableOffset=0.0005&orderByFields=OBJECTID&resultRecordCount=2000&f=geojson",
+      "file": "data/9b661d78d3401be725df8225fbe3088b.bin",
+      "bytes": 533658,
+      "sha256": "c179656252312f9f4a37f0cafc0dd4178782a0c94eb34c8d046174a7412151e7"
+    }
+  ]
+}

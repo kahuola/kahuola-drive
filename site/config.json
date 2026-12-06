@@ -1,0 +1,9 @@
+{
+  "_note": "Links shown on the replay site. Empty = 'link added at submission'. live_worker_url: the only address the 'Try it live' page may call (our hazard Worker on our own domain; SETUP.md 7b). Fill in, then run: python3 -I site/tools/build_site.py",
+  "pitch": "Calm, honest hazard alerts for drivers in the US and Canada, from public data, on QNX 8.0.",
+  "repo_url": "https://github.com/kahuola/kahuola-drive",
+  "tutorial_url": "https://github.com/kahuola/kahuola-drive/blob/main/docs/TUTORIAL.md",
+  "devpost_url": "",
+  "video_url": "",
+  "live_worker_url": "https://hazards.kahuola.org"
+}

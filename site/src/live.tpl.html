@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Kahu Ola Drive: try it live (prototype)</title>
+<style>/*@@CSS@@*/</style></head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topline"><p class="kicker" data-t="kicker"></p>
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="es">ES</button></div></div>
+    <h1 data-t="title"></h1>
+    <nav class="links"><a href="../" data-t="back"></a></nav>
+    <div id="notice" class="notice" role="note">
+      <p class="n1" data-t="n1"></p>
+      <p data-t="n2"></p>
+      <p><span data-t="n3"></span> <a href="../" data-t="replay"></a> · <span id="repo"></span></p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="live">
+    <div class="pick">
+      <h2 data-t="pickTitle"></h2>
+      <p class="what" data-t="pickHow"></p>
+      <div id="overview" class="overview" role="button" tabindex="0" aria-describedby="pickHint"></div>
+      <p id="pickHint" class="fine" data-t="pickHint"></p>
+      <div class="row"><button id="geo" type="button" data-t="geo"></button><span id="geoMsg" class="fine" aria-live="polite"></span></div>
+      <div class="row presets" id="presets" role="group"></div>
+      <form id="coords" class="row coords" autocomplete="off">
+        <label><span data-t="lat"></span> <input id="lat" inputmode="decimal" size="9"></label>
+        <label><span data-t="lon"></span> <input id="lon" inputmode="decimal" size="9"></label>
+        <button type="submit" data-t="go"></button>
+      </form>
+      <p class="fine privacy" data-t="privacy"></p>
+    </div>
+    <div class="car">
+      <div class="screen"><iframe id="hmi" title="Car screen" loading="eager"></iframe><div id="placeholder" class="loading" data-t="choose"></div></div>
+      <div id="state" class="state" aria-live="polite"></div>
+      <div class="data">
+        <h2 data-t="dataTitle"></h2>
+        <dl id="data"></dl>
+        <div id="sources" class="sources"></div>
+        <div class="row"><button id="monitor" type="button" data-t="monitor"></button><span class="fine" data-t="monitorHint"></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="two">
+    <div><h2 data-t="howTitle"></h2><ul class="qnx" id="how"></ul></div>
+    <div><h2 data-t="limitsTitle"></h2><ul class="qnx" id="limits"></ul></div>
+  </section>
+</main>
+<footer class="wrap"><span data-t="footer"></span></footer>
+<script>window.KAHUOLA_LIVE_DATA = /*@@DATA@@*/;</script>
+<script>/*@@CORE@@*/</script>
+<script>/*@@ENGINE@@*/</script>
+<script>/*@@JS@@*/</script>
+</body></html>

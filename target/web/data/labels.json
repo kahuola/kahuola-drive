@@ -1,0 +1,7 @@
+{
+  "_note": "Town labels at the demo route waypoints (public place names, approximate positions from routes/*.csv).",
+  "montana-us93": [["Kalispell",48.1958,-114.3129],["Whitefish",48.4106,-114.3375],["Olney",48.5455,-114.5850],["Stryker",48.6866,-114.6600],["Eureka",48.8800,-115.0540],["Columbia Falls",48.3725,-114.1814]],
+  "bc-vancouver-kamloops": [["Hope",49.3830,-121.4420],["Merritt",50.1113,-120.7862],["Lytton",50.2300,-121.5800],["Cache Creek",50.8200,-121.3200]],
+  "i5-la-seattle": [["Sacramento",38.58,-121.49],["Redding",40.59,-122.39],["Eugene",44.05,-123.09],["Portland",45.52,-122.68]],
+  "wa-chelan": [["Skykomish",47.7119,-121.3594],["Leavenworth",47.5955,-120.6628],["Cashmere",47.5255,-120.4737],["Wenatchee",47.4235,-120.3103],["Orondo",47.6227,-120.2281],["Chelan",47.8410,-120.0165],["Chelan Falls",47.7983,-119.9881],["Pateros",48.0538,-119.9017]]
+}

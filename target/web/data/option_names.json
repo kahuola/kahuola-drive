@@ -1,0 +1,8 @@
+{
+  "_note": "Route option labels (routes/*.options) in EN/FR/ES, keyed '<planned route id>/<option id>'. EN must equal the options file (web/tests/routes.test.mjs). way_back: the option is the planned route driven back the other way (riskd direction \"reverse\" = the car is on it).",
+  "us93-north/return-kalispell": { "en": "Return south on US-93 to Kalispell", "fr": "Retour vers le sud par la US-93 jusqu'à Kalispell", "es": "Regrese al sur por la US-93 hasta Kalispell", "way_back": true },
+  "us93-north/north-eureka": { "en": "Continue north on US-93 towards Eureka", "fr": "Continuer vers le nord par la US-93 en direction d'Eureka", "es": "Continúe al norte por la US-93 hacia Eureka" },
+  "hwy5-coquihalla/hwy1-fraser-canyon": { "en": "Hwy 1 via Fraser Canyon (Hope - Lytton - Cache Creek - Kamloops)", "fr": "Route 1 par le canyon du Fraser (Hope - Lytton - Cache Creek - Kamloops)", "es": "Ruta 1 por el cañón del Fraser (Hope - Lytton - Cache Creek - Kamloops)" },
+  "hwy5-coquihalla/return-vancouver": { "en": "Return west to Vancouver", "fr": "Retour vers l'ouest jusqu'à Vancouver", "es": "Regrese al oeste hasta Vancouver", "way_back": true },
+  "us97-chelan/turn-back": { "en": "Turn back the way you came (US-97 south, then US-2 west)", "fr": "Faire demi-tour par le même chemin (US-97 vers le sud, puis US-2 vers l'ouest)", "es": "Dé la vuelta por el mismo camino (US-97 hacia el sur y luego US-2 hacia el oeste)", "way_back": true }
+}

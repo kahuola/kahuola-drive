@@ -1,0 +1,7 @@
+{
+  "_note": "Display names of the planned demo routes (used in 'Stay on …' and on the mock navigation card). back: the same road driven back the other way (mock navigation card on the way back). Public highway names.",
+  "us93-north": {"en": "US-93 north", "fr": "la US-93 vers le nord", "es": "la US-93 hacia el norte", "country": "US", "back": {"en": "US-93 south", "fr": "la US-93 vers le sud", "es": "la US-93 hacia el sur"}},
+  "hwy5-coquihalla": {"en": "Hwy 5 (Coquihalla) to Kamloops", "fr": "la route 5 (Coquihalla) vers Kamloops", "es": "la ruta 5 (Coquihalla) hacia Kamloops", "country": "CA", "back": {"en": "Hwy 5 (Coquihalla) back towards Vancouver", "fr": "la route 5 (Coquihalla) vers Vancouver", "es": "la ruta 5 (Coquihalla) de regreso hacia Vancouver"}},
+  "i5-north": {"en": "I-5 north", "fr": "l'I-5 vers le nord", "es": "la I-5 hacia el norte", "country": "US", "back": {"en": "I-5 south", "fr": "l'I-5 vers le sud", "es": "la I-5 hacia el sur"}},
+  "us97-chelan": {"en": "US-2 east, then US-97 north to Pateros", "fr": "la US-2 vers l'est, puis la US-97 vers le nord jusqu'à Pateros", "es": "la US-2 hacia el este y luego la US-97 hacia el norte hasta Pateros", "country": "US", "back": {"en": "US-97 south, then US-2 west", "fr": "la US-97 vers le sud, puis la US-2 vers l'ouest", "es": "la US-97 hacia el sur y luego la US-2 hacia el oeste"}}
+}

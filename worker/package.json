@@ -1,0 +1,16 @@
+{
+  "name": "kahuola-hazards-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kahu Ola Drive cloud adapters (US + Canada): public hazard data -> normalised GeoJSON tiles. Never receives vehicle location.",
+  "scripts": {
+    "dev": "bash scripts/dev.sh",
+    "test": "node --test test/*.test.mjs",
+    "record-fixtures": "node scripts/record-fixtures.mjs",
+    "check": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.163.0"
+  }
+}

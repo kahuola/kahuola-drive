@@ -1,0 +1,22 @@
+# Pre-computed evacuation options for routes/montana-us93.csv (tried in order after the current route).
+# "option <id> <label>" then lat,lon points. Each option covers the whole corridor so it can start near any position.
+option return-kalispell Return south on US-93 to Kalispell
+48.6866,-114.6600
+48.6200,-114.6300
+48.5455,-114.5850
+48.5100,-114.5300
+48.4700,-114.4700
+48.4400,-114.4000
+48.4106,-114.3375
+48.3000,-114.3200
+48.1958,-114.3129
+option north-eureka Continue north on US-93 towards Eureka
+48.4106,-114.3375
+48.4400,-114.4000
+48.4700,-114.4700
+48.5100,-114.5300
+48.5455,-114.5850
+48.6200,-114.6300
+48.6866,-114.6600
+48.7800,-114.8500
+48.8800,-115.0540

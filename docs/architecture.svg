@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <title>Kahu Ola Drive architecture (prototype)</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b4a56"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f6f8fa"/>
+  <text x="40" y="52" font-size="30" font-weight="700" fill="#10202b">Kahu Ola Drive — hazard alerts on QNX 8.0 (prototype)</text>
+  <text x="40" y="84" font-size="18" fill="#3b4a56">Hazard data: real public sources · Vehicle position: simulated GPS replay · Car screen: a browser</text>
+
+  <!-- Cloud -->
+  <rect x="40" y="120" width="300" height="330" rx="14" fill="#fff4e5" stroke="#d98a1c" stroke-width="2"/>
+  <text x="60" y="152" font-size="20" font-weight="700" fill="#7a4a06">Cloudflare Worker</text>
+  <text x="60" y="180" font-size="15" fill="#3b4a56">/v1/hazards?tile=…</text>
+  <text x="60" y="212" font-size="15" fill="#10202b">NWS · NASA FIRMS (VIIRS,</text>
+  <text x="60" y="232" font-size="15" fill="#10202b">  GOES provisional) · NOAA HMS</text>
+  <text x="60" y="252" font-size="15" fill="#10202b">AirNow · NIFC WFIGS + reports</text>
+  <text x="60" y="272" font-size="15" fill="#10202b">ECCC · CWFIS · AQHI · BCWS</text>
+  <text x="60" y="306" font-size="15" fill="#3b4a56">one schema, source status</text>
+  <text x="60" y="326" font-size="15" fill="#3b4a56">(ok / cached / partial / stale / error / skipped)</text>
+  <text x="60" y="360" font-size="15" fill="#3b4a56">KV cache per source / tile</text>
+  <text x="60" y="380" font-size="15" fill="#3b4a56">recordings: Dec 2 fixtures,</text>
+  <text x="60" y="400" font-size="15" fill="#3b4a56">Chelan Hills Fire (4 Jul 2026)</text>
+  <text x="60" y="432" font-size="14" fill="#7a4a06">sees tile names only — no position</text>
+
+  <!-- QNX box -->
+  <rect x="380" y="120" width="620" height="520" rx="14" fill="#e8f1fb" stroke="#2a62c4" stroke-width="2"/>
+  <text x="400" y="152" font-size="20" font-weight="700" fill="#173a78">QNX 8.0 target (QEMU)</text>
+
+  <g font-size="16">
+    <rect x="400" y="175" width="180" height="76" rx="10" fill="#fff" stroke="#2a62c4"/>
+    <text x="414" y="203" font-weight="700" fill="#10202b">hazardd</text>
+    <text x="414" y="225" fill="#3b4a56" font-size="14">libcurl HTTPS, tiles only</text>
+    <text x="414" y="243" fill="#3b4a56" font-size="14">disk cache</text>
+
+    <rect x="400" y="300" width="180" height="96" rx="10" fill="#fff" stroke="#2a62c4"/>
+    <text x="414" y="328" font-weight="700" fill="#10202b">riskd</text>
+    <text x="414" y="350" fill="#3b4a56" font-size="14">rules kahuola-rules/5</text>
+    <text x="414" y="368" fill="#3b4a56" font-size="14">route + evacuation option</text>
+    <text x="414" y="386" fill="#b3261e" font-size="14">simulated GPS replay</text>
+
+    <rect x="640" y="250" width="200" height="84" rx="10" fill="#fff7d6" stroke="#b08900" stroke-width="2"/>
+    <text x="654" y="280" font-weight="700" fill="#10202b">/dev/kahuola</text>
+    <text x="654" y="302" fill="#3b4a56" font-size="14">kahuolafs resource manager</text>
+    <text x="654" y="320" fill="#3b4a56" font-size="14">ionotify on every change</text>
+
+    <rect x="640" y="400" width="200" height="76" rx="10" fill="#fff" stroke="#2a62c4"/>
+    <text x="654" y="428" font-weight="700" fill="#10202b">alertd</text>
+    <text x="654" y="450" fill="#3b4a56" font-size="14">SCHED_FIFO, top of our priorities</text>
+    <text x="654" y="468" fill="#3b4a56" font-size="14">raise now, lower after a hold</text>
+
+    <rect x="880" y="250" width="100" height="84" rx="10" fill="#fff" stroke="#2a62c4"/>
+    <text x="892" y="280" font-weight="700" fill="#10202b">hmi-</text>
+    <text x="892" y="300" font-weight="700" fill="#10202b">bridge</text>
+    <text x="892" y="320" fill="#3b4a56" font-size="14">WebSocket</text>
+
+    <rect x="400" y="540" width="580" height="76" rx="10" fill="#eef7ee" stroke="#2f7d4f"/>
+    <text x="414" y="568" font-weight="700" fill="#10202b">ksupervisor</text>
+    <text x="414" y="590" fill="#3b4a56" font-size="14">start order · restart on crash or missed heartbeat · FAILED after repeated crashes</text>
+    <text x="414" y="608" fill="#3b4a56" font-size="14">backends: watchdog (ours) · plms (stub only)</text>
+  </g>
+
+  <!-- browser -->
+  <rect x="1040" y="200" width="210" height="300" rx="14" fill="#10202b"/>
+  <text x="1058" y="234" font-size="18" font-weight="700" fill="#fff">Car screen</text>
+  <text x="1058" y="256" font-size="14" fill="#c9d4dc">(browser, 1280×720)</text>
+  <rect x="1058" y="276" width="174" height="34" rx="17" fill="#2f7d4f"/><text x="1072" y="298" font-size="14" fill="#fff">No known hazard</text>
+  <rect x="1058" y="320" width="174" height="34" rx="6" fill="#f2b233"/><text x="1072" y="342" font-size="14" fill="#1a1300">WATCH card</text>
+  <rect x="1058" y="364" width="174" height="34" rx="6" fill="#f07c2a"/><text x="1072" y="386" font-size="14" fill="#1c0e00">WARNING panel</text>
+  <rect x="1058" y="408" width="174" height="34" rx="6" fill="#4a525c"/><text x="1072" y="430" font-size="14" fill="#fff">grey: cannot confirm</text>
+  <text x="1058" y="474" font-size="14" fill="#c9d4dc">EN · FR · ES</text>
+
+  <!-- arrows -->
+  <g stroke="#3b4a56" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M340 213 H398"/>
+    <path d="M490 251 V298"/>
+    <path d="M580 330 H638"/>
+    <path d="M580 205 Q620 205 640 262"/>
+    <path d="M740 334 V398"/>
+    <path d="M760 398 V336"/>
+    <path d="M840 292 H878"/>
+    <path d="M980 292 H1038"/>
+  </g>
+  <text x="344" y="204" font-size="13" fill="#3b4a56">bundle</text>
+  <text x="590" y="322" font-size="13" fill="#3b4a56">threat</text>
+  <text x="770" y="374" font-size="13" fill="#3b4a56">alert</text>
+  <text x="986" y="284" font-size="13" fill="#3b4a56">ws</text>
+  <text x="40" y="688" font-size="15" fill="#3b4a56">Prototype — not for real driving decisions. Official evacuation orders take priority. No QNX timing figures are published.</text>
+</svg>

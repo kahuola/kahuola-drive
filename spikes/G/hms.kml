@@ -1,0 +1,4319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+<name>HMS Smoke Mapping-20261130</name>
+<description><![CDATA[NOAA Hazard Mapping System multisatellite smoke mapping data.<br>  For product information please visit: <a href="https://www.ospo.noaa.gov/Products/land/hms.html#about">https://www.ospo.noaa.gov/Products/land/hms.html#about</a> ]]></description>
+ <Style id="Smoke_Light_hl">
+   <IconStyle>
+     <scale>1.3</scale>
+     <Icon>
+       <href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+     </Icon>
+     <hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+   </IconStyle>
+   <LineStyle>
+     <color>FFFFFFFF</color>
+     <width>1</width>
+   </LineStyle>
+   <PolyStyle>
+     <color>4400FF00</color>
+   </PolyStyle>
+ </Style>
+ <Style id="Smoke_Light">
+   <IconStyle>
+     <scale>1.1</scale>
+     <Icon>
+       <href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+     </Icon>
+     <hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+   </IconStyle>
+   <LineStyle>
+     <color>FFFFFFFF</color>
+     <width>1</width>
+   </LineStyle>
+   <PolyStyle>
+     <color>4400FF00</color>
+   </PolyStyle>
+ </Style>
+ <StyleMap id="Smoke_Light_style">
+   <Pair>
+     <key>normal</key>
+     <styleUrl>#Smoke_Light</styleUrl>
+   </Pair>
+   <Pair>
+     <key>highlight</key>
+     <styleUrl>#Smoke_Light_hl</styleUrl>
+   </Pair>
+ </StyleMap>
+ <Style id="Smoke_Medium_hl">
+   <IconStyle>
+     <scale>1.3</scale>
+     <Icon>
+       <href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+     </Icon>
+     <hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+   </IconStyle>
+   <LineStyle>
+     <color>FFFFFFFF</color>
+     <width>1</width>
+   </LineStyle>
+   <PolyStyle>
+     <color>4400FFFF</color>
+   </PolyStyle>
+ </Style>
+ <Style id="Smoke_Medium">
+   <IconStyle>
+     <scale>1.1</scale>
+     <Icon>
+       <href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+     </Icon>
+     <hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+   </IconStyle>
+   <LineStyle>
+     <color>FFFFFFFF</color>
+     <width>1</width>
+   </LineStyle>
+   <PolyStyle>
+     <color>4400FFFF</color>
+   </PolyStyle>
+ </Style>
+ <StyleMap id="Smoke_Medium_style">
+   <Pair>
+     <key>normal</key>
+     <styleUrl>#Smoke_Medium</styleUrl>
+   </Pair>
+   <Pair>
+     <key>highlight</key>
+     <styleUrl>#Smoke_Medium_hl</styleUrl>
+   </Pair>
+ </StyleMap>
+ <Style id="Smoke_Heavy_hl">
+   <IconStyle>
+     <scale>1.3</scale>
+     <Icon>
+       <href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+     </Icon>
+     <hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+   </IconStyle>
+   <LineStyle>
+     <color>FFFFFFFF</color>
+     <width>1</width>
+   </LineStyle>
+   <PolyStyle>
+     <color>440000FF</color>
+   </PolyStyle>
+ </Style>
+ <Style id="Smoke_Heavy">
+   <IconStyle>
+     <scale>1.1</scale>
+     <Icon>
+       <href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+     </Icon>
+     <hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+   </IconStyle>
+   <LineStyle>
+     <color>FFFFFFFF</color>
+     <width>1</width>
+   </LineStyle>
+   <PolyStyle>
+     <color>440000FF</color>
+   </PolyStyle>
+ </Style>
+ <StyleMap id="Smoke_Heavy_style">
+   <Pair>
+     <key>normal</key>
+     <styleUrl>#Smoke_Heavy</styleUrl>
+   </Pair>
+   <Pair>
+     <key>highlight</key>
+     <styleUrl>#Smoke_Heavy_hl</styleUrl>
+   </Pair>
+ </StyleMap>
+ <Folder>
+   <name>Overlay</name>
+   <open>0</open>
+   <Style>
+     <ListStyle>
+     <listItemType>check</listItemType>
+     <bgColor>00ffffff</bgColor>
+     <maxSnippetLines>2</maxSnippetLines>
+   </ListStyle>
+   </Style>
+   <ScreenOverlay>
+    <name>NOAA logo</name>
+    <color>ffffffff</color>
+    <visibility>1</visibility>
+    <Icon>
+      <href>https://www.ospo.noaa.gov/graphics/Products/land/fire/hms/png_logo/noaa_logo.png</href>
+    </Icon>
+    <overlayXY x="0" y="1" xunits="fraction" yunits="fraction"/>
+    <screenXY x="1" y="1" xunits="pixels" yunits="insetPixels"/>
+    <size x="100" y="100" xunits="pixels" yunits="pixels"/>
+   </ScreenOverlay>
+   <ScreenOverlay>
+    <name>Analysis Date</name>
+    <color>ffffffff</color>
+    <visibility>1</visibility>
+    <Icon>
+      <href><![CDATA[http://chart.apis.google.com/chart?chst=d_text_outline&chld=FFBBBB|16|h|BB0000|b|Analysis%20for:%2020261130]]></href>
+    </Icon>
+     <overlayXY x="1" y="1" xunits="fraction" yunits="fraction"/>
+    <screenXY x="2" y="92" xunits="insetPixels" yunits="insetPixels"/>
+   </ScreenOverlay>
+   <ScreenOverlay>
+    <name>Generated DateTime</name>
+    <color>ffffffff</color>
+    <visibility>1</visibility>
+    <Icon>
+      <href><![CDATA[http://chart.apis.google.com/chart?chst=d_text_outline&chld=FFBBBB|16|h|BB0000|b|Generated:%200324GMT%2020261201]]></href>
+    </Icon>
+    <overlayXY x="1" y="1" xunits="fraction" yunits="fraction"/>
+    <screenXY x="2" y="130" xunits="insetPixels" yunits="insetPixels"/>
+   </ScreenOverlay>
+   <ScreenOverlay>
+     <name>Legend</name>
+     <color>ffffffff</color>
+     <visibility>1</visibility>
+     <Icon>
+        <href>https://www.ospo.noaa.gov/graphics/Products/land/fire/hms/png_logo/kml_legend.png</href>
+     </Icon>
+     <overlayXY x="1" y="1" xunits="fraction" yunits="fraction"/>
+     <screenXY x="1" y="1" xunits="insetPixels" yunits="insetPixels"/>
+     <size x="300" y="90" xunits="pixels" yunits="pixels"/>
+   </ScreenOverlay>
+ </Folder>
+  <Folder>
+    <name>Smoke (Light)</name>
+    <open>0</open>
+    <Style>
+      <ListStyle>
+      <listItemType>check</listItemType>
+      <bgColor>00ffffff</bgColor>
+      <maxSnippetLines>2</maxSnippetLines>
+    </ListStyle>
+    </Style>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.636570,34.005877,0
+        -94.619151,34.004245,0
+        -94.591935,33.999890,0
+        -94.575060,33.990637,0
+        -94.563629,33.980839,0
+        -94.556553,33.968863,0
+        -94.556009,33.956344,0
+        -94.560363,33.947634,0
+        -94.569073,33.936203,0
+        -94.587036,33.917696,0
+        -94.607720,33.906265,0
+        -94.632215,33.901366,0
+        -94.654533,33.904632,0
+        -94.671407,33.912253,0
+        -94.680116,33.920962,0
+        -94.700256,33.936748,0
+        -94.714953,33.952533,0
+        -94.716586,33.969952,0
+        -94.710054,33.981927,0
+        -94.696990,33.993903,0
+        -94.679028,34.002068,0
+        -94.665419,34.004789,0
+        -94.655077,34.005878,0
+        -94.649634,34.005334,0
+        -94.636570,34.005877,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.908645,16.002022,0
+        -91.552560,15.667941,0
+        -90.844265,15.395774,0
+        -90.356511,15.175320,0
+        -89.906388,14.784402,0
+        -88.993011,14.300394,0
+        -88.614794,14.139187,0
+        -87.963766,13.965579,0
+        -87.337539,13.674166,0
+        -86.841517,13.283549,0
+        -86.463301,12.917734,0
+        -85.807623,11.770684,0
+        -85.556512,11.194059,0
+        -85.249598,10.645335,0
+        -85.100792,10.059409,0
+        -85.193796,9.715294,0
+        -85.500709,9.492085,0
+        -86.133137,9.250274,0
+        -87.379391,9.138670,0
+        -89.471982,9.054966,0
+        -90.671734,9.045665,0
+        -97.051810,9.168896,0
+        -98.663105,9.127044,0
+        -101.843840,8.875933,0
+        -104.961800,8.771304,0
+        -107.765870,8.959637,0
+        -110.376960,9.439770,0
+        -111.950220,9.523408,0
+        -113.521060,9.759173,0
+        -114.285550,10.138630,0
+        -115.139330,11.105406,0
+        -116.280390,12.157813,0
+        -117.312740,12.297319,0
+        -118.359030,12.394973,0
+        -119.377430,12.520529,0
+        -120.312120,12.743738,0
+        -121.386310,13.022750,0
+        -122.153600,13.371515,0
+        -122.516310,13.887688,0
+        -122.446560,14.292255,0
+        -121.874590,14.654971,0
+        -121.065450,14.836329,0
+        -120.005200,15.017687,0
+        -119.000760,15.199044,0
+        -118.024220,15.478056,0
+        -116.880270,15.631513,0
+        -115.931630,15.784970,0
+        -114.982990,16.022130,0
+        -113.364720,16.635957,0
+        -112.262620,17.012623,0
+        -111.887790,17.491990,0
+        -111.625520,18.100236,0
+        -111.575300,18.585717,0
+        -111.536240,18.937272,0
+        -111.572160,19.629571,0
+        -111.932090,20.650754,0
+        -111.965570,22.031863,0
+        -111.873490,22.935862,0
+        -111.781420,24.065861,0
+        -111.630750,24.835934,0
+        -111.187120,25.304674,0
+        -110.433790,25.631118,0
+        -109.797640,25.714821,0
+        -109.437720,25.689710,0
+        -108.985720,25.589266,0
+        -108.571910,25.520941,0
+        -108.199890,25.452738,0
+        -107.809280,25.241929,0
+        -107.375260,24.907114,0
+        -106.651380,24.325839,0
+        -106.496370,24.121230,0
+        -106.304160,23.922822,0
+        -106.068550,23.712012,0
+        -105.677930,23.370998,0
+        -105.352420,23.011382,0
+        -105.157110,22.778872,0
+        -104.952500,22.369654,0
+        -104.887400,22.081342,0
+        -104.775800,21.467515,0
+        -104.775800,21.132701,0
+        -104.347980,20.317366,0
+        -103.817850,19.898847,0
+        -103.329580,19.633786,0
+        -102.771560,19.536132,0
+        -102.129830,19.410576,0
+        -101.390450,19.271070,0
+        -100.692920,19.159465,0
+        -100.051190,19.033910,0
+        -99.604771,18.936256,0
+        -99.280936,19.022930,0
+        -99.239601,19.167603,0
+        -99.223067,19.312276,0
+        -99.301603,19.552020,0
+        -99.388407,19.775229,0
+        -99.415663,20.033703,0
+        -99.477665,20.250713,0
+        -99.459064,20.486323,0
+        -99.483866,20.852139,0
+        -99.514867,21.155952,0
+        -99.583070,21.472166,0
+        -99.589270,21.806980,0
+        -99.570669,22.296802,0
+        -99.483866,23.050134,0
+        -99.493166,23.496554,0
+        -99.595470,23.942973,0
+        -99.707075,24.342890,0
+        -99.662898,25.554268,0
+        -99.629185,26.087104,0
+        -99.498980,26.601727,0
+        -99.325372,27.029545,0
+        -99.108363,27.351959,0
+        -98.872752,27.686774,0
+        -98.581340,27.928584,0
+        -98.240325,28.170395,0
+        -97.700513,28.418793,0
+        -97.309896,28.623402,0
+        -96.742571,28.921015,0
+        -96.231049,29.051220,0
+        -95.812531,29.097722,0
+        -95.598622,29.051220,0
+        -95.421914,28.976817,0
+        -95.291708,28.623402,0
+        -95.356811,28.102579,0
+        -95.487017,27.581756,0
+        -95.663724,27.135337,0
+        -95.831132,26.735420,0
+        -96.007839,26.428506,0
+        -96.333353,25.944885,0
+        -96.482160,24.903240,0
+        -96.482160,24.401018,0
+        -96.435658,23.740690,0
+        -96.296152,23.284970,0
+        -96.165946,22.717645,0
+        -95.989238,22.299127,0
+        -95.766029,21.880609,0
+        -95.514918,21.536494,0
+        -95.152202,21.285383,0
+        -94.947593,20.894766,0
+        -94.910392,20.625054,0
+        -94.901091,20.150734,0
+        -94.882490,19.602010,0
+        -94.845289,19.229994,0
+        -95.031297,18.309253,0
+        -95.208005,17.890735,0
+        -95.301009,17.481517,0
+        -95.291708,17.174604,0
+        -95.142902,17.016497,0
+        -94.854589,16.960695,0
+        -94.529075,16.942094,0
+        -94.147758,16.886292,0
+        -93.766442,16.774687,0
+        -93.611652,16.685429,0
+        -93.385125,16.597979,0
+        -93.043983,16.652361,0
+        -92.713302,16.688185,0
+        -92.308218,16.558668,0
+        -92.109809,16.305146,0
+        -91.908645,16.002022,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -84.360120,32.706951,0
+        -84.527527,33.468654,0
+        -84.485676,33.828579,0
+        -84.385231,34.255467,0
+        -84.142491,34.573541,0
+        -83.723973,34.866504,0
+        -83.054344,35.268281,0
+        -82.334493,35.603095,0
+        -81.832272,35.870947,0
+        -81.288198,36.205761,0
+        -80.567824,36.582950,0
+        -80.244171,36.705716,0
+        -79.161604,37.436727,0
+        -78.843531,37.637616,0
+        -78.006495,38.081245,0
+        -77.738643,38.148208,0
+        -76.826274,38.633688,0
+        -76.449608,38.784355,0
+        -75.980868,38.993614,0
+        -75.654424,39.119169,0
+        -74.804134,39.487233,0
+        -74.327954,39.859249,0
+        -73.797831,40.061997,0
+        -73.414655,40.095479,0
+        -72.993812,40.114080,0
+        -72.569249,40.187553,0
+        -72.200953,40.287997,0
+        -71.936821,40.314038,0
+        -71.784295,40.243355,0
+        -71.494123,39.897380,0
+        -71.151171,39.520946,0
+        -70.933308,39.242167,0
+        -70.824727,38.901540,0
+        -70.816357,38.198430,0
+        -70.908431,37.595764,0
+        -71.142801,37.076802,0
+        -71.368800,36.758728,0
+        -71.871022,36.365321,0
+        -72.415095,35.997025,0
+        -73.118205,35.662211,0
+        -74.549537,35.427841,0
+        -75.018277,35.319026,0
+        -76.240349,34.950731,0
+        -76.859756,34.724731,0
+        -78.098569,34.306213,0
+        -79.077901,33.829102,0
+        -79.990270,33.410585,0
+        -80.726861,33.142733,0
+        -82.158193,32.799548,0
+        -82.526488,32.665623,0
+        -83.447228,32.573549,0
+        -83.689968,32.540067,0
+        -83.949449,32.556808,0
+        -84.284264,32.637721,0
+        -84.360120,32.706951,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.460123,37.024852,0
+        -91.439518,37.027904,0
+        -91.425782,37.028667,0
+        -91.411282,37.027141,0
+        -91.399835,37.020273,0
+        -91.391440,36.998905,0
+        -91.390677,36.979826,0
+        -91.396019,36.963037,0
+        -91.405940,36.944721,0
+        -91.415098,36.931748,0
+        -91.430360,36.920301,0
+        -91.449439,36.911143,0
+        -91.473860,36.906564,0
+        -91.496754,36.911143,0
+        -91.515832,36.922590,0
+        -91.517359,36.937090,0
+        -91.515069,36.957695,0
+        -91.509727,36.971431,0
+        -91.498280,36.982879,0
+        -91.492175,36.990510,0
+        -91.483780,36.999668,0
+        -91.479202,37.005773,0
+        -91.470044,37.017220,0
+        -91.466228,37.023325,0
+        -91.460123,37.024852,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.964250,33.428574,0
+        -92.931320,33.429358,0
+        -92.867027,33.403485,0
+        -92.848994,33.389372,0
+        -92.837233,33.376827,0
+        -92.834097,33.356441,0
+        -92.834097,33.333704,0
+        -92.835665,33.315671,0
+        -92.853699,33.261571,0
+        -92.879572,33.232561,0
+        -92.921127,33.188654,0
+        -92.969738,33.136907,0
+        -93.000316,33.109465,0
+        -93.044223,33.100056,0
+        -93.093619,33.110249,0
+        -93.143014,33.143179,0
+        -93.178296,33.193358,0
+        -93.191625,33.241186,0
+        -93.194761,33.270196,0
+        -93.190841,33.305478,0
+        -93.189273,33.329000,0
+        -93.175944,33.359578,0
+        -93.154775,33.381531,0
+        -93.134389,33.397212,0
+        -93.105379,33.411325,0
+        -93.078722,33.419166,0
+        -93.052848,33.423086,0
+        -93.030894,33.424654,0
+        -93.008157,33.424654,0
+        -92.976795,33.427006,0
+        -92.964250,33.428574,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -104.023630,24.428035,0
+        -104.054920,24.426508,0
+        -104.099190,24.430324,0
+        -104.128950,24.440245,0
+        -104.150320,24.465428,0
+        -104.153370,24.508164,0
+        -104.147260,24.529532,0
+        -104.131240,24.549374,0
+        -104.115210,24.568453,0
+        -104.102240,24.582189,0
+        -104.082400,24.606610,0
+        -104.067900,24.631030,0
+        -104.054160,24.650109,0
+        -104.026690,24.680635,0
+        -104.015210,24.691996,0
+        -104.003890,24.699947,0
+        -103.985480,24.705055,0
+        -103.969460,24.698390,0
+        -103.961180,24.681421,0
+        -103.958230,24.635678,0
+        -103.958970,24.621660,0
+        -103.964050,24.583295,0
+        -103.977410,24.547143,0
+        -103.989960,24.529436,0
+        -103.998970,24.509516,0
+        -104.001430,24.489842,0
+        -104.004710,24.473365,0
+        -104.003240,24.456395,0
+        -104.003240,24.443853,0
+        -104.011350,24.435737,0
+        -104.023630,24.428035,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.654583,32.502412,0
+        -94.673915,32.486640,0
+        -94.700880,32.464254,0
+        -94.722757,32.444413,0
+        -94.743616,32.429659,0
+        -94.766001,32.415413,0
+        -94.800088,32.406001,0
+        -94.819167,32.407527,0
+        -94.830614,32.415159,0
+        -94.851982,32.444921,0
+        -94.856561,32.461711,0
+        -94.854272,32.492999,0
+        -94.835193,32.526578,0
+        -94.825272,32.537262,0
+        -94.812299,32.549472,0
+        -94.797799,32.560156,0
+        -94.780247,32.567024,0
+        -94.761168,32.569314,0
+        -94.741326,32.566261,0
+        -94.719958,32.557103,0
+        -94.703169,32.546419,0
+        -94.684091,32.532683,0
+        -94.667770,32.526080,0
+        -94.659572,32.522473,0
+        -94.655309,32.518866,0
+        -94.653670,32.516571,0
+        -94.652686,32.511324,0
+        -94.653342,32.507389,0
+        -94.653342,32.506733,0
+        -94.654583,32.502412,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -80.399933,35.698600,0
+        -80.360830,35.697862,0
+        -80.318038,35.692697,0
+        -80.286313,35.677942,0
+        -80.269344,35.663186,0
+        -80.252375,35.644003,0
+        -80.236144,35.619656,0
+        -80.227290,35.594572,0
+        -80.236144,35.584980,0
+        -80.250162,35.581291,0
+        -80.288527,35.590883,0
+        -80.318776,35.603425,0
+        -80.343123,35.626297,0
+        -80.363781,35.636626,0
+        -80.389604,35.648430,0
+        -80.403622,35.656546,0
+        -80.417640,35.666875,0
+        -80.418377,35.679417,0
+        -80.417640,35.682368,0
+        -80.413213,35.691960,0
+        -80.399933,35.698600,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -98.845895,23.036598,0
+        -98.840996,23.022989,0
+        -98.839363,22.999039,0
+        -98.842084,22.970189,0
+        -98.845350,22.937529,0
+        -98.855693,22.895616,0
+        -98.860592,22.884729,0
+        -98.866035,22.872754,0
+        -98.871478,22.866222,0
+        -98.874744,22.864045,0
+        -98.883453,22.864589,0
+        -98.892707,22.876564,0
+        -98.899239,22.892350,0
+        -98.895429,22.913034,0
+        -98.893251,22.928276,0
+        -98.888897,22.946239,0
+        -98.879099,22.976721,0
+        -98.875833,22.994684,0
+        -98.867789,23.018393,0
+        -98.865128,23.024441,0
+        -98.861499,23.030489,0
+        -98.859080,23.033392,0
+        -98.855209,23.035811,0
+        -98.853031,23.037021,0
+        -98.852064,23.037263,0
+        -98.845895,23.036598,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -98.947685,23.033453,0
+        -98.936798,23.038533,0
+        -98.928089,23.038170,0
+        -98.919379,23.035267,0
+        -98.915750,23.029824,0
+        -98.913210,23.014582,0
+        -98.920468,22.991539,0
+        -98.927544,22.979564,0
+        -98.936254,22.966500,0
+        -98.939701,22.962689,0
+        -98.948047,22.961601,0
+        -98.957120,22.966681,0
+        -98.958934,22.979019,0
+        -98.960023,22.996801,0
+        -98.957845,23.010591,0
+        -98.956394,23.019663,0
+        -98.951676,23.030912,0
+        -98.947685,23.033453,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.950440,30.244143,0
+        -91.970036,30.267821,0
+        -91.993714,30.298032,0
+        -92.019026,30.315178,0
+        -92.044337,30.319261,0
+        -92.072915,30.311096,0
+        -92.094143,30.293949,0
+        -92.108024,30.276803,0
+        -92.113739,30.260473,0
+        -92.113739,30.240877,0
+        -92.108866,30.215413,0
+        -92.085188,30.199083,0
+        -92.045996,30.201532,0
+        -92.017418,30.199899,0
+        -91.986366,30.207401,0
+        -91.967586,30.209034,0
+        -91.956156,30.210667,0
+        -91.947174,30.214749,0
+        -91.943908,30.218832,0
+        -91.946358,30.231896,0
+        -91.950440,30.238428,0
+        -91.950440,30.244143,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1610UTC<br>End Time: 2026334 1800UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.695203,29.995816,0
+        -91.741333,30.033559,0
+        -91.800044,30.048237,0
+        -91.848271,30.050334,0
+        -91.875530,30.050334,0
+        -91.930048,30.046140,0
+        -91.971984,30.046140,0
+        -91.992952,30.046140,0
+        -92.020211,30.046140,0
+        -92.049567,30.054527,0
+        -92.074729,30.071302,0
+        -92.093600,30.088077,0
+        -92.127149,30.134207,0
+        -92.127149,30.155175,0
+        -92.127149,30.174046,0
+        -92.127149,30.224370,0
+        -92.139730,30.251629,0
+        -92.177473,30.272597,0
+        -92.211022,30.266307,0
+        -92.236184,30.247435,0
+        -92.267637,30.209692,0
+        -92.273927,30.192918,0
+        -92.296992,30.159369,0
+        -92.311670,30.134207,0
+        -92.343122,30.096464,0
+        -92.357800,30.067108,0
+        -92.359897,30.033559,0
+        -92.349413,30.004203,0
+        -92.317961,29.983235,0
+        -92.276024,29.972751,0
+        -92.240378,29.972751,0
+        -92.213119,29.972751,0
+        -92.169086,29.972751,0
+        -92.120859,29.966461,0
+        -92.066341,29.949686,0
+        -92.034889,29.922427,0
+        -91.982468,29.907749,0
+        -91.942629,29.907749,0
+        -91.909079,29.907749,0
+        -91.871337,29.911943,0
+        -91.841981,29.920330,0
+        -91.800044,29.926621,0
+        -91.770689,29.926621,0
+        -91.741333,29.926621,0
+        -91.724559,29.926621,0
+        -91.701494,29.928718,0
+        -91.691009,29.935008,0
+        -91.680525,29.945492,0
+        -91.678428,29.955976,0
+        -91.695203,29.995816,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1610UTC<br>End Time: 2026334 1800UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.963597,30.262113,0
+        -92.001340,30.266307,0
+        -92.034889,30.268404,0
+        -92.049567,30.262113,0
+        -92.062148,30.239048,0
+        -92.060051,30.211789,0
+        -92.049567,30.192918,0
+        -92.028598,30.155175,0
+        -92.016018,30.142594,0
+        -91.988759,30.125819,0
+        -91.967791,30.121626,0
+        -91.955210,30.117432,0
+        -91.934241,30.109045,0
+        -91.913273,30.096464,0
+        -91.896498,30.085980,0
+        -91.879724,30.079689,0
+        -91.862949,30.081786,0
+        -91.848271,30.090173,0
+        -91.837787,30.119529,0
+        -91.837787,30.134207,0
+        -91.846175,30.153078,0
+        -91.862949,30.167756,0
+        -91.896498,30.192918,0
+        -91.913273,30.209692,0
+        -91.927951,30.222273,0
+        -91.938435,30.234854,0
+        -91.963597,30.262113,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1610UTC<br>End Time: 2026334 1800UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -93.180280,31.694770,0
+        -93.201249,31.711544,0
+        -93.232701,31.719932,0
+        -93.255766,31.719932,0
+        -93.278831,31.719932,0
+        -93.318671,31.724125,0
+        -93.356414,31.732513,0
+        -93.394157,31.740900,0
+        -93.431899,31.753481,0
+        -93.465449,31.766062,0
+        -93.478030,31.770255,0
+        -93.480126,31.780740,0
+        -93.480126,31.793321,0
+        -93.473836,31.805901,0
+        -93.452868,31.812192,0
+        -93.423512,31.810095,0
+        -93.389963,31.799611,0
+        -93.366898,31.795417,0
+        -93.350123,31.795417,0
+        -93.312380,31.795417,0
+        -93.293509,31.795417,0
+        -93.264153,31.795417,0
+        -93.230604,31.789127,0
+        -93.205442,31.784933,0
+        -93.186571,31.774449,0
+        -93.165603,31.757674,0
+        -93.146731,31.738803,0
+        -93.140441,31.724125,0
+        -93.138344,31.703157,0
+        -93.142537,31.682189,0
+        -93.159312,31.677995,0
+        -93.180280,31.694770,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1610UTC<br>End Time: 2026334 1800UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.180466,31.472506,0
+        -94.144820,31.474603,0
+        -94.115465,31.474603,0
+        -94.084012,31.474603,0
+        -94.052560,31.485087,0
+        -94.042076,31.499765,0
+        -94.044173,31.537508,0
+        -94.081916,31.552185,0
+        -94.121755,31.560573,0
+        -94.153208,31.560573,0
+        -94.197241,31.560573,0
+        -94.239178,31.560573,0
+        -94.279017,31.560573,0
+        -94.320954,31.556379,0
+        -94.348213,31.543798,0
+        -94.362890,31.527024,0
+        -94.362890,31.493474,0
+        -94.354503,31.489281,0
+        -94.346116,31.485087,0
+        -94.314663,31.480893,0
+        -94.299986,31.480893,0
+        -94.180466,31.472506,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1610UTC<br>End Time: 2026334 1800UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -93.267823,33.373279,0
+        -93.189192,33.379570,0
+        -93.116851,33.392151,0
+        -93.072818,33.392151,0
+        -93.003623,33.385860,0
+        -92.978461,33.385860,0
+        -92.969025,33.382715,0
+        -92.956444,33.382715,0
+        -92.943863,33.382715,0
+        -92.928137,33.401586,0
+        -92.934427,33.423603,0
+        -92.959589,33.436184,0
+        -92.991042,33.436184,0
+        -93.041366,33.442474,0
+        -93.126287,33.458201,0
+        -93.204918,33.464491,0
+        -93.302420,33.464491,0
+        -93.374761,33.461346,0
+        -93.431375,33.448765,0
+        -93.481699,33.407877,0
+        -93.484844,33.373279,0
+        -93.469118,33.351262,0
+        -93.443956,33.344972,0
+        -93.421940,33.341827,0
+        -93.384197,33.341827,0
+        -93.267823,33.373279,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1610UTC<br>End Time: 2026334 1800UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.901070,48.109250,0
+        -94.995427,48.138606,0
+        -95.043654,48.153283,0
+        -95.081397,48.161671,0
+        -95.108656,48.165864,0
+        -95.146399,48.174252,0
+        -95.223982,48.178445,0
+        -95.270112,48.176348,0
+        -95.301564,48.165864,0
+        -95.328823,48.140702,0
+        -95.337210,48.102960,0
+        -95.335113,48.069410,0
+        -95.318339,48.048442,0
+        -95.284789,48.021183,0
+        -95.261724,48.008602,0
+        -95.209304,47.989731,0
+        -95.184142,47.985537,0
+        -95.131721,47.975053,0
+        -95.008008,47.960375,0
+        -94.972362,47.947794,0
+        -94.936716,47.935213,0
+        -94.903167,47.931020,0
+        -94.869618,47.931020,0
+        -94.846553,47.939407,0
+        -94.836069,47.951988,0
+        -94.819294,47.981344,0
+        -94.819294,47.998118,0
+        -94.821391,48.023280,0
+        -94.831875,48.048442,0
+        -94.850746,48.065217,0
+        -94.901070,48.109250,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1610UTC<br>End Time: 2026334 1800UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -98.909596,23.051234,0
+        -98.931613,23.060670,0
+        -98.956775,23.060670,0
+        -99.003953,23.035508,0
+        -99.013389,23.019782,0
+        -99.029115,22.988329,0
+        -99.032260,22.966313,0
+        -99.032260,22.953732,0
+        -99.032260,22.931715,0
+        -99.022825,22.900263,0
+        -99.000808,22.893972,0
+        -98.972501,22.900263,0
+        -98.947339,22.919134,0
+        -98.937903,22.928570,0
+        -98.915886,22.956877,0
+        -98.903306,22.982039,0
+        -98.890725,23.000910,0
+        -98.895967,23.026422,0
+        -98.909596,23.051234,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.762083,29.876967,0
+        -91.723833,29.901717,0
+        -91.692333,29.919717,0
+        -91.663083,29.948967,0
+        -91.649583,29.989467,0
+        -91.645083,30.007467,0
+        -91.658583,30.043467,0
+        -91.699083,30.079467,0
+        -91.748583,30.097467,0
+        -91.784583,30.099717,0
+        -91.825083,30.079467,0
+        -91.845333,30.065967,0
+        -91.876833,30.047967,0
+        -91.903833,30.032217,0
+        -91.953333,30.023217,0
+        -92.000583,30.023217,0
+        -92.063583,30.023217,0
+        -92.099583,30.038967,0
+        -92.124333,30.052467,0
+        -92.137833,30.074967,0
+        -92.137833,30.092967,0
+        -92.137833,30.110967,0
+        -92.108583,30.124467,0
+        -92.072583,30.124467,0
+        -92.056833,30.126717,0
+        -92.036583,30.137967,0
+        -92.007333,30.149217,0
+        -91.978083,30.164967,0
+        -91.939833,30.178467,0
+        -91.890333,30.189717,0
+        -91.840833,30.187467,0
+        -91.807083,30.185217,0
+        -91.782333,30.191967,0
+        -91.757583,30.212217,0
+        -91.748583,30.223467,0
+        -91.748583,30.250467,0
+        -91.762083,30.281967,0
+        -91.780083,30.295467,0
+        -91.816083,30.306717,0
+        -91.865583,30.315717,0
+        -91.897083,30.317967,0
+        -91.953333,30.313467,0
+        -91.996083,30.295467,0
+        -92.056833,30.275217,0
+        -92.128833,30.263967,0
+        -92.176083,30.259467,0
+        -92.230083,30.259467,0
+        -92.297583,30.254967,0
+        -92.326833,30.241467,0
+        -92.344833,30.227967,0
+        -92.356083,30.200967,0
+        -92.360583,30.173967,0
+        -92.362833,30.160467,0
+        -92.387583,30.115467,0
+        -92.410083,30.090717,0
+        -92.461833,30.052467,0
+        -92.468583,30.045717,0
+        -92.482083,30.007467,0
+        -92.484333,29.989467,0
+        -92.443833,29.944467,0
+        -92.389833,29.930967,0
+        -92.338083,29.926467,0
+        -92.299833,29.926467,0
+        -92.257083,29.926467,0
+        -92.223333,29.919717,0
+        -92.212083,29.915217,0
+        -92.182833,29.903967,0
+        -92.164833,29.894967,0
+        -92.144583,29.879217,0
+        -92.126583,29.840967,0
+        -92.108583,29.804967,0
+        -92.068083,29.773467,0
+        -92.029833,29.768967,0
+        -91.982583,29.773467,0
+        -91.948833,29.786967,0
+        -91.924083,29.804967,0
+        -91.910583,29.827467,0
+        -91.874583,29.863467,0
+        -91.856583,29.867967,0
+        -91.834083,29.872467,0
+        -91.809333,29.872467,0
+        -91.798083,29.872467,0
+        -91.762083,29.876967,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.685583,30.650967,0
+        -91.676583,30.610467,0
+        -91.649583,30.596967,0
+        -91.633833,30.596967,0
+        -91.624833,30.599217,0
+        -91.604583,30.617217,0
+        -91.595583,30.632967,0
+        -91.595583,30.646467,0
+        -91.604583,30.673467,0
+        -91.609083,30.677967,0
+        -91.627083,30.689217,0
+        -91.658583,30.691467,0
+        -91.676583,30.682467,0
+        -91.685583,30.650967,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.324583,30.990717,0
+        -92.299833,30.974967,0
+        -92.286333,30.963717,0
+        -92.275083,30.961467,0
+        -92.259333,30.961467,0
+        -92.243583,30.974967,0
+        -92.232333,30.992967,0
+        -92.232333,31.008717,0
+        -92.243583,31.028967,0
+        -92.259333,31.046967,0
+        -92.270583,31.051467,0
+        -92.290833,31.055967,0
+        -92.311083,31.055967,0
+        -92.335833,31.044717,0
+        -92.344833,31.040217,0
+        -92.344833,31.024467,0
+        -92.344833,31.019967,0
+        -92.324583,30.990717,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -93.654333,30.797217,0
+        -93.620583,30.783717,0
+        -93.593583,30.758967,0
+        -93.571083,30.743217,0
+        -93.562083,30.743217,0
+        -93.541833,30.745467,0
+        -93.526083,30.763467,0
+        -93.521583,30.779217,0
+        -93.526083,30.792717,0
+        -93.566583,30.833217,0
+        -93.602583,30.866967,0
+        -93.634083,30.891717,0
+        -93.665583,30.909717,0
+        -93.706083,30.923217,0
+        -93.728583,30.927717,0
+        -93.753333,30.923217,0
+        -93.762333,30.918717,0
+        -93.769083,30.907467,0
+        -93.769083,30.889467,0
+        -93.764583,30.871467,0
+        -93.753333,30.851217,0
+        -93.737583,30.833217,0
+        -93.654333,30.797217,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -93.476583,31.836717,0
+        -93.418083,31.834467,0
+        -93.400083,31.832217,0
+        -93.361833,31.809717,0
+        -93.296583,31.766967,0
+        -93.260583,31.742217,0
+        -93.231333,31.719717,0
+        -93.213333,31.708467,0
+        -93.204333,31.706217,0
+        -93.184083,31.706217,0
+        -93.161583,31.715217,0
+        -93.150333,31.735467,0
+        -93.154833,31.773717,0
+        -93.175083,31.789467,0
+        -93.244833,31.843467,0
+        -93.287583,31.863717,0
+        -93.334833,31.883967,0
+        -93.400083,31.906467,0
+        -93.467583,31.919967,0
+        -93.541833,31.910967,0
+        -93.553083,31.901967,0
+        -93.562083,31.863717,0
+        -93.550833,31.852467,0
+        -93.539583,31.845717,0
+        -93.476583,31.836717,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.378833,31.519467,0
+        -94.336083,31.532967,0
+        -94.293333,31.537467,0
+        -94.273083,31.537467,0
+        -94.255083,31.537467,0
+        -94.225833,31.537467,0
+        -94.203333,31.541967,0
+        -94.187583,31.541967,0
+        -94.176333,31.541967,0
+        -94.160583,31.537467,0
+        -94.142583,31.535217,0
+        -94.124583,31.521717,0
+        -94.115583,31.501467,0
+        -94.097583,31.492467,0
+        -94.077333,31.487967,0
+        -94.054833,31.490217,0
+        -94.039083,31.503717,0
+        -94.025583,31.528467,0
+        -94.025583,31.550967,0
+        -94.039083,31.593717,0
+        -94.079583,31.622967,0
+        -94.165083,31.649967,0
+        -94.264083,31.667967,0
+        -94.381083,31.658967,0
+        -94.426083,31.647717,0
+        -94.455333,31.631967,0
+        -94.475583,31.616217,0
+        -94.491333,31.591467,0
+        -94.491333,31.559967,0
+        -94.480083,31.544217,0
+        -94.462083,31.528467,0
+        -94.435083,31.519467,0
+        -94.378833,31.519467,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.723958,32.749842,0
+        -92.699958,32.745342,0
+        -92.674458,32.722842,0
+        -92.662458,32.712342,0
+        -92.648958,32.695842,0
+        -92.645958,32.683842,0
+        -92.645958,32.674842,0
+        -92.662458,32.665842,0
+        -92.681958,32.662842,0
+        -92.699958,32.662842,0
+        -92.720958,32.671842,0
+        -92.744958,32.676342,0
+        -92.762958,32.685342,0
+        -92.771958,32.692842,0
+        -92.773458,32.707842,0
+        -92.773458,32.707842,0
+        -92.768958,32.719842,0
+        -92.753958,32.737842,0
+        -92.747958,32.742342,0
+        -92.723958,32.749842,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.816062,30.902967,0
+        -94.797062,30.895967,0
+        -94.781062,30.880967,0
+        -94.768062,30.861967,0
+        -94.764062,30.854967,0
+        -94.766062,30.838967,0
+        -94.763062,30.820967,0
+        -94.760062,30.799967,0
+        -94.757062,30.784967,0
+        -94.750062,30.772967,0
+        -94.742062,30.768967,0
+        -94.734062,30.766967,0
+        -94.726062,30.766967,0
+        -94.715062,30.775967,0
+        -94.705062,30.787967,0
+        -94.694062,30.807967,0
+        -94.685062,30.824967,0
+        -94.684062,30.844967,0
+        -94.692062,30.884967,0
+        -94.704062,30.915967,0
+        -94.728062,30.946967,0
+        -94.748062,30.957967,0
+        -94.778062,30.965967,0
+        -94.798062,30.966967,0
+        -94.822062,30.966967,0
+        -94.828062,30.966967,0
+        -94.835062,30.960967,0
+        -94.843062,30.953967,0
+        -94.848062,30.941967,0
+        -94.850062,30.936967,0
+        -94.850062,30.923967,0
+        -94.847062,30.917967,0
+        -94.842062,30.908967,0
+        -94.816062,30.902967,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.990062,30.966967,0
+        -94.994062,30.956967,0
+        -95.001062,30.940967,0
+        -95.010062,30.922967,0
+        -95.021062,30.903967,0
+        -95.028062,30.890967,0
+        -95.042062,30.876967,0
+        -95.060062,30.865967,0
+        -95.064062,30.865967,0
+        -95.073062,30.865967,0
+        -95.085062,30.865967,0
+        -95.092062,30.868967,0
+        -95.110062,30.890967,0
+        -95.119062,30.908967,0
+        -95.136062,30.934967,0
+        -95.151062,30.957967,0
+        -95.167062,30.976967,0
+        -95.190062,30.998967,0
+        -95.215062,31.022967,0
+        -95.224062,31.044967,0
+        -95.224062,31.058967,0
+        -95.224062,31.078967,0
+        -95.220062,31.102967,0
+        -95.198062,31.119967,0
+        -95.178062,31.126967,0
+        -95.160062,31.126967,0
+        -95.138062,31.124967,0
+        -95.118062,31.120967,0
+        -95.101062,31.118967,0
+        -95.081062,31.110967,0
+        -95.060062,31.097967,0
+        -95.014062,31.061967,0
+        -95.003062,31.053967,0
+        -94.991062,31.040967,0
+        -94.982062,31.022967,0
+        -94.981062,31.009967,0
+        -94.990062,30.966967,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.505187,32.014467,0
+        -94.482687,32.008467,0
+        -94.449687,32.000967,0
+        -94.425687,31.988967,0
+        -94.404687,31.975467,0
+        -94.400187,31.964967,0
+        -94.400187,31.951467,0
+        -94.400187,31.943967,0
+        -94.400187,31.922967,0
+        -94.397187,31.906467,0
+        -94.385187,31.889967,0
+        -94.364187,31.883967,0
+        -94.338687,31.892967,0
+        -94.326687,31.903467,0
+        -94.320687,31.915467,0
+        -94.320687,31.948467,0
+        -94.320687,31.967967,0
+        -94.344687,32.009967,0
+        -94.389687,32.057967,0
+        -94.427187,32.086467,0
+        -94.463187,32.087967,0
+        -94.500687,32.086467,0
+        -94.527687,32.072967,0
+        -94.538187,32.060967,0
+        -94.538187,32.060967,0
+        -94.538187,32.050467,0
+        -94.538187,32.044467,0
+        -94.538187,32.033967,0
+        -94.505187,32.014467,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -93.280624,33.431592,0
+        -93.213124,33.458592,0
+        -93.156874,33.456342,0
+        -93.120874,33.454092,0
+        -93.064624,33.445092,0
+        -93.024124,33.429342,0
+        -92.992624,33.406842,0
+        -92.985874,33.386592,0
+        -92.979124,33.373092,0
+        -92.970124,33.364092,0
+        -92.952124,33.364092,0
+        -92.931874,33.368592,0
+        -92.911624,33.391092,0
+        -92.904874,33.438342,0
+        -92.929624,33.476592,0
+        -92.967874,33.512592,0
+        -93.012874,33.544092,0
+        -93.075874,33.562092,0
+        -93.150124,33.573342,0
+        -93.190624,33.575592,0
+        -93.262624,33.575592,0
+        -93.314374,33.562092,0
+        -93.339124,33.544092,0
+        -93.357124,33.532842,0
+        -93.372874,33.512592,0
+        -93.377374,33.485592,0
+        -93.377374,33.463092,0
+        -93.361624,33.436092,0
+        -93.327874,33.422592,0
+        -93.318874,33.422592,0
+        -93.280624,33.431592,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.819249,34.840654,0
+        -91.768624,34.840654,0
+        -91.734874,34.820404,0
+        -91.704499,34.800154,0
+        -91.670749,34.779904,0
+        -91.640374,34.783279,0
+        -91.620124,34.800154,0
+        -91.609999,34.813654,0
+        -91.609999,34.874404,0
+        -91.630249,34.908154,0
+        -91.680874,34.948654,0
+        -91.731499,34.955404,0
+        -91.778749,34.955404,0
+        -91.829374,34.955404,0
+        -91.852999,34.952029,0
+        -91.869874,34.935154,0
+        -91.876624,34.914904,0
+        -91.876624,34.908154,0
+        -91.876624,34.874404,0
+        -91.856374,34.854154,0
+        -91.819249,34.840654,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -97.977095,31.341781,0
+        -97.912970,31.335031,0
+        -97.872470,31.301281,0
+        -97.855595,31.257406,0
+        -97.855595,31.206781,0
+        -97.848845,31.169656,0
+        -97.831970,31.119031,0
+        -97.815095,31.085281,0
+        -97.791470,31.078531,0
+        -97.767845,31.078531,0
+        -97.723970,31.102156,0
+        -97.700345,31.119031,0
+        -97.696970,31.166281,0
+        -97.696970,31.260781,0
+        -97.703720,31.324906,0
+        -97.781345,31.392406,0
+        -97.889345,31.436281,0
+        -97.993970,31.470031,0
+        -98.020970,31.470031,0
+        -98.041220,31.456531,0
+        -98.064845,31.422781,0
+        -98.064845,31.385656,0
+        -98.041220,31.368781,0
+        -97.977095,31.341781,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -97.467470,30.477781,0
+        -97.396595,30.427156,0
+        -97.356095,30.383281,0
+        -97.345970,30.349531,0
+        -97.308845,30.271906,0
+        -97.295345,30.231406,0
+        -97.285220,30.194281,0
+        -97.258220,30.153781,0
+        -97.227845,30.150406,0
+        -97.187345,30.167281,0
+        -97.156970,30.201031,0
+        -97.153595,30.224656,0
+        -97.156970,30.278656,0
+        -97.180595,30.366406,0
+        -97.224470,30.430531,0
+        -97.295345,30.518281,0
+        -97.383095,30.575656,0
+        -97.447220,30.606031,0
+        -97.487720,30.606031,0
+        -97.514720,30.585781,0
+        -97.534970,30.555406,0
+        -97.534970,30.521656,0
+        -97.467470,30.477781,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -111.585500,25.395469,0
+        -111.600499,25.365471,0
+        -111.612499,25.350471,0
+        -111.627499,25.332471,0
+        -111.640999,25.317471,0
+        -111.666499,25.290471,0
+        -111.684499,25.272471,0
+        -111.699499,25.254471,0
+        -111.712999,25.236471,0
+        -111.717499,25.224471,0
+        -111.717499,25.203471,0
+        -111.705499,25.186971,0
+        -111.678499,25.183971,0
+        -111.651499,25.189971,0
+        -111.621499,25.209471,0
+        -111.591499,25.225971,0
+        -111.565999,25.251471,0
+        -111.547999,25.278471,0
+        -111.525499,25.308471,0
+        -111.504499,25.338471,0
+        -111.489499,25.365471,0
+        -111.489499,25.389471,0
+        -111.501499,25.404471,0
+        -111.522499,25.414971,0
+        -111.544999,25.419471,0
+        -111.561499,25.416471,0
+        -111.561499,25.416471,0
+        -111.585500,25.395469,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.670263,29.906201,0
+        -91.670263,29.935452,0
+        -91.690513,29.960202,0
+        -91.715263,29.969202,0
+        -91.740013,29.969202,0
+        -91.764763,29.957952,0
+        -91.778263,29.948952,0
+        -91.791763,29.935452,0
+        -91.800763,29.908452,0
+        -91.800763,29.885952,0
+        -91.805263,29.858952,0
+        -91.812013,29.845452,0
+        -91.823263,29.825202,0
+        -91.834513,29.809452,0
+        -91.843513,29.789202,0
+        -91.848013,29.775702,0
+        -91.848013,29.753202,0
+        -91.839013,29.739702,0
+        -91.821013,29.739702,0
+        -91.805263,29.741952,0
+        -91.791763,29.746452,0
+        -91.760263,29.768952,0
+        -91.715263,29.800452,0
+        -91.697263,29.818452,0
+        -91.683763,29.840952,0
+        -91.670263,29.865702,0
+        -91.670263,29.906201,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.674763,30.047951,0
+        -91.697263,30.056952,0
+        -91.724263,30.054702,0
+        -91.746763,30.036702,0
+        -91.760263,30.020952,0
+        -91.773763,29.998452,0
+        -91.787263,29.982702,0
+        -91.807513,29.962452,0
+        -91.816513,29.953452,0
+        -91.836763,29.939952,0
+        -91.863763,29.921952,0
+        -91.884013,29.908452,0
+        -91.913263,29.885952,0
+        -91.944763,29.861202,0
+        -91.976263,29.838702,0
+        -91.994263,29.804952,0
+        -91.998763,29.773452,0
+        -91.992013,29.759952,0
+        -91.976263,29.750952,0
+        -91.962763,29.750952,0
+        -91.949263,29.750952,0
+        -91.929013,29.762202,0
+        -91.895263,29.784702,0
+        -91.868263,29.800452,0
+        -91.834513,29.822952,0
+        -91.814263,29.840952,0
+        -91.787263,29.865702,0
+        -91.767013,29.883702,0
+        -91.746763,29.903952,0
+        -91.726513,29.912952,0
+        -91.697263,29.933202,0
+        -91.681513,29.955702,0
+        -91.670263,29.973702,0
+        -91.665763,29.989452,0
+        -91.659013,30.009702,0
+        -91.659013,30.020952,0
+        -91.674763,30.047951,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.913263,29.978201,0
+        -91.902013,30.005202,0
+        -91.908763,30.016452,0
+        -91.924513,30.016452,0
+        -91.942513,30.016452,0
+        -91.962763,30.005202,0
+        -91.978513,29.989452,0
+        -91.996513,29.962452,0
+        -92.012263,29.928702,0
+        -92.025763,29.881452,0
+        -92.043763,29.836452,0
+        -92.048263,29.804952,0
+        -92.034763,29.789202,0
+        -92.025763,29.789202,0
+        -92.016763,29.789202,0
+        -91.998763,29.798202,0
+        -91.976263,29.818452,0
+        -91.953763,29.838702,0
+        -91.938013,29.876952,0
+        -91.929013,29.908452,0
+        -91.913263,29.978201,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.958263,29.989451,0
+        -91.940263,30.029952,0
+        -91.940263,30.047952,0
+        -91.967263,30.052452,0
+        -91.983013,30.052452,0
+        -92.019013,30.034452,0
+        -92.043763,30.014202,0
+        -92.088763,29.955702,0
+        -92.122513,29.888202,0
+        -92.147263,29.836452,0
+        -92.183825,29.727327,0
+        -92.193950,29.676702,0
+        -92.204075,29.615952,0
+        -92.214200,29.540014,0
+        -92.214200,29.484327,0
+        -92.224325,29.443827,0
+        -92.234450,29.398264,0
+        -92.259763,29.357764,0
+        -92.285075,29.317264,0
+        -92.300263,29.271702,0
+        -92.315450,29.231202,0
+        -92.315450,29.180577,0
+        -92.295200,29.145139,0
+        -92.259763,29.145139,0
+        -92.234450,29.150202,0
+        -92.214200,29.170452,0
+        -92.163575,29.251452,0
+        -92.153450,29.322327,0
+        -92.133200,29.443827,0
+        -92.118013,29.534952,0
+        -92.112950,29.585577,0
+        -92.097763,29.656452,0
+        -92.092700,29.737452,0
+        -92.077513,29.798202,0
+        -92.047138,29.853889,0
+        -91.958263,29.989451,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.191700,29.931514,0
+        -92.166950,29.954014,0
+        -92.160200,29.972014,0
+        -92.157950,29.981014,0
+        -92.160200,29.994514,0
+        -92.175950,30.005764,0
+        -92.191700,30.008014,0
+        -92.220950,30.008014,0
+        -92.250200,29.990014,0
+        -92.268200,29.967514,0
+        -92.297450,29.913514,0
+        -92.310950,29.884264,0
+        -92.319950,29.859514,0
+        -92.324450,29.825764,0
+        -92.319950,29.796514,0
+        -92.308700,29.769514,0
+        -92.290700,29.760514,0
+        -92.265950,29.756014,0
+        -92.236700,29.762764,0
+        -92.211950,29.774014,0
+        -92.191700,29.792014,0
+        -92.180450,29.807764,0
+        -92.180450,29.837014,0
+        -92.184950,29.864014,0
+        -92.191700,29.877514,0
+        -92.191700,29.891014,0
+        -92.196200,29.902264,0
+        -92.198450,29.904514,0
+        -92.191700,29.931514,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.076950,30.028264,0
+        -92.110700,30.062014,0
+        -92.119700,30.102514,0
+        -92.135450,30.145264,0
+        -92.155700,30.174514,0
+        -92.196200,30.194764,0
+        -92.236700,30.199264,0
+        -92.292950,30.188014,0
+        -92.353700,30.147514,0
+        -92.376200,30.118264,0
+        -92.407700,30.075514,0
+        -92.427950,30.053014,0
+        -92.457200,30.035014,0
+        -92.484200,30.017014,0
+        -92.529200,29.999014,0
+        -92.562950,29.976514,0
+        -92.594450,29.951764,0
+        -92.610200,29.902264,0
+        -92.605700,29.859514,0
+        -92.574200,29.830264,0
+        -92.531450,29.816764,0
+        -92.481950,29.814514,0
+        -92.443700,29.814514,0
+        -92.425700,29.814514,0
+        -92.398700,29.814514,0
+        -92.367200,29.814514,0
+        -92.322200,29.814514,0
+        -92.290700,29.805514,0
+        -92.268200,29.783014,0
+        -92.254700,29.760514,0
+        -92.245700,29.729014,0
+        -92.198450,29.713264,0
+        -92.157950,29.713264,0
+        -92.112950,29.738014,0
+        -92.088200,29.785264,0
+        -92.088200,29.823514,0
+        -92.101700,29.859514,0
+        -92.101700,29.891014,0
+        -92.101700,29.927014,0
+        -92.085950,29.954014,0
+        -92.070200,29.965264,0
+        -92.058950,29.981014,0
+        -92.058950,29.992264,0
+        -92.076950,30.028264,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -93.150200,30.138514,0
+        -93.102950,30.098014,0
+        -93.066950,30.093514,0
+        -93.046700,30.113764,0
+        -93.039950,30.134014,0
+        -93.039950,30.156514,0
+        -93.046700,30.181264,0
+        -93.046700,30.212764,0
+        -93.051200,30.228514,0
+        -93.064700,30.248764,0
+        -93.084950,30.260014,0
+        -93.105200,30.260014,0
+        -93.132200,30.260014,0
+        -93.163700,30.251014,0
+        -93.190700,30.235264,0
+        -93.210950,30.219514,0
+        -93.226700,30.203764,0
+        -93.235700,30.192514,0
+        -93.235700,30.174514,0
+        -93.231200,30.154264,0
+        -93.208700,30.145264,0
+        -93.195200,30.145264,0
+        -93.179450,30.145264,0
+        -93.163700,30.143014,0
+        -93.150200,30.138514,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.947700,30.174514,0
+        -92.916200,30.174514,0
+        -92.898200,30.170014,0
+        -92.880200,30.147514,0
+        -92.866700,30.127264,0
+        -92.855450,30.109264,0
+        -92.846450,30.104764,0
+        -92.828450,30.107014,0
+        -92.817200,30.111514,0
+        -92.808200,30.129514,0
+        -92.808200,30.145264,0
+        -92.810450,30.190264,0
+        -92.826200,30.210514,0
+        -92.859950,30.233014,0
+        -92.893700,30.246514,0
+        -92.920700,30.246514,0
+        -92.963450,30.233014,0
+        -92.976950,30.219514,0
+        -92.981450,30.199264,0
+        -92.981450,30.188014,0
+        -92.970200,30.176764,0
+        -92.947700,30.174514,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.256950,30.377014,0
+        -92.220950,30.347764,0
+        -92.202950,30.334264,0
+        -92.182700,30.325264,0
+        -92.164700,30.334264,0
+        -92.151200,30.343264,0
+        -92.151200,30.365764,0
+        -92.175950,30.381514,0
+        -92.211950,30.401764,0
+        -92.247950,30.431014,0
+        -92.274950,30.462514,0
+        -92.306450,30.498514,0
+        -92.344700,30.503014,0
+        -92.367200,30.491764,0
+        -92.373950,30.478264,0
+        -92.369450,30.460264,0
+        -92.340200,30.437764,0
+        -92.315450,30.419764,0
+        -92.256950,30.377014,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.779950,30.208264,0
+        -91.779950,30.235264,0
+        -91.800200,30.266764,0
+        -91.822700,30.284764,0
+        -91.845200,30.298264,0
+        -91.874450,30.307264,0
+        -91.914950,30.293764,0
+        -91.946450,30.269014,0
+        -91.955450,30.233014,0
+        -91.955450,30.203764,0
+        -91.937450,30.165514,0
+        -91.894700,30.127264,0
+        -91.860950,30.104764,0
+        -91.818200,30.086764,0
+        -91.786700,30.091264,0
+        -91.779950,30.098014,0
+        -91.764200,30.127264,0
+        -91.761950,30.158764,0
+        -91.766450,30.170014,0
+        -91.779950,30.208264,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.872200,30.572764,0
+        -91.847450,30.521014,0
+        -91.822700,30.473764,0
+        -91.806950,30.442264,0
+        -91.793450,30.426514,0
+        -91.773200,30.424264,0
+        -91.768700,30.424264,0
+        -91.761950,30.428764,0
+        -91.757450,30.449014,0
+        -91.757450,30.460264,0
+        -91.766450,30.476014,0
+        -91.773200,30.487264,0
+        -91.788950,30.523264,0
+        -91.791200,30.559264,0
+        -91.795700,30.599764,0
+        -91.809200,30.642514,0
+        -91.829450,30.653764,0
+        -91.860950,30.653764,0
+        -91.874450,30.638014,0
+        -91.874450,30.633514,0
+        -91.872200,30.572764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.049950,30.590764,0
+        -92.022950,30.570514,0
+        -91.995950,30.554764,0
+        -91.973450,30.554764,0
+        -91.950950,30.577264,0
+        -91.948700,30.613264,0
+        -91.953200,30.638014,0
+        -91.977950,30.658264,0
+        -92.004950,30.667264,0
+        -92.031950,30.667264,0
+        -92.065700,30.658264,0
+        -92.076950,30.644764,0
+        -92.076950,30.631264,0
+        -92.049950,30.590764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.932950,30.320764,0
+        -91.914950,30.320764,0
+        -91.892450,30.336514,0
+        -91.887950,30.365764,0
+        -91.890200,30.379264,0
+        -91.903700,30.388264,0
+        -91.930700,30.401764,0
+        -91.964450,30.419764,0
+        -91.986950,30.428764,0
+        -92.007200,30.428764,0
+        -92.022950,30.424264,0
+        -92.036450,30.406264,0
+        -92.036450,30.374764,0
+        -92.020700,30.347764,0
+        -92.004950,30.341014,0
+        -91.991450,30.336514,0
+        -91.971200,30.334264,0
+        -91.932950,30.320764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.698950,30.595264,0
+        -91.653950,30.559264,0
+        -91.631450,30.559264,0
+        -91.613450,30.568264,0
+        -91.602200,30.590764,0
+        -91.602200,30.604264,0
+        -91.608950,30.622264,0
+        -91.635950,30.644764,0
+        -91.660700,30.671764,0
+        -91.694450,30.701014,0
+        -91.703450,30.712264,0
+        -91.728200,30.737014,0
+        -91.764200,30.770764,0
+        -91.802450,30.775264,0
+        -91.822700,30.766264,0
+        -91.838450,30.746014,0
+        -91.829450,30.721264,0
+        -91.811450,30.701014,0
+        -91.788950,30.680764,0
+        -91.761950,30.651514,0
+        -91.698950,30.595264,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.615700,30.532264,0
+        -91.586450,30.491764,0
+        -91.559450,30.464764,0
+        -91.541450,30.446764,0
+        -91.525700,30.444514,0
+        -91.505450,30.446764,0
+        -91.496450,30.455764,0
+        -91.496450,30.482764,0
+        -91.509950,30.509764,0
+        -91.536950,30.539014,0
+        -91.561700,30.568264,0
+        -91.588700,30.572764,0
+        -91.611200,30.570514,0
+        -91.622450,30.559264,0
+        -91.622450,30.545764,0
+        -91.615700,30.532264,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.723700,30.815764,0
+        -91.687700,30.777514,0
+        -91.676450,30.748264,0
+        -91.656200,30.716764,0
+        -91.622450,30.698764,0
+        -91.593200,30.692014,0
+        -91.577450,30.685264,0
+        -91.563950,30.667264,0
+        -91.548200,30.665014,0
+        -91.527950,30.671764,0
+        -91.509950,30.685264,0
+        -91.509950,30.698764,0
+        -91.514450,30.730264,0
+        -91.532450,30.766264,0
+        -91.563950,30.786514,0
+        -91.595450,30.806764,0
+        -91.620200,30.829264,0
+        -91.671950,30.865264,0
+        -91.703450,30.887764,0
+        -91.723700,30.887764,0
+        -91.739450,30.878764,0
+        -91.739450,30.865264,0
+        -91.739450,30.860764,0
+        -91.723700,30.815764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.561700,30.622264,0
+        -91.532450,30.581764,0
+        -91.523450,30.566014,0
+        -91.514450,30.548014,0
+        -91.498700,30.532264,0
+        -91.485200,30.527764,0
+        -91.464950,30.536764,0
+        -91.453700,30.561514,0
+        -91.460450,30.602014,0
+        -91.478450,30.626764,0
+        -91.500950,30.647014,0
+        -91.534700,30.662764,0
+        -91.554950,30.662764,0
+        -91.563950,30.649264,0
+        -91.561700,30.622264,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.455950,30.498514,0
+        -91.410950,30.473764,0
+        -91.370450,30.464764,0
+        -91.338950,30.455764,0
+        -91.316450,30.453514,0
+        -91.305200,30.458014,0
+        -91.300700,30.478264,0
+        -91.309700,30.491764,0
+        -91.332200,30.505264,0
+        -91.363700,30.514264,0
+        -91.397450,30.545764,0
+        -91.410950,30.561514,0
+        -91.433450,30.566014,0
+        -91.453700,30.566014,0
+        -91.482950,30.548014,0
+        -91.487450,30.532264,0
+        -91.482950,30.523264,0
+        -91.455950,30.498514,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.527950,30.788764,0
+        -91.487450,30.755014,0
+        -91.464950,30.730264,0
+        -91.460450,30.725764,0
+        -91.455950,30.725764,0
+        -91.428950,30.696514,0
+        -91.426700,30.696514,0
+        -91.406450,30.696514,0
+        -91.395200,30.703264,0
+        -91.386200,30.721264,0
+        -91.388450,30.755014,0
+        -91.415450,30.788764,0
+        -91.446950,30.813514,0
+        -91.491950,30.842764,0
+        -91.509950,30.842764,0
+        -91.532450,30.831514,0
+        -91.532450,30.829264,0
+        -91.527950,30.788764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.297450,31.002514,0
+        -92.241200,30.977764,0
+        -92.205200,30.950764,0
+        -92.175950,30.928264,0
+        -92.137700,30.901264,0
+        -92.108450,30.894514,0
+        -92.090450,30.899014,0
+        -92.081450,30.905764,0
+        -92.076950,30.928264,0
+        -92.088200,30.959764,0
+        -92.103950,30.971014,0
+        -92.139950,31.000264,0
+        -92.180450,31.027264,0
+        -92.214200,31.045264,0
+        -92.252450,31.058764,0
+        -92.265950,31.058764,0
+        -92.295200,31.043014,0
+        -92.310950,31.027264,0
+        -92.310950,31.027264,0
+        -92.297450,31.002514,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.531450,31.189264,0
+        -92.490950,31.133014,0
+        -92.479700,31.106014,0
+        -92.454950,31.065514,0
+        -92.439200,31.061014,0
+        -92.412200,31.058764,0
+        -92.391950,31.058764,0
+        -92.376200,31.072264,0
+        -92.371700,31.090264,0
+        -92.373950,31.115014,0
+        -92.391950,31.146514,0
+        -92.403200,31.171264,0
+        -92.430200,31.220764,0
+        -92.445950,31.270264,0
+        -92.461700,31.292764,0
+        -92.488700,31.297264,0
+        -92.517950,31.295014,0
+        -92.544950,31.270264,0
+        -92.553950,31.238764,0
+        -92.531450,31.189264,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.322200,31.133014,0
+        -92.315450,31.133014,0
+        -92.295200,31.119514,0
+        -92.283950,31.112764,0
+        -92.265950,31.094764,0
+        -92.245700,31.083514,0
+        -92.225450,31.074514,0
+        -92.205200,31.074514,0
+        -92.187200,31.090264,0
+        -92.184950,31.108264,0
+        -92.187200,31.130764,0
+        -92.207450,31.153264,0
+        -92.225450,31.166764,0
+        -92.245700,31.175764,0
+        -92.274950,31.200514,0
+        -92.299700,31.209514,0
+        -92.328950,31.209514,0
+        -92.351450,31.193764,0
+        -92.362700,31.162264,0
+        -92.353700,31.144264,0
+        -92.351450,31.144264,0
+        -92.322200,31.133014,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.977950,32.079139,0
+        -91.954325,32.031889,0
+        -91.930700,31.988014,0
+        -91.903700,31.954264,0
+        -91.873325,31.934014,0
+        -91.849700,31.940764,0
+        -91.836200,31.947514,0
+        -91.805825,31.981264,0
+        -91.805825,32.001514,0
+        -91.809200,32.069014,0
+        -91.836200,32.096014,0
+        -91.866575,32.116264,0
+        -91.910450,32.136514,0
+        -91.964450,32.150014,0
+        -91.988075,32.143264,0
+        -91.994825,32.129764,0
+        -91.977950,32.079139,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.899325,32.966764,0
+        -92.879075,32.912764,0
+        -92.848700,32.841889,0
+        -92.811575,32.804764,0
+        -92.771075,32.750764,0
+        -92.730575,32.696764,0
+        -92.713700,32.663014,0
+        -92.696825,32.659639,0
+        -92.683325,32.659639,0
+        -92.656325,32.659639,0
+        -92.642825,32.673139,0
+        -92.636075,32.710264,0
+        -92.646200,32.730514,0
+        -92.673200,32.764264,0
+        -92.703575,32.825014,0
+        -92.717075,32.906014,0
+        -92.737325,32.970139,0
+        -92.777825,33.041014,0
+        -92.811575,33.061264,0
+        -92.858825,33.061264,0
+        -92.872325,33.061264,0
+        -92.879075,33.047764,0
+        -92.899325,32.966764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -93.712700,30.992389,0
+        -93.695825,30.982264,0
+        -93.655325,30.935014,0
+        -93.621575,30.891139,0
+        -93.591200,30.827014,0
+        -93.584450,30.786514,0
+        -93.574325,30.752764,0
+        -93.550700,30.739264,0
+        -93.533825,30.739264,0
+        -93.530450,30.739264,0
+        -93.513575,30.759514,0
+        -93.510200,30.800014,0
+        -93.510200,30.847264,0
+        -93.533825,30.924889,0
+        -93.550700,30.975514,0
+        -93.587825,31.049764,0
+        -93.624950,31.090264,0
+        -93.672200,31.120639,0
+        -93.685700,31.124014,0
+        -93.709325,31.124014,0
+        -93.736325,31.076764,0
+        -93.736325,31.046389,0
+        -93.736325,31.026139,0
+        -93.712700,30.992389,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.013075,31.232014,0
+        -93.959075,31.171264,0
+        -93.935450,31.113889,0
+        -93.928700,31.059889,0
+        -93.928700,31.022764,0
+        -93.918575,30.989014,0
+        -93.898325,30.978889,0
+        -93.884825,30.975514,0
+        -93.867950,30.978889,0
+        -93.854450,30.995764,0
+        -93.844325,31.029514,0
+        -93.844325,31.070014,0
+        -93.844325,31.113889,0
+        -93.844325,31.178014,0
+        -93.847700,31.232014,0
+        -93.878075,31.289389,0
+        -93.932075,31.340014,0
+        -93.972575,31.343389,0
+        -94.013075,31.343389,0
+        -94.046825,31.319764,0
+        -94.036700,31.272514,0
+        -94.013075,31.232014,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -93.543950,31.961014,0
+        -93.452825,31.930639,0
+        -93.371825,31.886764,0
+        -93.317825,31.829389,0
+        -93.277325,31.788889,0
+        -93.253700,31.755139,0
+        -93.233450,31.718014,0
+        -93.216575,31.691014,0
+        -93.192950,31.691014,0
+        -93.179450,31.691014,0
+        -93.155825,31.704514,0
+        -93.149075,31.718014,0
+        -93.149075,31.755139,0
+        -93.176075,31.826014,0
+        -93.230075,31.893514,0
+        -93.284075,31.967764,0
+        -93.344825,32.035264,0
+        -93.432575,32.106139,0
+        -93.479825,32.123014,0
+        -93.533825,32.123014,0
+        -93.567575,32.109514,0
+        -93.608075,32.075764,0
+        -93.624950,32.038639,0
+        -93.621575,32.001514,0
+        -93.601325,31.981264,0
+        -93.543950,31.961014,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.168326,31.620139,0
+        -94.154825,31.579639,0
+        -94.161575,31.532389,0
+        -94.161575,31.502014,0
+        -94.161575,31.471639,0
+        -94.154825,31.441264,0
+        -94.114325,31.421014,0
+        -94.073825,31.414264,0
+        -94.040075,31.427764,0
+        -94.002950,31.495264,0
+        -93.982700,31.569514,0
+        -93.975950,31.657264,0
+        -93.992825,31.751764,0
+        -94.067075,31.893514,0
+        -94.121075,31.947514,0
+        -94.195325,31.994764,0
+        -94.249325,31.994764,0
+        -94.330325,31.994764,0
+        -94.370825,31.967764,0
+        -94.380950,31.954264,0
+        -94.397825,31.913764,0
+        -94.397825,31.890139,0
+        -94.397825,31.853014,0
+        -94.387700,31.799014,0
+        -94.347200,31.758514,0
+        -94.313450,31.731514,0
+        -94.262825,31.704514,0
+        -94.229075,31.697764,0
+        -94.198700,31.677514,0
+        -94.168326,31.620139,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.266201,29.817889,0
+        -94.266200,29.774014,0
+        -94.283075,29.747014,0
+        -94.296575,29.733514,0
+        -94.337075,29.720014,0
+        -94.387700,29.720014,0
+        -94.418075,29.736889,0
+        -94.428200,29.780764,0
+        -94.441700,29.855014,0
+        -94.434950,29.888764,0
+        -94.428200,29.909014,0
+        -94.411325,29.922514,0
+        -94.397825,29.929264,0
+        -94.343825,29.939389,0
+        -94.323575,29.939389,0
+        -94.306700,29.936014,0
+        -94.293200,29.919139,0
+        -94.279700,29.888764,0
+        -94.276325,29.875264,0
+        -94.266201,29.817889,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.499075,29.828014,0
+        -94.472075,29.898889,0
+        -94.458575,29.929264,0
+        -94.431575,29.949514,0
+        -94.424825,29.959639,0
+        -94.414700,30.003514,0
+        -94.448450,30.057514,0
+        -94.519325,30.084514,0
+        -94.563200,30.084514,0
+        -94.647575,30.087889,0
+        -94.711700,30.044014,0
+        -94.745450,30.023764,0
+        -94.758950,29.996764,0
+        -94.762325,29.949514,0
+        -94.748825,29.915764,0
+        -94.715075,29.898889,0
+        -94.701575,29.882014,0
+        -94.694825,29.851639,0
+        -94.654325,29.807764,0
+        -94.634075,29.784139,0
+        -94.607075,29.767264,0
+        -94.573325,29.763889,0
+        -94.539575,29.767264,0
+        -94.515950,29.787514,0
+        -94.499075,29.828014,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.816326,30.887764,0
+        -94.816325,30.833764,0
+        -94.796075,30.762889,0
+        -94.762325,30.725764,0
+        -94.735325,30.719014,0
+        -94.708325,30.719014,0
+        -94.667825,30.732514,0
+        -94.634075,30.759514,0
+        -94.596950,30.789889,0
+        -94.563200,30.827014,0
+        -94.542950,30.854014,0
+        -94.515950,30.894514,0
+        -94.488950,30.955264,0
+        -94.499075,31.022764,0
+        -94.532825,31.083514,0
+        -94.583450,31.124014,0
+        -94.661075,31.154389,0
+        -94.735325,31.167889,0
+        -94.782575,31.167889,0
+        -94.836575,31.164514,0
+        -94.873700,31.140889,0
+        -94.890575,31.120639,0
+        -94.897325,31.076764,0
+        -94.890575,31.022764,0
+        -94.873700,30.995764,0
+        -94.843325,30.958639,0
+        -94.812950,30.921514,0
+        -94.816326,30.887764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -95.207825,31.066639,0
+        -95.214575,30.995764,0
+        -95.217950,30.941764,0
+        -95.238200,30.894514,0
+        -95.255075,30.857389,0
+        -95.271950,30.827014,0
+        -95.298950,30.783139,0
+        -95.305700,30.746014,0
+        -95.305700,30.715639,0
+        -95.312450,30.668389,0
+        -95.309075,30.648139,0
+        -95.305700,30.631264,0
+        -95.288825,30.624514,0
+        -95.268575,30.627889,0
+        -95.255075,30.641389,0
+        -95.238200,30.681889,0
+        -95.231450,30.725764,0
+        -95.214575,30.773014,0
+        -95.197700,30.810139,0
+        -95.170700,30.854014,0
+        -95.157200,30.877639,0
+        -95.136950,30.931639,0
+        -95.130200,30.968764,0
+        -95.130200,31.026139,0
+        -95.147075,31.063264,0
+        -95.163950,31.083514,0
+        -95.180825,31.090264,0
+        -95.197700,31.086889,0
+        -95.207825,31.066639,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -95.123450,30.857389,0
+        -95.093075,30.823639,0
+        -95.042450,30.810139,0
+        -95.005325,30.820264,0
+        -94.968200,30.877639,0
+        -94.961450,30.965389,0
+        -94.954700,31.073389,0
+        -94.971575,31.161139,0
+        -94.988450,31.225264,0
+        -95.045825,31.319764,0
+        -95.076200,31.350139,0
+        -95.133575,31.397389,0
+        -95.180825,31.421014,0
+        -95.251700,31.437889,0
+        -95.305700,31.451389,0
+        -95.386700,31.421014,0
+        -95.406950,31.394014,0
+        -95.423825,31.343389,0
+        -95.423825,31.289389,0
+        -95.383325,31.201639,0
+        -95.336075,31.157764,0
+        -95.295575,31.113889,0
+        -95.244950,31.056514,0
+        -95.211200,31.012639,0
+        -95.177450,30.972139,0
+        -95.163950,30.935014,0
+        -95.150450,30.914764,0
+        -95.123450,30.857389,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.676263,32.217514,0
+        -94.666138,32.210764,0
+        -94.602013,32.150014,0
+        -94.554763,32.099389,0
+        -94.514263,32.035264,0
+        -94.500763,31.988014,0
+        -94.480513,31.954264,0
+        -94.460263,31.907014,0
+        -94.426513,31.886764,0
+        -94.389388,31.866514,0
+        -94.352263,31.873264,0
+        -94.338763,31.896889,0
+        -94.325263,31.934014,0
+        -94.325263,32.011639,0
+        -94.338763,32.062264,0
+        -94.359013,32.126389,0
+        -94.372513,32.170264,0
+        -94.429888,32.278264,0
+        -94.494013,32.369389,0
+        -94.551388,32.413264,0
+        -94.608763,32.423389,0
+        -94.656013,32.399764,0
+        -94.713388,32.349139,0
+        -94.730263,32.325514,0
+        -94.737013,32.264764,0
+        -94.676263,32.217514,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.881763,35.018764,0
+        -91.837888,34.971514,0
+        -91.797388,34.931014,0
+        -91.763638,34.893889,0
+        -91.736638,34.856764,0
+        -91.716388,34.823014,0
+        -91.689388,34.796014,0
+        -91.662388,34.796014,0
+        -91.642138,34.809514,0
+        -91.628638,34.823014,0
+        -91.615138,34.853389,0
+        -91.615138,34.910764,0
+        -91.625263,34.951264,0
+        -91.642138,34.971514,0
+        -91.689388,35.015389,0
+        -91.699513,35.039014,0
+        -91.740013,35.082889,0
+        -91.800763,35.120014,0
+        -91.861513,35.133514,0
+        -91.895263,35.126764,0
+        -91.905388,35.113264,0
+        -91.905388,35.109889,0
+        -91.881763,35.018764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.044763,35.339389,0
+        -91.034638,35.295514,0
+        -91.021138,35.255014,0
+        -91.000888,35.207764,0
+        -90.970513,35.177389,0
+        -90.946888,35.174014,0
+        -90.913138,35.201014,0
+        -90.899638,35.228014,0
+        -90.896263,35.288764,0
+        -90.899638,35.336014,0
+        -90.913138,35.390014,0
+        -90.930013,35.417014,0
+        -90.980638,35.447389,0
+        -91.021138,35.450764,0
+        -91.034638,35.444014,0
+        -91.051513,35.427139,0
+        -91.044763,35.339389,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -97.163568,30.085357,0
+        -97.072443,30.186608,0
+        -97.021818,30.277733,0
+        -96.950943,30.318233,0
+        -96.869943,30.358733,0
+        -96.814255,30.378983,0
+        -96.738318,30.429608,0
+        -96.702880,30.530858,0
+        -96.702880,30.662483,0
+        -96.738318,30.743483,0
+        -96.829443,30.814358,0
+        -96.925630,30.864983,0
+        -97.072443,30.925733,0
+        -97.214193,30.986483,0
+        -97.310380,30.996608,0
+        -97.416693,30.996608,0
+        -97.502755,30.971296,0
+        -97.538193,30.915608,0
+        -97.538193,30.854858,0
+        -97.528068,30.783983,0
+        -97.492630,30.692858,0
+        -97.467318,30.627046,0
+        -97.426818,30.556171,0
+        -97.391380,30.490358,0
+        -97.376193,30.394171,0
+        -97.355943,30.292921,0
+        -97.340755,30.186608,0
+        -97.340755,30.125858,0
+        -97.335693,30.039796,0
+        -97.315443,30.019546,0
+        -97.264818,30.014483,0
+        -97.229380,30.024608,0
+        -97.204068,30.044858,0
+        -97.163568,30.085357,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -97.659692,31.477545,0
+        -97.679943,31.259858,0
+        -97.690068,31.168733,0
+        -97.740693,31.077608,0
+        -97.816630,31.052296,0
+        -97.862193,31.062421,0
+        -97.872318,31.107983,0
+        -97.892568,31.168733,0
+        -97.892568,31.254796,0
+        -97.892568,31.371233,0
+        -97.892568,31.502858,0
+        -97.892568,31.634483,0
+        -97.892568,31.700296,0
+        -97.882443,31.766108,0
+        -97.831818,31.811671,0
+        -97.796380,31.831921,0
+        -97.755880,31.836983,0
+        -97.705255,31.836983,0
+        -97.649568,31.836983,0
+        -97.619193,31.836983,0
+        -97.583755,31.816733,0
+        -97.558443,31.776233,0
+        -97.553380,31.715483,0
+        -97.558443,31.674983,0
+        -97.573630,31.614233,0
+        -97.598943,31.563608,0
+        -97.659692,31.477545,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -108.584793,26.532691,0
+        -108.631292,26.478692,0
+        -108.652292,26.451692,0
+        -108.668792,26.427692,0
+        -108.689792,26.406692,0
+        -108.703292,26.391692,0
+        -108.721292,26.370692,0
+        -108.739292,26.349692,0
+        -108.751292,26.334692,0
+        -108.758792,26.319692,0
+        -108.763292,26.298692,0
+        -108.752792,26.273192,0
+        -108.739292,26.267192,0
+        -108.716792,26.268692,0
+        -108.688292,26.286692,0
+        -108.643292,26.322692,0
+        -108.614792,26.355692,0
+        -108.587792,26.397692,0
+        -108.554792,26.435192,0
+        -108.533792,26.457692,0
+        -108.511292,26.480192,0
+        -108.491792,26.505692,0
+        -108.487292,26.525192,0
+        -108.487292,26.541692,0
+        -108.496292,26.550692,0
+        -108.520292,26.559692,0
+        -108.539792,26.559692,0
+        -108.584793,26.532691,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -107.292449,24.517676,0
+        -107.292449,24.576177,0
+        -107.274449,24.634677,0
+        -107.256449,24.677427,0
+        -107.233949,24.717927,0
+        -107.213699,24.760677,0
+        -107.197949,24.803427,0
+        -107.202449,24.864177,0
+        -107.236199,24.895677,0
+        -107.283449,24.906927,0
+        -107.314949,24.906927,0
+        -107.384699,24.882177,0
+        -107.436449,24.857427,0
+        -107.485949,24.830427,0
+        -107.533199,24.803427,0
+        -107.553449,24.787677,0
+        -107.571449,24.767427,0
+        -107.575949,24.740427,0
+        -107.573699,24.708927,0
+        -107.539949,24.672927,0
+        -107.512949,24.668427,0
+        -107.481449,24.657177,0
+        -107.454449,24.630177,0
+        -107.438699,24.609927,0
+        -107.429699,24.585177,0
+        -107.429699,24.549177,0
+        -107.429699,24.535677,0
+        -107.418449,24.510927,0
+        -107.404949,24.492927,0
+        -107.380199,24.479427,0
+        -107.348699,24.477177,0
+        -107.323949,24.477177,0
+        -107.303699,24.479427,0
+        -107.287949,24.490677,0
+        -107.292449,24.517676,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -111.398418,25.442145,0
+        -111.470417,25.453395,0
+        -111.519917,25.473645,0
+        -111.564917,25.516395,0
+        -111.596417,25.545645,0
+        -111.641417,25.563645,0
+        -111.677417,25.568145,0
+        -111.733667,25.570395,0
+        -111.783167,25.570395,0
+        -111.825917,25.559145,0
+        -111.864167,25.536645,0
+        -111.888917,25.518645,0
+        -111.909167,25.500645,0
+        -111.920417,25.484895,0
+        -111.929417,25.448895,0
+        -111.924917,25.424145,0
+        -111.897917,25.399395,0
+        -111.870917,25.394895,0
+        -111.843917,25.374645,0
+        -111.825917,25.356645,0
+        -111.798917,25.329645,0
+        -111.758417,25.327395,0
+        -111.744917,25.327395,0
+        -111.693167,25.354395,0
+        -111.663917,25.365645,0
+        -111.645917,25.365645,0
+        -111.625667,25.370145,0
+        -111.603167,25.370145,0
+        -111.582917,25.370145,0
+        -111.537917,25.363395,0
+        -111.501917,25.356645,0
+        -111.461417,25.352145,0
+        -111.429917,25.352145,0
+        -111.402917,25.352145,0
+        -111.384917,25.365645,0
+        -111.366917,25.392645,0
+        -111.366917,25.415145,0
+        -111.373667,25.421895,0
+        -111.398418,25.442145,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -111.258918,25.471395,0
+        -111.321917,25.478145,0
+        -111.357917,25.460145,0
+        -111.393917,25.426395,0
+        -111.416417,25.365645,0
+        -111.454667,25.302645,0
+        -111.501917,25.235145,0
+        -111.537917,25.187895,0
+        -111.555917,25.160895,0
+        -111.578417,25.124895,0
+        -111.591917,25.104645,0
+        -111.605417,25.079895,0
+        -111.609917,25.052895,0
+        -111.609917,25.025895,0
+        -111.605417,24.998895,0
+        -111.578417,24.996645,0
+        -111.537917,24.998895,0
+        -111.477167,25.050645,0
+        -111.443417,25.082145,0
+        -111.434417,25.095645,0
+        -111.418667,25.122645,0
+        -111.375917,25.199145,0
+        -111.351167,25.244145,0
+        -111.321917,25.286895,0
+        -111.279167,25.320645,0
+        -111.238667,25.338645,0
+        -111.177917,25.370145,0
+        -111.135167,25.383645,0
+        -111.065417,25.406145,0
+        -111.004667,25.444395,0
+        -110.973167,25.489395,0
+        -110.970917,25.538895,0
+        -110.988917,25.572645,0
+        -111.029417,25.590645,0
+        -111.072167,25.590645,0
+        -111.108167,25.577145,0
+        -111.139667,25.556895,0
+        -111.164417,25.536645,0
+        -111.189167,25.509645,0
+        -111.207167,25.493895,0
+        -111.222917,25.482645,0
+        -111.258918,25.471395,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -111.506418,25.334145,0
+        -111.555917,25.316145,0
+        -111.609917,25.291395,0
+        -111.636917,25.284645,0
+        -111.686417,25.268895,0
+        -111.711167,25.255395,0
+        -111.726917,25.239645,0
+        -111.733667,25.212645,0
+        -111.726917,25.190145,0
+        -111.697667,25.172145,0
+        -111.666167,25.169895,0
+        -111.618917,25.190145,0
+        -111.569417,25.217145,0
+        -111.533417,25.232895,0
+        -111.501917,25.244145,0
+        -111.470417,25.266645,0
+        -111.456917,25.284645,0
+        -111.456917,25.309395,0
+        -111.461417,25.327395,0
+        -111.472667,25.338645,0
+        -111.506418,25.334145,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -104.335667,24.609645,0
+        -104.274917,24.589395,0
+        -104.251292,24.559020,0
+        -104.204042,24.528645,0
+        -104.180417,24.508395,0
+        -104.156792,24.471270,0
+        -104.112917,24.451020,0
+        -104.085917,24.454395,0
+        -104.082542,24.478020,0
+        -104.082542,24.505020,0
+        -104.099417,24.545520,0
+        -104.129792,24.565770,0
+        -104.160167,24.592770,0
+        -104.187167,24.609645,0
+        -104.214167,24.633270,0
+        -104.254667,24.663645,0
+        -104.295167,24.687270,0
+        -104.328917,24.687270,0
+        -104.355917,24.687270,0
+        -104.379542,24.673770,0
+        -104.386292,24.646770,0
+        -104.359292,24.613020,0
+        -104.335667,24.609645,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -98.418896,22.191395,0
+        -98.369397,22.180895,0
+        -98.355897,22.171895,0
+        -98.342397,22.156895,0
+        -98.330397,22.140395,0
+        -98.316897,22.119395,0
+        -98.306397,22.101395,0
+        -98.297397,22.077395,0
+        -98.285397,22.057895,0
+        -98.261397,22.032395,0
+        -98.240397,22.026395,0
+        -98.223897,22.026395,0
+        -98.201397,22.036895,0
+        -98.183397,22.066895,0
+        -98.183397,22.089395,0
+        -98.186397,22.131395,0
+        -98.201397,22.185395,0
+        -98.223897,22.218395,0
+        -98.250897,22.251395,0
+        -98.285397,22.269395,0
+        -98.318397,22.275395,0
+        -98.357397,22.281395,0
+        -98.391897,22.281395,0
+        -98.423397,22.269395,0
+        -98.441397,22.257395,0
+        -98.451897,22.239395,0
+        -98.453397,22.224395,0
+        -98.439897,22.203395,0
+        -98.436897,22.203395,0
+        -98.418896,22.191395,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -97.741646,23.382395,0
+        -97.777647,23.386895,0
+        -97.795647,23.386895,0
+        -97.822647,23.386895,0
+        -97.851897,23.375645,0
+        -97.905897,23.355395,0
+        -97.944147,23.341895,0
+        -97.980147,23.341895,0
+        -98.011647,23.346395,0
+        -98.034147,23.353145,0
+        -98.106147,23.407145,0
+        -98.128647,23.438645,0
+        -98.133147,23.465645,0
+        -98.133147,23.494895,0
+        -98.115147,23.530895,0
+        -98.088147,23.546645,0
+        -98.058897,23.560145,0
+        -98.013897,23.566895,0
+        -97.959897,23.569145,0
+        -97.908147,23.569145,0
+        -97.849647,23.564645,0
+        -97.784397,23.555645,0
+        -97.750647,23.544395,0
+        -97.723647,23.521895,0
+        -97.712397,23.503895,0
+        -97.701147,23.485895,0
+        -97.696647,23.458895,0
+        -97.696647,23.434145,0
+        -97.698897,23.411645,0
+        -97.701147,23.404895,0
+        -97.712397,23.391395,0
+        -97.741646,23.382395,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -95.285666,19.685609,0
+        -95.576127,19.856470,0
+        -95.798244,19.993157,0
+        -96.020361,20.215274,0
+        -96.293736,20.505735,0
+        -96.515854,20.864540,0
+        -96.652541,21.274602,0
+        -96.874658,21.701751,0
+        -96.977174,22.282673,0
+        -97.062604,22.658563,0
+        -97.062604,22.966110,0
+        -97.130947,23.547032,0
+        -97.335979,23.957095,0
+        -97.558096,24.247556,0
+        -97.916900,24.469673,0
+        -98.309877,24.520931,0
+        -98.822455,24.401329,0
+        -99.044572,24.213384,0
+        -99.181260,23.854579,0
+        -99.181260,23.410345,0
+        -99.078744,22.692735,0
+        -99.044572,22.009298,0
+        -98.924971,21.394204,0
+        -98.566166,20.762024,0
+        -98.258619,20.505735,0
+        -97.933986,20.334876,0
+        -97.541010,20.129845,0
+        -97.096775,19.856470,0
+        -96.669627,19.480579,0
+        -95.952018,19.087602,0
+        -95.524869,19.002173,0
+        -95.080635,19.002173,0
+        -94.943947,19.207204,0
+        -94.943947,19.497665,0
+        -94.978119,19.617266,0
+        -95.285666,19.685609,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Light<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Light_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>0</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -104.289955,22.462074,0
+        -105.058822,23.051540,0
+        -105.597029,23.666634,0
+        -106.032721,24.230470,0
+        -106.417154,24.666161,0
+        -106.852846,25.127481,0
+        -107.365424,25.716946,0
+        -107.672971,26.024493,0
+        -107.980518,26.434556,0
+        -108.467467,26.793360,0
+        -109.466994,26.998391,0
+        -109.466994,26.998391,0
+        -109.723283,26.793360,0
+        -109.825799,26.280782,0
+        -109.672025,25.614431,0
+        -109.390107,25.153110,0
+        -109.159447,24.794306,0
+        -109.108189,24.153583,0
+        -109.159447,23.512860,0
+        -109.595139,23.051540,0
+        -110.364006,22.564591,0
+        -111.594193,21.923868,0
+        -112.388689,21.180630,0
+        -113.003783,20.488649,0
+        -113.183186,19.976071,0
+        -113.208814,19.463493,0
+        -112.952525,18.797141,0
+        -112.439947,18.079532,0
+        -111.927369,17.618212,0
+        -110.850955,17.285036,0
+        -109.723283,17.361923,0
+        -108.646869,17.771985,0
+        -107.698600,18.310192,0
+        -106.955361,18.694626,0
+        -106.237752,19.207204,0
+        -105.750803,19.489122,0
+        -105.468885,19.591638,0
+        -105.084451,19.745411,0
+        -104.443729,20.078587,0
+        -103.982408,20.437391,0
+        -103.726119,20.770567,0
+        -103.623604,21.103743,0
+        -103.623604,21.590692,0
+        -103.854264,22.128899,0
+        -104.289955,22.462074,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+  </Folder>
+  <Folder>
+    <name>Smoke (Medium)</name>
+    <open>0</open>
+    <Style>
+      <ListStyle>
+      <listItemType>check</listItemType>
+      <bgColor>00ffffff</bgColor>
+      <maxSnippetLines>2</maxSnippetLines>
+    </ListStyle>
+    </Style>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.965295,33.416291,0
+        -92.977318,33.416291,0
+        -92.989862,33.414200,0
+        -93.005021,33.409496,0
+        -93.025929,33.403223,0
+        -93.035337,33.397996,0
+        -93.048928,33.381792,0
+        -93.045791,33.372907,0
+        -93.039519,33.364543,0
+        -93.020179,33.351998,0
+        -92.999794,33.347817,0
+        -92.987249,33.347294,0
+        -92.966341,33.343113,0
+        -92.947524,33.342590,0
+        -92.940206,33.344158,0
+        -92.937592,33.355135,0
+        -92.938115,33.369248,0
+        -92.941251,33.383883,0
+        -92.945433,33.397996,0
+        -92.950660,33.405837,0
+        -92.956932,33.414200,0
+        -92.965295,33.416291,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1300UTC<br>End Time: 2026334 1600UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.992960,16.777189,0
+        -94.737660,16.734733,0
+        -94.386379,16.669240,0
+        -94.100592,16.562070,0
+        -93.850528,16.353684,0
+        -93.475432,16.044081,0
+        -92.963397,15.668985,0
+        -92.498992,15.311750,0
+        -92.010772,15.055733,0
+        -91.647584,14.859254,0
+        -91.332027,14.644913,0
+        -90.983792,14.461042,0
+        -90.741982,14.213031,0
+        -90.568374,13.884416,0
+        -90.431968,13.599203,0
+        -90.239759,13.189985,0
+        -90.140555,12.948175,0
+        -90.041351,12.613360,0
+        -90.171016,12.144274,0
+        -90.337725,11.971611,0
+        -90.599697,11.834671,0
+        -90.867623,11.787040,0
+        -91.165318,11.763224,0
+        -91.439197,11.971611,0
+        -91.599953,12.251444,0
+        -91.683308,12.489600,0
+        -91.814293,12.721803,0
+        -91.927418,13.010567,0
+        -92.150689,13.251700,0
+        -92.534716,13.332078,0
+        -93.061636,13.341009,0
+        -93.383147,13.198115,0
+        -93.704658,13.001636,0
+        -94.079754,12.814088,0
+        -94.544158,12.617609,0
+        -94.910323,12.403269,0
+        -95.115733,12.242513,0
+        -95.717077,12.135343,0
+        -96.062404,12.141297,0
+        -96.461315,12.266329,0
+        -96.628024,12.427084,0
+        -96.687563,12.689056,0
+        -96.699471,12.992705,0
+        -96.645886,13.332078,0
+        -96.574439,13.623819,0
+        -96.443453,13.891745,0
+        -96.366053,14.100131,0
+        -96.223159,14.403780,0
+        -96.014772,14.719337,0
+        -95.901648,14.897954,0
+        -95.580137,15.791040,0
+        -95.502737,16.058966,0
+        -95.494494,16.283923,0
+        -95.469693,16.520911,0
+        -95.351198,16.672474,0
+        -95.158301,16.744121,0
+        -94.992960,16.777189,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1610UTC<br>End Time: 2026334 1800UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -95.125431,48.100862,0
+        -95.150593,48.126025,0
+        -95.186239,48.144896,0
+        -95.215594,48.146993,0
+        -95.234466,48.146993,0
+        -95.259628,48.144896,0
+        -95.278499,48.134412,0
+        -95.293177,48.121831,0
+        -95.303661,48.102960,0
+        -95.303661,48.081991,0
+        -95.299467,48.063120,0
+        -95.282693,48.054733,0
+        -95.259628,48.044248,0
+        -95.219788,48.040055,0
+        -95.173658,48.040055,0
+        -95.146399,48.033764,0
+        -95.106559,48.019086,0
+        -95.091881,48.014893,0
+        -95.075107,48.023280,0
+        -95.068816,48.031667,0
+        -95.066720,48.046345,0
+        -95.075107,48.058926,0
+        -95.125431,48.100862,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 1810UTC<br>End Time: 2026334 2000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -95.192062,31.039967,0
+        -95.169062,31.032967,0
+        -95.152062,31.026967,0
+        -95.141062,31.020967,0
+        -95.129062,31.006967,0
+        -95.121062,30.990967,0
+        -95.118062,30.980967,0
+        -95.113062,30.958967,0
+        -95.108062,30.936967,0
+        -95.107062,30.925967,0
+        -95.102062,30.904967,0
+        -95.095062,30.890967,0
+        -95.086062,30.882967,0
+        -95.073062,30.874967,0
+        -95.066062,30.872967,0
+        -95.061062,30.872967,0
+        -95.049062,30.886967,0
+        -95.038062,30.908967,0
+        -95.030062,30.927967,0
+        -95.028062,30.934967,0
+        -95.025062,30.949967,0
+        -95.016062,30.966967,0
+        -95.008062,30.986967,0
+        -95.008062,31.000967,0
+        -95.009062,31.026967,0
+        -95.014062,31.041967,0
+        -95.026062,31.053967,0
+        -95.038062,31.065967,0
+        -95.054062,31.073967,0
+        -95.084062,31.080967,0
+        -95.107062,31.087967,0
+        -95.134062,31.091967,0
+        -95.148062,31.092967,0
+        -95.180062,31.092967,0
+        -95.195062,31.086967,0
+        -95.199062,31.083967,0
+        -95.204062,31.078967,0
+        -95.207062,31.068967,0
+        -95.207062,31.058967,0
+        -95.206062,31.051967,0
+        -95.192062,31.039967,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.202950,30.057514,0
+        -92.173700,30.046264,0
+        -92.160200,30.046264,0
+        -92.146700,30.046264,0
+        -92.128700,30.057514,0
+        -92.126450,30.080014,0
+        -92.126450,30.113764,0
+        -92.137700,30.129514,0
+        -92.148950,30.140764,0
+        -92.171450,30.152014,0
+        -92.200700,30.158764,0
+        -92.218700,30.163264,0
+        -92.241200,30.170014,0
+        -92.263700,30.174514,0
+        -92.272700,30.174514,0
+        -92.286200,30.174514,0
+        -92.297450,30.165514,0
+        -92.304200,30.156514,0
+        -92.304200,30.145264,0
+        -92.304200,30.116014,0
+        -92.295200,30.091264,0
+        -92.270450,30.073264,0
+        -92.245700,30.062014,0
+        -92.232200,30.057514,0
+        -92.202950,30.057514,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -92.218700,30.026014,0
+        -92.236700,30.046264,0
+        -92.261450,30.066514,0
+        -92.295200,30.080014,0
+        -92.317700,30.084514,0
+        -92.333450,30.080014,0
+        -92.340200,30.071014,0
+        -92.342450,30.055264,0
+        -92.342450,30.030514,0
+        -92.322200,30.005764,0
+        -92.295200,29.981014,0
+        -92.263700,29.967514,0
+        -92.241200,29.956264,0
+        -92.216450,29.960764,0
+        -92.200700,29.974264,0
+        -92.191700,30.001264,0
+        -92.218700,30.026014,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -91.927325,32.021764,0
+        -91.900325,31.981264,0
+        -91.876700,31.964389,0
+        -91.853075,31.961014,0
+        -91.829450,31.981264,0
+        -91.832825,32.015014,0
+        -91.842950,32.038639,0
+        -91.866575,32.062264,0
+        -91.886825,32.069014,0
+        -91.913825,32.069014,0
+        -91.927325,32.062264,0
+        -91.930700,32.052139,0
+        -91.927325,32.021764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.313450,31.815889,0
+        -94.249325,31.805764,0
+        -94.191950,31.788889,0
+        -94.148075,31.758514,0
+        -94.117700,31.697764,0
+        -94.107575,31.643764,0
+        -94.107575,31.616764,0
+        -94.110950,31.579639,0
+        -94.127825,31.542514,0
+        -94.134575,31.502014,0
+        -94.134575,31.468264,0
+        -94.127825,31.454764,0
+        -94.104200,31.444639,0
+        -94.073825,31.451389,0
+        -94.060325,31.461514,0
+        -94.050200,31.508764,0
+        -94.040075,31.556014,0
+        -94.033325,31.579639,0
+        -94.033325,31.637014,0
+        -94.033325,31.697764,0
+        -94.063700,31.772014,0
+        -94.100825,31.853014,0
+        -94.144700,31.890139,0
+        -94.181825,31.917139,0
+        -94.235825,31.920514,0
+        -94.269575,31.927264,0
+        -94.306700,31.913764,0
+        -94.337075,31.886764,0
+        -94.337075,31.859764,0
+        -94.337075,31.853014,0
+        -94.313450,31.815889,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.418075,29.895514,0
+        -94.414700,29.858389,0
+        -94.411325,29.817889,0
+        -94.411325,29.784139,0
+        -94.387700,29.753764,0
+        -94.360700,29.747014,0
+        -94.343825,29.747014,0
+        -94.310075,29.757139,0
+        -94.293200,29.774014,0
+        -94.289825,29.817889,0
+        -94.289825,29.855014,0
+        -94.303325,29.875264,0
+        -94.330325,29.902264,0
+        -94.364075,29.919139,0
+        -94.384325,29.922514,0
+        -94.391075,29.915764,0
+        -94.418075,29.895514,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.654325,29.942764,0
+        -94.634075,29.942764,0
+        -94.620575,29.902264,0
+        -94.620575,29.871889,0
+        -94.620575,29.848264,0
+        -94.613825,29.828014,0
+        -94.596950,29.814514,0
+        -94.586825,29.807764,0
+        -94.569950,29.807764,0
+        -94.542950,29.814514,0
+        -94.522700,29.841514,0
+        -94.522700,29.885389,0
+        -94.522700,29.909014,0
+        -94.519325,29.936014,0
+        -94.519325,29.959639,0
+        -94.532825,29.996764,0
+        -94.553075,30.017014,0
+        -94.586825,30.027139,0
+        -94.610450,30.027139,0
+        -94.654325,30.027139,0
+        -94.701575,30.006889,0
+        -94.728575,29.983264,0
+        -94.728575,29.952889,0
+        -94.715075,29.939389,0
+        -94.704950,29.936014,0
+        -94.654325,29.942764,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -95.275326,31.191514,0
+        -95.201075,31.167889,0
+        -95.170700,31.144264,0
+        -95.136950,31.076764,0
+        -95.120075,31.043014,0
+        -95.106575,30.982264,0
+        -95.106575,30.945139,0
+        -95.106575,30.914764,0
+        -95.106575,30.891139,0
+        -95.099825,30.870889,0
+        -95.072825,30.857389,0
+        -95.066075,30.857389,0
+        -95.042450,30.867514,0
+        -95.025575,30.901264,0
+        -95.015450,30.935014,0
+        -95.008700,30.982264,0
+        -95.008700,30.995764,0
+        -95.008700,31.070014,0
+        -95.008700,31.130764,0
+        -95.042450,31.205014,0
+        -95.093075,31.272514,0
+        -95.133575,31.326514,0
+        -95.174075,31.370389,0
+        -95.221325,31.394014,0
+        -95.268575,31.394014,0
+        -95.315825,31.387264,0
+        -95.342825,31.367014,0
+        -95.369825,31.333264,0
+        -95.373200,31.299514,0
+        -95.356325,31.255639,0
+        -95.342825,31.232014,0
+        -95.275326,31.191514,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -94.853451,31.043014,0
+        -94.823075,30.982264,0
+        -94.782575,30.928264,0
+        -94.769075,30.877639,0
+        -94.769075,30.833764,0
+        -94.769075,30.803389,0
+        -94.765700,30.773014,0
+        -94.742075,30.746014,0
+        -94.725200,30.739264,0
+        -94.701575,30.746014,0
+        -94.688075,30.759514,0
+        -94.677950,30.773014,0
+        -94.654325,30.806764,0
+        -94.617200,30.830389,0
+        -94.580075,30.860764,0
+        -94.539575,30.904639,0
+        -94.536200,30.975514,0
+        -94.556450,31.029514,0
+        -94.600325,31.080139,0
+        -94.654325,31.113889,0
+        -94.721825,31.130764,0
+        -94.792700,31.134139,0
+        -94.829825,31.117264,0
+        -94.843325,31.103764,0
+        -94.853451,31.043014,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -97.842224,31.514107,0
+        -97.842224,31.443233,0
+        -97.842224,31.377421,0
+        -97.842224,31.321733,0
+        -97.842224,31.250858,0
+        -97.837161,31.179983,0
+        -97.821974,31.129358,0
+        -97.786536,31.129358,0
+        -97.761224,31.139483,0
+        -97.746036,31.149608,0
+        -97.720724,31.210358,0
+        -97.720724,31.271108,0
+        -97.715661,31.341983,0
+        -97.705536,31.382483,0
+        -97.705536,31.422983,0
+        -97.705536,31.483733,0
+        -97.680224,31.544483,0
+        -97.634661,31.584983,0
+        -97.604286,31.686233,0
+        -97.614411,31.731796,0
+        -97.639724,31.777358,0
+        -97.690349,31.797608,0
+        -97.766286,31.782421,0
+        -97.837161,31.706483,0
+        -97.837161,31.640671,0
+        -97.842224,31.514107,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -96.939974,30.392482,0
+        -96.960224,30.392483,0
+        -96.990599,30.375608,0
+        -97.024349,30.351983,0
+        -97.061474,30.324983,0
+        -97.081724,30.311483,0
+        -97.098599,30.284483,0
+        -97.108724,30.237233,0
+        -97.122224,30.206858,0
+        -97.142474,30.183233,0
+        -97.196474,30.146108,0
+        -97.240349,30.139358,0
+        -97.270724,30.139358,0
+        -97.284224,30.149483,0
+        -97.297724,30.186608,0
+        -97.304474,30.260858,0
+        -97.304474,30.382358,0
+        -97.311224,30.500483,0
+        -97.311224,30.584858,0
+        -97.351724,30.659108,0
+        -97.382099,30.692858,0
+        -97.422599,30.740108,0
+        -97.469849,30.797483,0
+        -97.500224,30.864983,0
+        -97.506974,30.925733,0
+        -97.479974,30.942608,0
+        -97.425974,30.945983,0
+        -97.355099,30.942608,0
+        -97.294349,30.929108,0
+        -97.240349,30.922358,0
+        -97.169474,30.908858,0
+        -97.101974,30.888608,0
+        -97.051349,30.868358,0
+        -96.993974,30.848108,0
+        -96.936599,30.814358,0
+        -96.865724,30.794108,0
+        -96.808349,30.750233,0
+        -96.784724,30.709733,0
+        -96.747599,30.652358,0
+        -96.744224,30.605108,0
+        -96.744224,30.547733,0
+        -96.747599,30.513983,0
+        -96.767849,30.476858,0
+        -96.811724,30.429608,0
+        -96.852224,30.399233,0
+        -96.862349,30.399233,0
+        -96.939974,30.392482,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -107.485949,24.702176,0
+        -107.476949,24.702177,0
+        -107.438699,24.695427,0
+        -107.413949,24.666177,0
+        -107.404949,24.645927,0
+        -107.400449,24.616677,0
+        -107.400449,24.589677,0
+        -107.400449,24.564927,0
+        -107.400449,24.535677,0
+        -107.395949,24.517677,0
+        -107.382449,24.513177,0
+        -107.364449,24.513177,0
+        -107.350949,24.515427,0
+        -107.326199,24.540177,0
+        -107.317199,24.580677,0
+        -107.314949,24.621177,0
+        -107.310449,24.659427,0
+        -107.310449,24.690927,0
+        -107.310449,24.715677,0
+        -107.328449,24.760677,0
+        -107.359949,24.789927,0
+        -107.407199,24.807927,0
+        -107.454449,24.810177,0
+        -107.485949,24.803427,0
+        -107.517449,24.787677,0
+        -107.530949,24.771927,0
+        -107.539949,24.758427,0
+        -107.544449,24.733677,0
+        -107.517449,24.697677,0
+        -107.485949,24.702176,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Medium<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Medium_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>1</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -97.944146,23.373395,0
+        -97.894647,23.395895,0
+        -97.860897,23.409395,0
+        -97.833897,23.409395,0
+        -97.811397,23.409395,0
+        -97.779897,23.407145,0
+        -97.759647,23.418395,0
+        -97.746147,23.449895,0
+        -97.752897,23.467895,0
+        -97.773147,23.483645,0
+        -97.800147,23.501645,0
+        -97.829397,23.512895,0
+        -97.876647,23.521895,0
+        -97.912647,23.530895,0
+        -97.973397,23.533145,0
+        -98.002647,23.533145,0
+        -98.052147,23.533145,0
+        -98.085897,23.515145,0
+        -98.099397,23.492645,0
+        -98.101647,23.458895,0
+        -98.085897,23.436395,0
+        -98.072397,23.427395,0
+        -98.056647,23.420645,0
+        -98.038647,23.398145,0
+        -98.027397,23.375645,0
+        -98.011647,23.364395,0
+        -97.993647,23.362145,0
+        -97.989147,23.362145,0
+        -97.944146,23.373395,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+  </Folder>
+  <Folder>
+    <name>Smoke (Heavy)</name>
+    <open>0</open>
+    <Style>
+      <ListStyle>
+      <listItemType>check</listItemType>
+      <bgColor>00ffffff</bgColor>
+      <maxSnippetLines>2</maxSnippetLines>
+    </ListStyle>
+    </Style>
+<Placemark><description><![CDATA[<div style="width:170px;">Start Time: 2026334 2010UTC<br>End Time: 2026335 0000UTC<br>Density: Heavy<br>Satellite: GOES-EAST</div>]]></description>
+<styleUrl>#Smoke_Heavy_style</styleUrl>
+<Polygon>
+  <tessellate>1</tessellate>
+  <gx:drawOrder>2</gx:drawOrder>
+  <outerBoundaryIs>
+    <LinearRing>
+      <coordinates>
+        -97.406849,30.769920,0
+        -97.361286,30.714233,0
+        -97.300536,30.628171,0
+        -97.275224,30.542108,0
+        -97.275224,30.466171,0
+        -97.275224,30.390233,0
+        -97.275224,30.329483,0
+        -97.275224,30.263671,0
+        -97.275224,30.213046,0
+        -97.275224,30.187733,0
+        -97.265099,30.177608,0
+        -97.239786,30.172546,0
+        -97.229661,30.172546,0
+        -97.209411,30.182671,0
+        -97.168911,30.228233,0
+        -97.158786,30.278858,0
+        -97.153724,30.349733,0
+        -97.151474,30.378983,0
+        -97.128974,30.421733,0
+        -97.077786,30.435796,0
+        -97.047411,30.450983,0
+        -97.011974,30.450983,0
+        -96.986661,30.450983,0
+        -96.925911,30.450983,0
+        -96.875286,30.491483,0
+        -96.844911,30.557296,0
+        -96.844911,30.628171,0
+        -96.875286,30.719296,0
+        -96.991724,30.780046,0
+        -97.138536,30.815483,0
+        -97.295474,30.850921,0
+        -97.376474,30.876233,0
+        -97.432161,30.866108,0
+        -97.432161,30.825608,0
+        -97.432161,30.825608,0
+        -97.406849,30.769920,0
+      </coordinates>
+    </LinearRing>
+  </outerBoundaryIs>
+</Polygon>
+</Placemark>
+  </Folder>
+</Document>
+</kml>

@@ -1,0 +1,1231 @@
+{
+  "recordedAt": "2026-12-02T11:06:19.939Z",
+  "note": "Frozen public upstream responses for fixture mode. URLs sanitised; no keys, no vehicle data.",
+  "scenarios": {
+    "us-bay-area-sacramento": {
+      "tiles": "-124_36,-124_37,-124_38,-123_36,-123_37,-123_38,-122_36,-122_37,-122_38,-124_39,-123_39,-122_39,-121_37,-121_38,-121_39",
+      "description": "I-80 corridor San Francisco -> Sacramento (CA), 90 km corridor",
+      "features": 207,
+      "by_kind": {
+        "fire": 152,
+        "fire_report": 7,
+        "aqi": 48
+      },
+      "sources": {
+        "nws": "ok",
+        "firms": "ok",
+        "hms": "ok",
+        "airnow": "ok",
+        "wfigs": "ok",
+        "nifc": "ok",
+        "eccc": "ok",
+        "cwfis": "ok",
+        "aqhi": "ok",
+        "bcws": "ok"
+      }
+    },
+    "us-san-diego-border": {
+      "tiles": "-118_32,-117_32",
+      "description": "San Diego (CA) at the US-Mexico border",
+      "features": 8,
+      "by_kind": {
+        "weather_alert": 3,
+        "aqi": 4,
+        "fire_report": 1
+      },
+      "sources": {
+        "nws": "ok",
+        "firms": "ok",
+        "hms": "ok",
+        "airnow": "ok",
+        "wfigs": "ok",
+        "nifc": "ok",
+        "eccc": "ok",
+        "cwfis": "ok",
+        "aqhi": "ok",
+        "bcws": "ok"
+      }
+    },
+    "us-montana-us93": {
+      "tiles": "-116_47,-116_48,-116_49,-115_47,-115_48,-115_49,-114_47,-114_48,-114_49",
+      "description": "US-93 Kalispell -> Stryker (MT), 90 km corridor",
+      "features": 21,
+      "by_kind": {
+        "fire_report": 14,
+        "aqi": 7
+      },
+      "sources": {
+        "nws": "ok",
+        "firms": "ok",
+        "hms": "ok",
+        "airnow": "ok",
+        "wfigs": "ok",
+        "nifc": "ok",
+        "eccc": "ok",
+        "cwfis": "ok",
+        "aqhi": "ok",
+        "bcws": "ok"
+      }
+    },
+    "ca-vancouver-kamloops": {
+      "tiles": "-125_48,-125_49,-125_50,-124_48,-124_49,-124_50,-123_48,-123_49,-123_50,-122_48,-122_49,-122_50,-121_48,-121_49,-121_50,-120_48,-120_49,-120_50,-122_51,-121_51,-120_51",
+      "description": "Hwy 1/5 Vancouver -> Kamloops (BC), 90 km corridor",
+      "features": 84,
+      "by_kind": {
+        "weather_alert": 3,
+        "fire_report": 4,
+        "fire": 49,
+        "aqi": 28
+      },
+      "sources": {
+        "nws": "ok",
+        "firms": "ok",
+        "hms": "ok",
+        "airnow": "ok",
+        "wfigs": "ok",
+        "nifc": "ok",
+        "eccc": "ok",
+        "cwfis": "ok",
+        "aqhi": "ok",
+        "bcws": "ok"
+      }
+    },
+    "ca-bc-north": {
+      "tiles": "-125_55,-124_55",
+      "description": "Northern BC (Fort St. James area)",
+      "features": 2,
+      "by_kind": {
+        "weather_alert": 1,
+        "fire": 1
+      },
+      "sources": {
+        "nws": "ok",
+        "firms": "ok",
+        "hms": "ok",
+        "airnow": "ok",
+        "wfigs": "ok",
+        "nifc": "ok",
+        "eccc": "ok",
+        "cwfis": "ok",
+        "aqhi": "ok",
+        "bcws": "ok"
+      }
+    },
+    "ca-labrador": {
+      "tiles": "-61_53,-60_53",
+      "description": "Happy Valley-Goose Bay (NL)",
+      "features": 0,
+      "by_kind": {},
+      "sources": {
+        "nws": "ok",
+        "firms": "ok",
+        "hms": "ok",
+        "airnow": "ok",
+        "wfigs": "ok",
+        "nifc": "ok",
+        "eccc": "ok",
+        "cwfis": "ok",
+        "aqhi": "ok",
+        "bcws": "ok"
+      }
+    }
+  },
+  "files": [
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-114,47,-113,48",
+      "file": "data/aade8226b6e7033913508cda2bbc4d17.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-114,48,-113,49",
+      "file": "data/b787a69e99cc74f593227d6ea14fc782.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-114,49,-113,50",
+      "file": "data/8248d6921f33e8d3aa20ec08c81f679d.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-115,47,-114,48",
+      "file": "data/1ee034e25a7c09e92304c51faf9f0c40.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-115,48,-114,49",
+      "file": "data/0d2b2df50d6afb56a06e30c8b9fdfec8.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-115,49,-114,50",
+      "file": "data/c99270c3d9fa25c8b55709edff8fc772.bin",
+      "bytes": 1488
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-116,47,-115,48",
+      "file": "data/edbd0cfec85d93dc2eb0de1e243b310c.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-116,48,-115,49",
+      "file": "data/398d7fd85aaa6e3a7323bf575608168c.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-116,49,-115,50",
+      "file": "data/3b718c1830724a34f831d945be4e9545.bin",
+      "bytes": 1484
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-120,48,-119,49",
+      "file": "data/90ed90a4cdf845c64e923b183783ffef.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-120,49,-119,50",
+      "file": "data/4bad5840c5836e83255af564b1bd122c.bin",
+      "bytes": 2102
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-120,50,-119,51",
+      "file": "data/84e38f68bed63caaf3dbcc3422a75ebf.bin",
+      "bytes": 1513
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-120,51,-119,52",
+      "file": "data/1107789d8f250b2813b1d5ba1a3efb63.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-121,48,-120,49",
+      "file": "data/675916217c64b0c99359cdb2569f9b5a.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-121,49,-120,50",
+      "file": "data/7057f45317d7d94863b3071f143937ae.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-121,50,-120,51",
+      "file": "data/cb64a43a5d1372112081ad4e1f6d89a8.bin",
+      "bytes": 1501
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-121,51,-120,52",
+      "file": "data/a7088c3713b7ea91765572916859c5a0.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-122,48,-121,49",
+      "file": "data/cfdd4c3b9e4d8364dbf6f3d9a0439125.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-122,49,-121,50",
+      "file": "data/e51c8e5d6465c8b63fe694cef59f37f4.bin",
+      "bytes": 1512
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-122,50,-121,51",
+      "file": "data/93a9dbd1db860183c7a89771712341b0.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-122,51,-121,52",
+      "file": "data/0433e36bfa8390dd61d9f6c8f9fb351d.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-123,48,-122,49",
+      "file": "data/c79d72839e7048cfecb5a3a5ff1fa860.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-123,49,-122,50",
+      "file": "data/b0708e8f81af138f0a91bbb283473000.bin",
+      "bytes": 2733
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-123,50,-122,51",
+      "file": "data/daa4e4a26f2afcef76293fa63e008917.bin",
+      "bytes": 1501
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-124,48,-123,49",
+      "file": "data/9e9ec8af51d85e4271ad730e8b66b563.bin",
+      "bytes": 2655
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-124,49,-123,50",
+      "file": "data/c6eab2363d45818dbd16af9cffe8bb21.bin",
+      "bytes": 3295
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-124,50,-123,51",
+      "file": "data/8035632a91d8f98de1d9a715e5cdd614.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-124,55,-123,56",
+      "file": "data/5a5538b584be503ba72356eae4764dba.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-125,48,-124,49",
+      "file": "data/05a01b57abae5ddf1b3d4ebfe62d71a4.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-125,49,-124,50",
+      "file": "data/44090790c33ff373c424c8b7a697bfee.bin",
+      "bytes": 1496
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-125,50,-124,51",
+      "file": "data/e8e83e1c2ddaa34b21bcd1c9e4eb20a7.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-125,55,-124,56",
+      "file": "data/3ad850eb98bd521307d0999176a2e89b.bin",
+      "bytes": 917
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-60,53,-59,54",
+      "file": "data/0f59622c9280a081f51710143bc5f13b.bin",
+      "bytes": 911
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500&bbox=-61,53,-60,54",
+      "file": "data/642b5b78f1e09fee8e0f1fc24c9c0bde.bin",
+      "bytes": 911
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-114,47,-113,48",
+      "file": "data/91a0e0df573f58b5279057f697053211.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-114,48,-113,49",
+      "file": "data/884236aa26f6d589fb1596eb9496374c.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-114,49,-113,50",
+      "file": "data/7ca6ab02bb3db4b2f9a847f60086a41f.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-115,47,-114,48",
+      "file": "data/a9c2046ae3c38211e3bd9b755f23057d.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-115,48,-114,49",
+      "file": "data/59126f3a59fb2772a3945e88cf38da51.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-115,49,-114,50",
+      "file": "data/44d28094328d1770408e916b5b30ab8b.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-116,47,-115,48",
+      "file": "data/709e0c9bf6f8da40d0faf7dbf9c962bd.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-116,48,-115,49",
+      "file": "data/80ac98cf2bc1fb0640729358bbd8fcf2.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-116,49,-115,50",
+      "file": "data/513f7b62c99e91a1a8ca5687ab0ae5a9.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-120,48,-119,49",
+      "file": "data/74a33292f80fc86b6238f37d11f6a93e.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-120,49,-119,50",
+      "file": "data/6b893487ee871b6a6e2c68176345823a.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-120,50,-119,51",
+      "file": "data/2355688c55ee711e965b1fb88e984fc1.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-120,51,-119,52",
+      "file": "data/4ffa7c0e53ef088400afb0e09db176d9.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-121,48,-120,49",
+      "file": "data/260335244dfab68eff2510071061b3ec.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-121,49,-120,50",
+      "file": "data/5bd217693aa770884cb901ab334bfd5e.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-121,50,-120,51",
+      "file": "data/f7d9f17b0dbbc4485793eb6e9e8f7458.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-121,51,-120,52",
+      "file": "data/324f554a744ab3c036aca77a297c8ab2.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-122,48,-121,49",
+      "file": "data/25dc6b98a3eac2cf1915a95d57497621.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-122,49,-121,50",
+      "file": "data/c011112d6a76cf7696f28bdd610e970c.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-122,50,-121,51",
+      "file": "data/ec2eb2916b72a2ebc60d7cf5ef12abf2.bin",
+      "bytes": 6360
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-122,51,-121,52",
+      "file": "data/0d6dc185d1f78b96babaa6b186a0cb1e.bin",
+      "bytes": 6360
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-123,48,-122,49",
+      "file": "data/07a1daf6dd798de5e708c0406a205a7e.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-123,49,-122,50",
+      "file": "data/4fc7f69ccebacfa8d5b787d6bfed87cd.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-123,50,-122,51",
+      "file": "data/304a02d5b160c139c62a31a451f1edba.bin",
+      "bytes": 6360
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-124,48,-123,49",
+      "file": "data/3903bfc26db4b8786da59bb5cc5a57aa.bin",
+      "bytes": 7374
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-124,49,-123,50",
+      "file": "data/c5b24f6d59b389c7e4e017ef2cb1572c.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-124,50,-123,51",
+      "file": "data/b0e1053c67cfe1babcdfb0f72620cb6e.bin",
+      "bytes": 6360
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-124,55,-123,56",
+      "file": "data/8c45f7b679b1bf5a2a7cb62382d255f9.bin",
+      "bytes": 7698
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-125,48,-124,49",
+      "file": "data/ba871fa379b59fcb896d277807f7c4e4.bin",
+      "bytes": 7374
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-125,49,-124,50",
+      "file": "data/9e18c9076b3981a3a1b172419e7fa036.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-125,50,-124,51",
+      "file": "data/ad4edc067b18013a037e561ac5ccc0f6.bin",
+      "bytes": 826
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-125,55,-124,56",
+      "file": "data/9b51dfcd72fb470e5cc711e99928e4cc.bin",
+      "bytes": 7698
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-60,53,-59,54",
+      "file": "data/f72ddf9f8b631c70971fafbc74287aab.bin",
+      "bytes": 820
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=500&bbox=-61,53,-60,54",
+      "file": "data/8bd19b7b55b9fa39ab0e40acb618f474.bin",
+      "bytes": 820
+    },
+    {
+      "url": "https://api.weather.gov/alerts/active?status=actual&area=CA",
+      "file": "data/7902986b5280a48a39d791727624d605.bin",
+      "bytes": 69164
+    },
+    {
+      "url": "https://api.weather.gov/alerts/active?status=actual&area=ID",
+      "file": "data/1f41f98a527fe2408d3f224a886c3ff1.bin",
+      "bytes": 172
+    },
+    {
+      "url": "https://api.weather.gov/alerts/active?status=actual&area=MT",
+      "file": "data/8a358e403cdd856fff358d4e44a53eab.bin",
+      "bytes": 174
+    },
+    {
+      "url": "https://api.weather.gov/alerts/active?status=actual&area=NV",
+      "file": "data/1c0e2ddd21412e0afaefc14abd6c9db9.bin",
+      "bytes": 27074
+    },
+    {
+      "url": "https://api.weather.gov/alerts/active?status=actual&area=WA",
+      "file": "data/7edfc50c50fc69931fd3bec6fe7209c4.bin",
+      "bytes": 7043
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/AZZ002",
+      "file": "data/b2ddbd3112d72ed4785e268558efa414.bin",
+      "bytes": 5141
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/AZZ570",
+      "file": "data/579683134949e25880fcdc295e82a96c.bin",
+      "bytes": 6802
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/AZZ571",
+      "file": "data/2b0c3eac29a0cf40ba47210a73f42981.bin",
+      "bytes": 6900
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/AZZ575",
+      "file": "data/20b63577277f1a0f2bfde9b4461ec584.bin",
+      "bytes": 133875
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/AZZ576",
+      "file": "data/eaa1859a08628c1567f711b29a95f5c0.bin",
+      "bytes": 141978
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ043",
+      "file": "data/cf8544b2840e63396bfc26fe3aed52eb.bin",
+      "bytes": 28338
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ050",
+      "file": "data/ec9eb48ffc237bcff02f1d6893cf7c9c.bin",
+      "bytes": 70518
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ058",
+      "file": "data/b46dc572e166bdb34a72ce6ac613b9e7.bin",
+      "bytes": 119766
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ061",
+      "file": "data/188d9ab56841af46a43463d08af4dcae.bin",
+      "bytes": 29672
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ062",
+      "file": "data/445c1298a4f410df1ce37ab696d31f20.bin",
+      "bytes": 65606
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ332",
+      "file": "data/bbb9fc41fbf836571f30509962a3c24a.bin",
+      "bytes": 152550
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ333",
+      "file": "data/3bc4c621944392f44e602c7f4f1f81c6.bin",
+      "bytes": 54410
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ335",
+      "file": "data/f20f3ecf984e0b0743e215fc6ae9c0ce.bin",
+      "bytes": 1731
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ337",
+      "file": "data/b524b2a34ff401c81aa10dc3e0c984ee.bin",
+      "bytes": 1718
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ338",
+      "file": "data/5d00ab504c81322e512fbb94caa96958.bin",
+      "bytes": 2758
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ339",
+      "file": "data/7dbbad81413977393784641344a9d4f5.bin",
+      "bytes": 3036
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ340",
+      "file": "data/75dd9d3e22713f1981ca04b9c768556f.bin",
+      "bytes": 42270
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ346",
+      "file": "data/1408a8df8dc0c23a6e5cfbdc7e812578.bin",
+      "bytes": 13161
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ349",
+      "file": "data/3a8eea543be516775fb3c7637dbfeb38.bin",
+      "bytes": 28652
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ354",
+      "file": "data/3a1d3a329ff607fc564ce7ddb064a6e6.bin",
+      "bytes": 15024
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ522",
+      "file": "data/32ee525a572af86b111a48188261e1ee.bin",
+      "bytes": 4284
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ523",
+      "file": "data/b48361c010588dff63de2375d979e06c.bin",
+      "bytes": 3864
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ524",
+      "file": "data/a0004808223585d4cd023895b1d682b4.bin",
+      "bytes": 4124
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ525",
+      "file": "data/f61467f639005c7c072171f98e3e1a0e.bin",
+      "bytes": 3033
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ526",
+      "file": "data/60636b12efe39af3faf99ccee8924f55.bin",
+      "bytes": 2377
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ527",
+      "file": "data/4460124d491a568425cb7a4a9916a0ca.bin",
+      "bytes": 7635
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ552",
+      "file": "data/5b2dda5d61f1d16352e1d341cadfd6f0.bin",
+      "bytes": 18820
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/CAZ581",
+      "file": "data/8bf44f50a0639f4ce89b7b4224d1986b.bin",
+      "bytes": 1697
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/NVZ016",
+      "file": "data/5611f9ad4b1950b36a6ce09dd9c04198.bin",
+      "bytes": 2135
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/NVZ018",
+      "file": "data/2bbe754733c40348d4c3b37b8446f39b.bin",
+      "bytes": 1399
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/NVZ019",
+      "file": "data/bcdde62113ca7d80608321f5e3dca4f6.bin",
+      "bytes": 1577
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/NVZ020",
+      "file": "data/2d1a719d37b0b35e2fecb60bed2e4187.bin",
+      "bytes": 1519
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/NVZ022",
+      "file": "data/9818182be9279a93aa2be488727556ab.bin",
+      "bytes": 1601
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/NVZ025",
+      "file": "data/1fffe45153a4108a631a94de76ed5e54.bin",
+      "bytes": 6834
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/NVZ026",
+      "file": "data/c777c6a67035f3559f612c71178b02e5.bin",
+      "bytes": 6456
+    },
+    {
+      "url": "https://api.weather.gov/zones/forecast/WAZ001",
+      "file": "data/b9234ac3cc7103ae726a01a94c8a7700.bin",
+      "bytes": 156756
+    },
+    {
+      "url": "https://cwfis.cfs.nrcan.gc.ca/downloads/hotspots/perimeters.dbf",
+      "file": "data/e615efb81d396b35c8651a9eee8f79c6.bin",
+      "bytes": 94093
+    },
+    {
+      "url": "https://cwfis.cfs.nrcan.gc.ca/downloads/hotspots/perimeters.shp",
+      "file": "data/c3fe49782e2c4ac3c7e881a87ade908e.bin",
+      "bytes": 3955776
+    },
+    {
+      "url": "https://files.airnowtech.org/airnow/today/reportingarea.dat",
+      "file": "data/51195f4adf61dc310f5c26891c42b0fc.bin",
+      "bytes": 1321999,
+      "note": "forecaster name and e-mail removed from the discussion field (release review S4)"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-114,47,-113,48/1",
+      "file": "data/6ae604d3e11ad2bff6202c08b1ac0e4e.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-114,48,-113,49/1",
+      "file": "data/65f79a7101e293efb64460fce1a065c9.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-114,49,-113,50/1",
+      "file": "data/e61d07f0a8d793844276cd0b1d416328.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-115,47,-114,48/1",
+      "file": "data/2bcb0059a62ee0cbf78d0dcff92bad9b.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-115,48,-114,49/1",
+      "file": "data/5daac2bf5d3a28d43cccefe36950c856.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-115,49,-114,50/1",
+      "file": "data/66882220783610593cb4759aef8415a1.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-116,47,-115,48/1",
+      "file": "data/e134c3ad940f4c77f55b378781a25407.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-116,48,-115,49/1",
+      "file": "data/077887d86850326483028d3b6afb82b7.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-116,49,-115,50/1",
+      "file": "data/a07cc8db8b1f29cb560a9dd3af4596f2.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-117,32,-116,33/1",
+      "file": "data/78525cbb090927523dfe343d73272ef5.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-118,32,-117,33/1",
+      "file": "data/b2705aba6575cd05a59d236fb8daf50a.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-120,48,-119,49/1",
+      "file": "data/33393e2aa9f3db6b5c5b88522811683d.bin",
+      "bytes": 290
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-120,49,-119,50/1",
+      "file": "data/862a33cd0eed2454339a5e0a148937fc.bin",
+      "bytes": 1040
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-120,50,-119,51/1",
+      "file": "data/d51f89379c3e8b37f0189e0d998852b5.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-120,51,-119,52/1",
+      "file": "data/c5f852b963ce52a2f9b59672835d6923.bin",
+      "bytes": 205
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-121,37,-120,38/1",
+      "file": "data/a10a22b2f5a631cfd4ee9bbacd2b0783.bin",
+      "bytes": 288
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-121,38,-120,39/1",
+      "file": "data/79df584483323f1a27959b3e21453f54.bin",
+      "bytes": 1285
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-121,39,-120,40/1",
+      "file": "data/9f32bd7fa1edaa3fb0088731f79d2930.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-121,48,-120,49/1",
+      "file": "data/bd2ad134a21998347389fe5a27df7b79.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-121,49,-120,50/1",
+      "file": "data/51aba937f4484a14a0e6db40a0095517.bin",
+      "bytes": 288
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-121,50,-120,51/1",
+      "file": "data/251320e2d386aeb4fcd464d05a121d62.bin",
+      "bytes": 373
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-121,51,-120,52/1",
+      "file": "data/f978902e153292646656430965b27863.bin",
+      "bytes": 453
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-122,36,-121,37/1",
+      "file": "data/8e00fdcdbea20ff2d65f46e9b110d426.bin",
+      "bytes": 290
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-122,37,-121,38/1",
+      "file": "data/f9bdc02a907616e8d6043f629aaba94b.bin",
+      "bytes": 540
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-122,38,-121,39/1",
+      "file": "data/1d58da5d70c703311b7d4590b013a1f1.bin",
+      "bytes": 372
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-122,39,-121,40/1",
+      "file": "data/cbc929cbc9bbbf83769606d4ccd6ec26.bin",
+      "bytes": 2460
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-122,48,-121,49/1",
+      "file": "data/c9fe553d9bfb3e65606939b9cfdd5b4b.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-122,49,-121,50/1",
+      "file": "data/4ebfe39429022911958a990971ea1fb6.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-122,50,-121,51/1",
+      "file": "data/ed37d7f1a31ae567db9227ee18e139f6.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-122,51,-121,52/1",
+      "file": "data/477f5d3e6b9d0de40a96808471ab78c8.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-123,36,-122,37/1",
+      "file": "data/8ee220738f791f4f7342f954cd4d12c7.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-123,37,-122,38/1",
+      "file": "data/016096a580967ddb8af0b0d73e944ef3.bin",
+      "bytes": 288
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-123,38,-122,39/1",
+      "file": "data/ac62f8be0f2e76c7881753d289b245c2.bin",
+      "bytes": 457
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-123,39,-122,40/1",
+      "file": "data/7f9c09af127532943beb1f4650318f59.bin",
+      "bytes": 792
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-123,48,-122,49/1",
+      "file": "data/ab240d4cb2408f07d0e9d063052c1c6b.bin",
+      "bytes": 206
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-123,49,-122,50/1",
+      "file": "data/3772ab66c9ac1d5582e26d2639ecec70.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-123,50,-122,51/1",
+      "file": "data/48a2ce36bda8144c1c0e5b36e4e29a5f.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-124,36,-123,37/1",
+      "file": "data/19238239909bbe66184a06c089029b6a.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-124,37,-123,38/1",
+      "file": "data/a420316f9a652f4425d727c44a934851.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-124,38,-123,39/1",
+      "file": "data/83fa7b96d82985a12bc6bfcf3d2fb3cf.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-124,39,-123,40/1",
+      "file": "data/045441cdb13e46aeee9ee564564a0093.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-124,48,-123,49/1",
+      "file": "data/0502b478c83e4d08a48cc8f6339ca253.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-124,49,-123,50/1",
+      "file": "data/60e65b7fcebbdacb6318d79c580ec2e2.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-124,50,-123,51/1",
+      "file": "data/f4e2694bb6a0ef987550a2bf5009e19e.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-124,55,-123,56/1",
+      "file": "data/46c22223a4b816f31142464b9bad2de0.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-125,48,-124,49/1",
+      "file": "data/b662331ad744ebd04da85af3131c84cb.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-125,49,-124,50/1",
+      "file": "data/c8cc5142ad134730a3e76769c1697243.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-125,50,-124,51/1",
+      "file": "data/6d5d5fcd96ee511d2352f970e3ea85a8.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-125,55,-124,56/1",
+      "file": "data/a5a80767e7bd780ab6380938b41237ed.bin",
+      "bytes": 204
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-60,53,-59,54/1",
+      "file": "data/2cdbfb488cf57c5ffee95d7ef7122124.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA20_NRT/-61,53,-60,54/1",
+      "file": "data/053977cfebb6f2e9c055adbefb8c8385.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-114,47,-113,48/1",
+      "file": "data/f05a8cc2d8c8c32e13fe4a0b72d222d2.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-114,48,-113,49/1",
+      "file": "data/295cda993b77f67a99d4f9850d8f288b.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-114,49,-113,50/1",
+      "file": "data/fb769949881fc03a2aa4925297678604.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-115,47,-114,48/1",
+      "file": "data/a9d16beb9bb8c2762d6b8d83014e323e.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-115,48,-114,49/1",
+      "file": "data/141185ade0c07ac09f29da9ef14c0f51.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-115,49,-114,50/1",
+      "file": "data/ddb19c708cbcea122fa37694e2910229.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-116,47,-115,48/1",
+      "file": "data/c95ad2b7ebeadd08203a114a1b8418e0.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-116,48,-115,49/1",
+      "file": "data/38b82aaeed84ba042c44d2f41942527d.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-116,49,-115,50/1",
+      "file": "data/57b4c846736218a94a618bec7258a6ec.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-117,32,-116,33/1",
+      "file": "data/79dc799e7596d5d3bf1d5583cc5d0e4c.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-118,32,-117,33/1",
+      "file": "data/288abad476ce7340fd74c723e245efca.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-120,48,-119,49/1",
+      "file": "data/fba24b29488c6ec725111f53cae26183.bin",
+      "bytes": 203
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-120,49,-119,50/1",
+      "file": "data/8e976edfc5f7f2409454a6fc9bd86564.bin",
+      "bytes": 1202
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-120,50,-119,51/1",
+      "file": "data/fa39afbde13d13ba80213a5f13a92c85.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-120,51,-119,52/1",
+      "file": "data/a1384a8e9cbd70d439ff84f25a09aa7c.bin",
+      "bytes": 205
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-121,37,-120,38/1",
+      "file": "data/60b02e3bd1c94582574c58d717bd0c86.bin",
+      "bytes": 372
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-121,38,-120,39/1",
+      "file": "data/a06bf008466b280b24a84fc87f97dceb.bin",
+      "bytes": 952
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-121,39,-120,40/1",
+      "file": "data/7a8a3a5a2be35bd5572051eb0e63533e.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-121,48,-120,49/1",
+      "file": "data/44e44e7b725893213cd31939642a08e2.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-121,49,-120,50/1",
+      "file": "data/43fe1d88cbf9b912c0f10ae3bc73302a.bin",
+      "bytes": 538
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-121,50,-120,51/1",
+      "file": "data/2f0b8183a0cd40d85ae40c96cd92da88.bin",
+      "bytes": 454
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-121,51,-120,52/1",
+      "file": "data/0661ba23529ffbfd880ee12b767d8527.bin",
+      "bytes": 205
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-122,36,-121,37/1",
+      "file": "data/aafb0d1996db2b2fa23be96d32b913e4.bin",
+      "bytes": 204
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-122,37,-121,38/1",
+      "file": "data/e521616cc2acbc943477d9fbe03b3cef.bin",
+      "bytes": 206
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-122,38,-121,39/1",
+      "file": "data/a4ee81c432e4b3e5a559c1edf4c96afa.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-122,39,-121,40/1",
+      "file": "data/4a2050aedb1163de5874edcee876574d.bin",
+      "bytes": 3842
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-122,48,-121,49/1",
+      "file": "data/e071ed59a1bf6cbcbd314b7b426f033f.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-122,49,-121,50/1",
+      "file": "data/777cc0814200e68c6864032a71062462.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-122,50,-121,51/1",
+      "file": "data/7a8391ffe3bf929c477fb0eda25495f6.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-122,51,-121,52/1",
+      "file": "data/15ff75492a197ee15ee046d4d69b402c.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-123,36,-122,37/1",
+      "file": "data/acb4a7c68f553009e2295d1435889624.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-123,37,-122,38/1",
+      "file": "data/9ed92f62d56be708c65f1e214d44d3a0.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-123,38,-122,39/1",
+      "file": "data/4e263bfffe31c9028bd063000c648ed8.bin",
+      "bytes": 372
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-123,39,-122,40/1",
+      "file": "data/32c1aec0780f9d42b8d3dbf85de8b662.bin",
+      "bytes": 1864
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-123,48,-122,49/1",
+      "file": "data/5dc50932ad16d2ba112f1403681e9455.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-123,49,-122,50/1",
+      "file": "data/8fe8b19404ca4c241a25a5e998cc23da.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-123,50,-122,51/1",
+      "file": "data/06656d733d89a1e3e5d0e350276ee4c9.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-124,36,-123,37/1",
+      "file": "data/4d0042ac46f1aea7c3a16047f5193c96.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-124,37,-123,38/1",
+      "file": "data/74135b6358307ba9e1c78f26d920304e.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-124,38,-123,39/1",
+      "file": "data/5b365581bdff44ef1e86adaa9f3c607b.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-124,39,-123,40/1",
+      "file": "data/8bd8353bf465e4e174d76f221ea8bcb8.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-124,48,-123,49/1",
+      "file": "data/9bfb082f58bc448aea1a076a088d2869.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-124,49,-123,50/1",
+      "file": "data/952651718a19e9feefcd1afa96ed6d9f.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-124,50,-123,51/1",
+      "file": "data/499a6659435f9ea5beff5e5a409ff35b.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-124,55,-123,56/1",
+      "file": "data/31ce08d90c9927002ec031edf6d85df3.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-125,48,-124,49/1",
+      "file": "data/c1a64b68d3a69a0bb1635121000d4065.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-125,49,-124,50/1",
+      "file": "data/285aa49b1e2a94c9a3d4f007254cbae9.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-125,50,-124,51/1",
+      "file": "data/5f2f10a7871dc4b68cd711baa9131d9a.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-125,55,-124,56/1",
+      "file": "data/6d65c423769ac62d6994124f0127ec42.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-60,53,-59,54/1",
+      "file": "data/cd6a36e0c72126d82c5131ccb3061fb6.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/KEY/VIIRS_NOAA21_NRT/-61,53,-60,54/1",
+      "file": "data/6c28cb3dcdac357e0488053b8370a05f.bin",
+      "bytes": 122
+    },
+    {
+      "url": "https://satepsanone.nesdis.noaa.gov/pub/FIRE/web/HMS/Smoke_Polygons/KML/2026/12/hms_smoke20261201.kml",
+      "file": "data/3bf4583720d16597c7664c3fe779dfa5.bin",
+      "bytes": 287768
+    },
+    {
+      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0/query?where=IncidentTypeCategory%20IN%20('WF'%2C'CX'%2C'RX')&outFields=IncidentName%2CIncidentTypeCategory%2CUniqueFireIdentifier%2CIrwinID%2CFireDiscoveryDateTime%2CCreatedOnDateTime_dt%2CModifiedOnDateTime_dt%2CIncidentSize%2CDiscoveryAcres%2CPercentContained%2CPOOState%2CPOOCounty&outSR=4326&geometryPrecision=5&orderByFields=OBJECTID&resultRecordCount=2000&f=geojson",
+      "file": "data/1d63b2fa3c71cff0719746493649ebd7.bin",
+      "bytes": 254283
+    },
+    {
+      "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters_Current/FeatureServer/0/query?where=1%3D1&outFields=poly_IncidentName%2Cpoly_GISAcres%2Cpoly_DateCurrent%2Cpoly_PolygonDateTime%2Cattr_IncidentTypeCategory%2Cattr_PercentContained%2Cattr_FireDiscoveryDateTime%2Cattr_UniqueFireIdentifier%2Cattr_POOState%2CGlobalID&outSR=4326&geometryPrecision=4&maxAllowableOffset=0.0005&orderByFields=OBJECTID&resultRecordCount=2000&f=geojson",
+      "file": "data/94913f81bc1d2da210ce8a13dcb4c128.bin",
+      "bytes": 393679
+    },
+    {
+      "url": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/BCWS_ActiveFires_PublicView/FeatureServer/0/query?where=FIRE_STATUS%20%3C%3E%20'Out'&outFields=FIRE_NUMBER%2CINCIDENT_NAME%2CFIRE_STATUS%2CFIRE_TYPE%2CIGNITION_DATE%2CCURRENT_SIZE%2CGEOGRAPHIC_DESCRIPTION%2CFIRE_URL%2CFIRE_OF_NOTE_IND&outSR=4326&geometryPrecision=5&orderByFields=OBJECTID&resultRecordCount=1000&f=geojson",
+      "file": "data/2d6041830fa26870dff504b72ea632ff.bin",
+      "bytes": 3853
+    }
+  ],
+  "added": {
+    "wfigs": "2026-12-02T21:03:08.252Z",
+    "nifc": "2026-12-04T10:50:59.365Z",
+    "bcws": "2026-12-04T10:51:06.541Z"
+  }
+}

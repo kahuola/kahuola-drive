@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Kahu Ola Drive: hazard alerts on QNX 8.0 (prototype demo)</title>
+<style>/*@@CSS@@*/</style></head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Hackathon prototype · QNX 8.0</p>
+    <h1>Kahu Ola Drive</h1>
+    <p class="pitch">/*@@PITCH@@*/</p>
+    <p class="proto">Prototype: not for real driving decisions. Every scene below is a recording of a run on QNX 8.0 in QEMU; the vehicle drive is simulated.</p>
+    <nav class="links"><a class="primary" href="live/">Try it live: any place in the US or Canada →</a> /*@@LINKS@@*/</nav>
+  </div>
+</header>
+
+<main>
+<section id="demo" class="wrap">
+  <h2>Replay a run</h2>
+  <div class="controls">
+    <div id="scenes" class="scenes" role="tablist" aria-label="Scenes"></div>
+    <div class="right">
+      <button id="restart" type="button">Restart</button>
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="es">ES</button></div>
+    </div>
+  </div>
+  <p id="what" class="what"></p>
+  <div id="label" class="label" aria-live="polite"></div>
+  <div id="chapters" class="chapters" hidden>
+    <button id="prev" type="button" aria-label="Previous category">‹</button>
+    <span id="chapter"></span>
+    <button id="next" type="button" aria-label="Next category">›</button>
+  </div>
+  <div class="screen"><iframe id="hmi" title="Car screen replay" loading="eager"></iframe><div id="loading" class="loading">Loading the recordings…</div></div>
+  <p id="status" class="status" aria-live="polite"></p>
+  <p class="fine">The replay runs entirely in your browser from files on this site: no backend, no hazard service, no cookies, and we add no analytics or request logs. Once the page has loaded it works offline. Cloudflare, which hosts the site, sees each request and your IP address, and asks your browser to report failed requests to Cloudflare (Network Error Logging).</p>
+</section>
+
+<section class="wrap two">
+  <div>
+    <h2>Video</h2>
+    /*@@VIDEO@@*/
+  </div>
+  <div>
+    <h2>What is QNX-specific</h2>
+    <ul class="qnx">
+      <li><b>Resource manager:</b> <code>kahuolafs</code> serves <code>/dev/kahuola</code>, the shared state of all services; readers are woken with <b>ionotify</b> instead of polling.</li>
+      <li><b>Scheduling:</b> <code>alertd</code> runs with <b>SCHED_FIFO</b> at the highest priority of our processes. It raises alerts without waiting and lowers them only after a hold.</li>
+      <li><b>Supervision:</b> <code>ksupervisor</code> starts the services in dependency order and restarts crashed or hung ones (heartbeats). A PLMS backend exists only as a stub.</li>
+      <li><b>Target:</b> six small C services cross-compiled with the QNX SDP 8.0 toolchain, running on QNX 8.0 in QEMU; HTTPS with certificate checks through libcurl.</li>
+      <li><b>Safety behaviour:</b> when the system cannot confirm the road is safe (stale data, a service down, no GPS), the screen turns grey and says so.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Architecture</h2>
+  <figure class="arch">/*@@ARCH@@*/</figure>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Kahu Ola Drive, a hackathon prototype by the Kahu Ola team. Apache License 2.0. Hazard data from NASA FIRMS, NOAA/NWS, NOAA HMS, AirNow / US EPA, NIFC, Environment and Climate Change Canada, NRCan CWFIS and the BC Wildfire Service, as recorded in each scene. No QNX software is included on this site.</p>
+</footer>
+<script type="application/json" id="site-data">/*@@DATA@@*/</script>
+<script>/*@@JS@@*/</script>
+</body></html>

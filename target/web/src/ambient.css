@@ -1,0 +1,134 @@
+/* ---- Ambient overlay (redesign). The Barlow fonts are embedded by build_hmi.py as @font-face data URIs. ---- */
+:root{--amb-font:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;--amb-head:"Barlow Semi Condensed","Barlow",system-ui,sans-serif}
+#screen{font-family:var(--amb-font)}
+.mock{position:absolute;inset:0;overflow:hidden;background:#0d1216}
+.mock #bgmap{position:absolute;left:76px;top:0;right:0;bottom:0}
+.mock #rail{position:absolute;left:0;top:0;bottom:0;width:76px;background:#0a0e11;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:24px}
+.mock #rail svg{width:30px;height:30px;stroke:#7d8a94;fill:none;stroke-width:2}
+.mock .mcard{position:absolute;left:96px;width:360px;background:rgba(17,24,29,.92);border-radius:16px;padding:14px 18px;color:#e9eef2;font-size:18px}
+.mock #navcard{top:20px}.mock #navcard .big{font:700 30px var(--amb-head)}.mock #navcard .sub{color:#9aa7b1;font-size:16px}
+.mock #mediacard{bottom:20px}.mock #mediacard .sub{color:#9aa7b1;font-size:16px}
+.mock #mediacard .tag{margin-top:6px;font-size:16px;color:#7d8a94}
+#frame{position:absolute;inset:0;pointer-events:none;z-index:8;box-sizing:border-box;border:0 solid transparent}
+#overlay{position:absolute;z-index:9;color:#e9eef2}
+#overlay[data-mode="pill"]{top:24px;right:24px}
+#overlay[data-mode="card"],#overlay[data-mode="grey"]{top:30px;right:30px;width:420px}
+#overlay[data-mode="panel"]{top:0;right:0;bottom:0;width:600px}
+.pill{height:60px;display:flex;align-items:center;gap:12px;padding:0 20px 0 14px;border-radius:30px;background:rgba(17,24,29,.94);cursor:pointer;min-width:240px}
+.pill svg{width:36px;height:36px}
+.pill .t{font:600 18px var(--amb-head);color:#e9eef2}.pill .s{font-size:16px;color:#9aa7b1}
+.pill.offline .s{color:#ffcc66}
+.card{border-radius:16px;overflow:hidden;background:#161e24;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.card .hd{display:flex;align-items:center;gap:12px;padding:12px 18px}
+.card .hd svg{width:34px;height:34px;flex:none}
+.card .hd .lv{font:700 26px var(--amb-head);letter-spacing:.5px}
+.card .bd{padding:12px 18px 16px;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.card .headline{font:600 24px var(--amb-head);margin-bottom:4px}
+.card .bigd{font:700 34px var(--amb-head);margin:2px 0 6px}
+.card .row{margin:4px 0}
+.card .note{margin:6px 0;padding:6px 10px;border-radius:8px;background:#2a2f35;font-weight:600}
+.card .cav,.panel .cav{font-size:16px;color:#c9b27a;margin:6px 0}
+.card .off,.panel .off{font-size:16px;font-weight:700;margin-top:8px}
+.card .proto,.panel .proto{font-size:16px;color:#ffcc66;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btns button{min-height:60px;min-width:140px;padding:0 20px;border-radius:12px;border:0;font:600 20px var(--amb-font);cursor:pointer;background:#2b3640;color:#e9eef2}
+.btns button:first-child{background:#e9eef2;color:#11181d}
+.grey{border:3px dashed #c9cdd2;background:#4A525C;color:#fff;border-radius:16px;padding:14px 18px;font-size:18px;overflow-wrap:anywhere}
+.grey .hd{display:flex;align-items:center;gap:12px}.grey .hd svg{width:34px;height:34px}
+.grey .lv{font:700 22px var(--amb-head)}
+.grey .why{font-size:20px;font-weight:700;margin:8px 0 4px}
+.grey .lk{margin:4px 0;padding:4px 10px;border:2px solid #c9cdd2;border-radius:8px;display:inline-block}
+.grey .age{font-size:16px;color:#e3e6ea}
+.grey .off{font-size:16px;font-weight:700;margin-top:8px}   /* UI review: same as the alert cards */
+.grey .proto{font-size:16px;color:#ffe08a;margin-top:4px}
+.panel{position:absolute;inset:0;background:#141b20;display:flex;flex-direction:column;overflow:hidden;overflow-wrap:anywhere}
+.panel .top{padding:26px 30px 22px}
+.panel .top .lvrow{display:flex;align-items:center;gap:16px}
+.panel .top svg{width:64px;height:64px;flex:none}
+.panel .top .lv{font:700 44px var(--amb-head);letter-spacing:1px}
+.panel .top .headline{font:600 32px var(--amb-head);margin-top:8px;line-height:1.15}
+.panel .mid{padding:22px 30px;flex:1;font-size:18px;line-height:1.4;overflow:hidden}
+.panel .action{font:700 30px var(--amb-head);line-height:1.15;margin-bottom:14px}
+.panel .count{font-size:20px;margin:6px 0}
+.panel .note{margin:6px 0;padding:6px 10px;border-radius:8px;background:#2a2f35;font-weight:600}
+.panel .btns{padding:0 30px 26px;margin:0}
+#detail{position:absolute;inset:0;z-index:20;display:none}
+#detail.open{display:grid}
+#back{min-height:60px;padding:0 16px;border-radius:8px;border:0;background:#e9eef2;color:#11181d;font:600 18px var(--amb-font);cursor:pointer}
+
+/* ---- hazard categories: our icon + name + safety line next to the official alert name ---- */
+.cat{display:inline-flex;vertical-align:-4px;margin-right:8px}.cat svg{width:28px;height:28px}
+.panel .top .headline .cat svg{width:32px;height:32px}
+.oname{font:600 18px var(--amb-font);margin:2px 0 6px;opacity:.95}
+.panel .top .oname{font-size:20px;margin:8px 0 0}
+.card .catline{font:600 22px var(--amb-head);margin-bottom:2px}
+.card .route{font:400 18px var(--amb-font)}
+.safety{display:flex;align-items:flex-start;gap:10px;line-height:1.2}
+.safety .cat{margin:2px 0 0}
+.card .safety{font:600 18px var(--amb-font);margin:6px 0}
+.card .safety.first{font:700 20px var(--amb-font);margin:8px 0;padding:8px 10px;border-left:6px solid #e9eef2;background:#222b32;border-radius:6px}
+.panel .safety{font:600 20px var(--amb-font);margin:0 0 12px}
+.panel .safety.first{font:700 30px var(--amb-head);margin:0 0 14px;padding:8px 12px;border-left:8px solid #e9eef2;background:#1f282f;border-radius:8px}
+.panel .safety.first .cat svg{width:34px;height:34px}
+/* detail view: hazard rows and the coverage card */
+#hz .hzgrp{display:block;padding:4px 0 6px;border-bottom:1px solid #26313a}
+#hz .hzgrp .nm{display:flex;align-items:center;justify-content:flex-start;gap:0;font-weight:700}   /* UI review: icon next to the name */#hz .hzgrp .nm .cat svg{width:22px;height:22px}
+#hz .hzgrp .sf{color:#ffe08a;margin:2px 0 4px}
+#hz .hzit{display:block;padding:3px 0 3px 30px}#hz .hzit .on{font-weight:600}#hz .hzit .is,#hz .hzit .dt{color:var(--muted)}
+/* hazard list scrolls inside its card; the gutter is reserved so the scrollbar never covers the text */
+/* C: the hazard list is not a scroll box (rows were cut at its top and bottom); app.js shows whole rows + "+N more" */
+#hz .more{display:block;color:var(--muted);font-weight:600;padding:4px 0 0}
+/* detail side column scrolls instead of squeezing the alert log to zero height */
+#side{overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:#4a5862 transparent}
+#side > *{flex-shrink:0}#side > .card{flex-shrink:0;overflow:visible}   /* C: cards never shrink (the route label was cut) */
+#side > .card:last-child{flex:1 1 auto!important;min-height:64px!important;overflow:hidden}
+#log{overflow:visible!important}
+#covbtn{min-height:60px}
+#detail header .langs button{min-height:60px;min-width:60px}   /* UI review: touch targets >= 60 px (HMI requirements) */
+#coverage{display:none;grid-row:2;grid-column:1;background:#11181d;overflow:auto;padding:14px 18px;z-index:2}
+#coverage.open{display:block}
+#coverage h2{margin:0 0 8px;font:700 24px var(--amb-head)}
+#coverage .ctry button{min-height:60px;min-width:60px;margin-right:8px}
+#coverage h3{margin:12px 0 4px;font:700 18px var(--amb-head);display:flex;align-items:center;gap:8px}
+#coverage .cv{display:grid;grid-template-columns:30px 1fr;gap:2px 8px;padding:5px 0;border-bottom:1px solid #222c34}
+#coverage .cv .cat svg{width:24px;height:24px}#coverage .cv .nm{font-weight:700}#coverage .cv .rs{grid-column:2;color:#c7d0d7}
+#coverage .cv .sr{grid-column:2;color:var(--muted)}#coverage .cv .sr.bad{color:#ffb36b;font-weight:700}
+#coverage .foot{margin-top:12px;font-weight:700;color:#fff}
+#coverage .gi{width:22px;height:22px}
+/* compact sound button on the rail (removed once sound is enabled; hidden in the detail view) */
+#sound{position:absolute;left:8px;bottom:20px;top:auto;width:60px;height:60px;min-height:60px;padding:0;border-radius:30px;background:#2c6db0;display:flex;align-items:center;justify-content:center;z-index:30}
+#sound svg{width:30px;height:30px}
+.issuer{font:400 16px var(--amb-font);opacity:.9;margin:0 0 6px}
+.panel .top .issuer{font-size:16px;margin:2px 0 0}
+/* start-up screen (SR-11): left of the overlay area (x < 830) so alerts and grey states stay visible */
+#startup{position:absolute;left:96px;top:110px;width:700px;z-index:8;display:none}
+#startup.show{display:block}
+#startup .st-card{background:rgba(17,24,29,.97);border:2px solid #4FD1C5;border-radius:18px;padding:26px 30px;color:#e9eef2}
+#startup svg{width:52px;height:52px;float:left;margin:0 16px 8px 0}
+#startup h1{margin:4px 0 10px;font:700 34px var(--amb-head)}
+#startup .intro{font-size:20px;margin:0 0 14px;clear:both}
+#startup .proto{font:700 20px var(--amb-font);color:#ffcc66;margin:0 0 8px}
+#startup .off{font:700 20px var(--amb-font);margin:0}
+/* interim tsunami presentation: second safety line, high-ground caveat, demoted route line */
+.safety2{font:700 20px var(--amb-font);margin:0 0 8px}
+.rcav{font:600 18px var(--amb-font);color:#ffe08a;margin:0 0 6px}
+.panel .action.small{font:600 20px var(--amb-font);margin-bottom:12px;opacity:.95}
+
+/* rules/3 (c): route recommended for a hazard with official evacuation routes: label right under the action */
+.panel .notoff{font:700 20px var(--amb-font);color:#FFD27A;margin:-6px 0 12px}
+/* recorded real past event: "hazard data is real, recorded for <date>; the vehicle drive is simulated" (every screen) */
+#overlay .evt{font-size:16px;font-weight:600;color:#9fd3ff;margin-top:8px;line-height:1.3}
+#overlay[data-mode="pill"]{display:flex;flex-direction:column;align-items:flex-end}
+#overlay[data-mode="pill"] .evt{white-space:nowrap;margin-top:6px;padding:4px 12px;border-radius:12px;background:rgba(17,24,29,.94)}   /* 7f: one compact line */
+#overlay[data-mode="panel"] .evt{margin-top:10px}
+.grey .evt{color:#e3f2ff}
+#startup .evt{font-size:16px;font-weight:600;color:#9fd3ff}
+#eventd{display:none;border-radius:10px;padding:8px 12px;background:#12283a;border:1px solid #3d7fb0;font-weight:600;font-size:16px;color:#d6ecff}#eventd.show{display:block}
+#coverage .evt{font-size:16px;font-weight:600;color:#9fd3ff;margin:4px 0 8px}
+#coverage .dl{font-size:16px;color:#c9d3da;margin:2px 0 4px;line-height:1.3}
+/* UI review 7c: map key in the detail view (bottom left of the map; only the symbols this map draws) */
+#map .legend{position:absolute;left:12px;bottom:12px;background:rgba(11,15,18,.88);border:1px solid #2f3a42;border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.2;color:#e9eef2;max-width:300px}
+#map .legend .lt{font-weight:700;color:#8b98a3;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+#map .legend .li{display:flex;align-items:center;gap:8px;min-height:24px}   /* UI review: a wrapped label grows its row, never overlaps the next */
+#map .legend svg{flex:none}
+#hz .beyond{display:block;color:var(--muted);padding:4px 0 0}

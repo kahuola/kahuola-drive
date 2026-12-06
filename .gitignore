@@ -1,0 +1,76 @@
+# ---- Secrets (never commit) ----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+qnx_qemu
+qnx_qemu.pub
+known_hosts*
+authorized_keys
+.ssh/
+
+# ---- QNX license / account files (live in ~/.qnx, must never be copied here) ----
+.qnx/
+license/
+licenses
+ownership*
+heartbeats*
+*.signature
+
+# ---- QEMU target: disk images, overlays, runtime files, console logs ----
+*.qcow2
+*.vmdk
+*.img
+*.iso
+disk-qemu*
+ifs*.bin
+qemu/*.sock
+qemu/qemu.pid
+qemu/qemu.out
+qemu/boot.log
+*.log
+
+# ---- Anything that comes from the QNX SDP or the Quick Start image ----
+# Scripts copy these from ~/qnx800 at run time; they are never stored in the project.
+qnx800/
+images/
+plms
+plmsctrl
+libplms.so*
+libplms.a
+*.sym
+*.so
+*.so.*
+*.tar.gz*
+
+# ---- Build output (cross-compiled binaries link against SDP libraries) ----
+build/
+spikes/**/build/
+*.o
+*.a
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+__pycache__/
+
+# ---- Internal-only benchmark output (QNX licence s.4.6(i): no publication without QNX approval) ----
+spikes/*/results.txt
+spikes/G/firms_samples/
+
+# ---- Internal-only timing data (QNX licence s.4.6(i)) ----
+internal/
+PHASE0_REPORT.md
+spikes/D/
+spikes/E/
+
+# ---- Replay site: built output (python3 -I site/tools/build_site.py) ----
+site/public/

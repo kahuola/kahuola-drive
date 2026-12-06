@@ -1,0 +1,20 @@
+# Pre-computed evacuation options for routes/vancouver-kamloops.csv (approximate public highway waypoints).
+option hwy1-fraser-canyon Hwy 1 via Fraser Canyon (Hope - Lytton - Cache Creek - Kamloops)
+49.3830,-121.4420
+49.7000,-121.4300
+50.2300,-121.5800
+50.8200,-121.3200
+50.6745,-120.3273
+option return-vancouver Return west to Vancouver
+50.6745,-120.3273
+50.4000,-120.5500
+50.1113,-120.7862
+49.9000,-120.9500
+49.6500,-121.1000
+49.3830,-121.4420
+49.1579,-121.9515
+49.0504,-122.3045
+49.1044,-122.6604
+49.1913,-122.8490
+49.2488,-122.9805
+49.2827,-123.1207

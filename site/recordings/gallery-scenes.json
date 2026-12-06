@@ -1,0 +1,87 @@
+[
+ {
+  "n": "00",
+  "id": "mock:tornado",
+  "category": "tornado"
+ },
+ {
+  "n": "01",
+  "id": "mock:evac",
+  "category": "evacuation"
+ },
+ {
+  "n": "02",
+  "id": "mock:evac-ahead",
+  "category": "evacuation"
+ },
+ {
+  "n": "03",
+  "id": "fire",
+  "category": "wildfire"
+ },
+ {
+  "n": "04",
+  "id": "wfigs:MOCK-2026-MT-1",
+  "category": "wildfire"
+ },
+ {
+  "n": "05",
+  "id": "nifc:MOCK-2026-MT-2",
+  "category": "wildfire"
+ },
+ {
+  "n": "06",
+  "id": "nifc:MOCK-2026-MT-3",
+  "category": "wildfire"
+ },
+ {
+  "n": "07",
+  "id": "goes:G18:MOCK-1",
+  "category": "wildfire"
+ },
+ {
+  "n": "08",
+  "id": "mock:civil",
+  "category": "civil"
+ },
+ {
+  "n": "09",
+  "id": "mock:flood",
+  "category": "flood"
+ },
+ {
+  "n": "10",
+  "id": "mock:floodwatch",
+  "category": "flood"
+ },
+ {
+  "n": "11",
+  "id": "mock:unknown",
+  "category": "other"
+ },
+ {
+  "n": "12",
+  "id": "mock:winter",
+  "category": "winter"
+ },
+ {
+  "n": "13",
+  "id": "mock:aq",
+  "category": "air_quality"
+ },
+ {
+  "n": "14",
+  "id": "mock:rain",
+  "category": "flood"
+ },
+ {
+  "n": "15",
+  "id": "mock:tsunami",
+  "category": "tsunami"
+ },
+ {
+  "n": "16",
+  "id": "none",
+  "category": "none"
+ }
+]
