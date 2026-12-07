@@ -17,6 +17,7 @@
 - **Repository:** https://github.com/kahuola/kahuola-drive (public, Apache-2.0 licence shown in About; organization "kahuola"). It holds the public
   export (`scripts/export_public.sh`), pushed before submitting.
 - **Video:** public on YouTube, under three minutes ([VIDEO_SHOT_LIST.md](VIDEO_SHOT_LIST.md)). Link added at submission.
+  Narration uses a synthetic voice.
 - **Tutorial:** https://github.com/kahuola/kahuola-drive/blob/main/docs/TUTORIAL.md
 - **Try it without QNX:** the replay site, https://demo.kahuola.org (recordings of runs on QNX 8.0 in QEMU, replayed by
   the real HMI page).

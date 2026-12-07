@@ -31,6 +31,34 @@ function alertSound(al) {
   if (al.priority === "urgent") return al.level === "EVACUATE" ? "evacuate" : "urgent";
   return al.priority === "caution" ? "tone" : "none";
 }
+/* Which alert records sound, and which were missed (SR-12), across alertd's numbering. An alert is one record of alertd's
+ * (epoch, id): alertd numbers its alerts 1, 2, ... within an epoch; a restarted alertd that finds its predecessor's alert in
+ * /dev/kahuola keeps that epoch and goes on numbering, a fresh /dev/kahuola (scene restart, kahuolafs restart, reboot) starts
+ * a new epoch from 1. A record sounds once, when it is first seen, if alertd gave it a sound; updates of it never sound,
+ * whatever the order of reconnects. A new numbering (epoch changed, or ids went back with an alertd that publishes no epoch)
+ * is a restart, not an alert change: its alertd does not know what the screen shows. Its first record with data available
+ * (INITIAL, or the ESCALATION after a "data unavailable" start) sounds only if its level is above the level the screen was
+ * showing: the rule alertd applies itself when it can see its predecessor's alert. Reminders (SR-9) always sound. From then
+ * on alertd knows the level and its own decisions apply. The page's first state never sounds.
+ * t: state from alertTrackInit(), updated in place. Returns { sound: alertSound pattern or "none", missed: [ids], renumbered }. */
+function alertTrackInit() { return { started: false, epoch: null, lastId: 0, level: null, floor: null, seen: new Set() }; }
+function alertTrack(t, al) {
+  const out = { sound: "none", missed: [], renumbered: false };
+  if (!al || al.id == null) return out;
+  const epoch = al.epoch == null ? null : String(al.epoch), first = !t.started;
+  if (!first && (epoch !== t.epoch || al.id < t.lastId)) { out.renumbered = true; t.lastId = 0; t.seen = new Set(); t.floor = t.level; }
+  for (const a of al.recent || []) {
+    if (!first && !t.seen.has(a.id) && a.id !== al.id && a.id > t.lastId) out.missed.push(a.id);
+    t.seen.add(a.id);
+  }
+  let repeat = false;
+  if (t.floor != null && al.data !== "unavailable") {    /* the new numbering's first level with data: compare, then forget */
+    repeat = al.kind !== "REMINDER" && (AMB_RANK[al.level] ?? 0) <= (AMB_RANK[t.floor] ?? 0); t.floor = null;
+  }
+  if (!first && al.id > t.lastId && al.alert && !repeat) out.sound = alertSound(al);
+  t.started = true; t.epoch = epoch; t.seen.add(al.id); t.lastId = Math.max(t.lastId, al.id); t.level = al.level;
+  return out;
+}
 const FIRE_KINDS = ["fire", "fire_perimeter"];
 /* Satellite-derived fire data (FIRMS detections, CWFIS hotspot perimeters). NIFC WFIGS perimeters ("wfigs:" ids) are mapped by
  * incident teams: no satellite caveat, not counted as satellite detections. */
@@ -597,5 +625,5 @@ function ambExpand(ui) { return { ...ui, minimizedRank: -1 }; }
 /* When the level drops below the minimized rank, forget it (the next WARNING opens the panel again). */
 function ambTrack(ui, level) { return ui.minimizedRank >= 0 && (AMB_RANK[level] ?? 0) < ui.minimizedRank ? { ...ui, minimizedRank: -1 } : ui; }
 
-if (typeof module !== "undefined") module.exports = { presentation, AMB_TONES, alertSound, greySound, dataLine, OVERLAY_FIT_STEPS, OVERLAY_FIT_KEEP, eventShort, navMockText, navRouteText, nearbySummary, detailBanner, logEntryText, logStartupIds, routeLabelText, routeHeading, isGoes, routeAction, noRoutePlanned, detailHeadline, detailRoute, fitCount, eventOf, eventDate, eventLine, eventDetail, ambMinimize, ambExpand, ambTrack, AMB_COLORS, AMB_ICON, AMB_RANK,
+if (typeof module !== "undefined") module.exports = { presentation, AMB_TONES, alertSound, greySound, alertTrack, alertTrackInit, dataLine, OVERLAY_FIT_STEPS, OVERLAY_FIT_KEEP, eventShort, navMockText, navRouteText, nearbySummary, detailBanner, logEntryText, logStartupIds, routeLabelText, routeHeading, isGoes, routeAction, noRoutePlanned, detailHeadline, detailRoute, fitCount, eventOf, eventDate, eventLine, eventDetail, ambMinimize, ambExpand, ambTrack, AMB_COLORS, AMB_ICON, AMB_RANK,
   HZ_CATEGORIES, HZ_ROUTE_FIT, startupContent, startupHtml, startupInit, startupDismiss, startupTrack, STARTUP_MS, CAT_PATHS, catIcon, bundleIndex, hazardInfo, hazardRows, groupHazardRows, backgroundMapOpts, coverageModel, overlayHtml, ambEsc, AMB_SVG, ambClock };

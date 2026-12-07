@@ -111,7 +111,8 @@ static struct {
 } A;
 
 static int alert_ready;
-EXPORT("kc_alert_reset") void kc_alert_reset(void) { memset(&A, 0, sizeof A); al_init(&A.pol); alert_ready = 1; }   /* = alertd start */
+static uint64_t alert_epochs;                          /* each reset is a new numbering (alertd: a start with a fresh /dev/kahuola) */
+EXPORT("kc_alert_reset") void kc_alert_reset(void) { memset(&A, 0, sizeof A); al_init(&A.pol); A.pol.epoch = ++alert_epochs; alert_ready = 1; }   /* = alertd start */
 
 static void remember_alert(uint64_t now_ms) {
     const al_state *s = &A.pol;
@@ -135,12 +136,12 @@ static int publish(uint64_t now_ms, char *buf, size_t cap) {
                            : (lang_msg_kind == AK_DATA_STALE || (s->stale && s->shown == AL_NONE)) ? MSG_STALE : LVL_MSG[s->shown];
     char rl[200]; json_esc(A.route_label, rl, sizeof rl);
     int n = snprintf(buf, cap,
-        "{\"id\":%u,\"kind\":\"%s\",\"alert\":%s,\"priority\":\"%s\",\"sound\":%s,\"level\":\"%s\",\"last_known\":%s,"
+        "{\"id\":%u,\"epoch\":%llu,\"kind\":\"%s\",\"alert\":%s,\"priority\":\"%s\",\"sound\":%s,\"level\":\"%s\",\"last_known\":%s,"
         "\"data\":\"%s\",\"data_reason\":\"%s\",\"reason\":\"%s\",\"pending_deescalation\":%s%s%s,"
         "\"message\":{\"en\":\"%s\",\"fr\":\"%s\",\"es\":\"%s\"},"
         "\"route\":{\"id\":\"%s\",\"label\":\"%s\",\"status\":\"%s\"},\"threat_seq\":%llu,"
         "\"mono_ms\":%llu}",
-        s->alerts_raised, AL_KIND_NAMES[A.last_kind], A.last_is_alert ? "true" : "false", AL_PRIORITY_NAMES[A.last_prio],
+        s->alerts_raised, (unsigned long long)s->epoch, AL_KIND_NAMES[A.last_kind], A.last_is_alert ? "true" : "false", AL_PRIORITY_NAMES[A.last_prio],
         A.last_sound ? "true" : "false", AL_LEVEL_NAMES[s->shown], s->data_ok ? "false" : "true",
         !s->data_ok ? "unavailable" : s->stale ? "stale" : "ok", s->data_reason, s->last_reason,
         s->pending ? "\"" : "null", s->pending ? AL_LEVEL_NAMES[s->pending_level] : "", s->pending ? "\"" : "",

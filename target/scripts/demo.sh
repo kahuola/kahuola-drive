@@ -76,6 +76,7 @@ dry_us() {
   checkv "ends on the way back at WARNING (EVACUATE held 60 s, then lowered)" "$(sum "$s" "0 if 'WARNING' in s['final'] else 1")"
   local wb; wb=$(grep -c 'away on your planned' "$OUT/us.log"); [ "$wb" -gt 0 ]; checkv "way back: 'km away on your planned route', not 'ahead' (B)" $?
   check "nothing degraded, no tile uncovered" "th.get('sources_degraded')==[] and th.get('uncovered_tiles')==0"
+  checkv "one tone per alert change: WATCH, WARNING, EVACUATE (none on updates or the way back)" "$(sum "$s" "0 if [x['kind'] for x in s['tones']]==['tone','urgent','evacuate'] else 1")"
 }
 dry_ca() {
   echo "### ca (Vancouver -> Kamloops, Dec 2 fixtures)"; start hazardd-fixture.conf riskd.conf
@@ -83,6 +84,7 @@ dry_ca() {
   local s; s=$(harness 160 fr ca)   # WARNING comes ~2 min after a fresh start (304 km at x60)
   checkv "ADVISORY, WATCH and WARNING seen (French HMI)" "$(sum "$s" "0 if {'ADVISORY','WATCH','WARNING'} <= set(s['levels']) else 1")"
   checkv "never grey, never unavailable, never disconnected" "$(sum "$s" "0 if not (s['unavailable'] or s['lost'] or 'grey' in s['modes']) else 1")"
+  checkv "one tone per alert change: WATCH, WARNING" "$(sum "$s" "0 if [x['kind'] for x in s['tones']]==['tone','urgent'] else 1")"
   check "all recorded sources ok (GOES: not in this recording)" "th.get('sources_degraded')==[] and all(v=='ok' or (k=='goes' and v=='skipped') for k,v in hz.get('sources',{}).items())"
 }
 dry_live() {
@@ -108,6 +110,7 @@ resilience() {
   wait_for "hz.get('online') is True and hz.get('source')=='network'" 30; checkv "back online, fresh from the network" $?
   wait $h; local s; s=$(grep '^SUMMARY' "$OUT/resilience.log" | cut -c9-)
   checkv "HMI never lost its connection to the car" "$(sum "$s" "0 if not s['lost'] else 1")"
+  checkv "alert tones: WATCH, WARNING once each; none again through the riskd restart (a grey tone may sound)" "$(sum "$s" "0 if [x['kind'] for x in s['tones'] if x['kind']!='grey']==['tone','urgent'] else 1")"
   local grey; grey=$(grep -c 'OVERLAY grey' "$OUT/resilience.log"); echo "  INFO grey overlay lines during the riskd restart: $grey (expected: a short 'cannot confirm' while riskd is down)"
 }
 

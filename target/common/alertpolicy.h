@@ -8,6 +8,12 @@
  *   DATA_UNAVAILABLE riskd says UNKNOWN, or riskd silent > threat_timeout_ms -> immediately; last known level stays shown
  *   DATA_RESTORED    data back                          -> immediately; a lower level still goes through the hold (escalation outranks it)
  *   DATA_STALE       threat known but hazard data stale -> notice, level unchanged
+ *
+ * Restart: alerts are numbered 1, 2, ... (alerts_raised) within an epoch. al_resume() lets a restarted alertd continue as
+ * the uninterrupted alertd would have: same epoch and numbering, the level shown, data state, a pending de-escalation with
+ * its highest level, and the time of the last alert (reminders). How much of a pending hold had passed is not known, so
+ * the hold restarts in full at the restart: a level is never lowered earlier than without the restart, possibly later.
+ * Escalation stays immediate. A restart by itself raises no alert.
  */
 #ifndef ALERTPOLICY_H
 #define ALERTPOLICY_H
@@ -54,7 +60,17 @@ typedef struct {
     uint64_t last_alert_ms;
     char last_reason[48], last_top[96], last_route[32];
     uint32_t alerts_raised;
+    uint64_t epoch;                /* identifies this numbering (alertd: its start time, or its predecessor's epoch) */
 } al_state;
+
+/* What a restarted alertd takes over from the alert section its predecessor published. */
+typedef struct {
+    uint64_t epoch; uint32_t last_id;
+    al_level shown; int data_ok, stale;
+    int pending; al_level pending_level;   /* "pending_deescalation" */
+    uint64_t last_alert_ms;                /* monotonic time of the last raised alert (newest "recent" entry); 0 = unknown */
+    char reason[48], data_reason[48];
+} al_resume_info;
 
 typedef struct {
     al_kind kind;
@@ -64,6 +80,9 @@ typedef struct {
 } al_decision;
 
 void al_init(al_state *s);
+/* After al_init, before the first al_step: continue from a previous alertd's alert (see "Restart" above). now_ms: monotonic. */
+void al_resume(al_state *s, const al_resume_info *r, uint64_t now_ms);
+int al_kind_from_name(const char *name, al_kind *out);      /* 0 ok */
 /* Feed one observation (on every threat change and on a periodic tick). */
 al_decision al_step(al_state *s, const al_config *c, const al_input *in);
 int al_level_from_name(const char *name, al_level *out);   /* 0 ok; "UNKNOWN" -> -1 */

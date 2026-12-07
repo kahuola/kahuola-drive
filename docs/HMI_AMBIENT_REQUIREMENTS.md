@@ -60,7 +60,8 @@ subset WOFF2 files as served by Google Fonts, downloaded 2026-12-02.
    within the same budgets. Re-verified F1–F16 on the target; no fault leaves the pill looking normal.
 4. **Sound** → WATCH: one tone; WARNING: three urgent tones; EVACUATE: its own, more urgent pattern (owner choice
    2026-12-05); ADVISORY: silent. Grey: one neutral tone when the screen turns grey, whatever the cause, and none while
-   it stays grey (owner choice 2026-12-05). alertd decides when an alert sounds; the page picks the pattern. In a
+   it stays grey (owner choice 2026-12-05). alertd decides when an alert sounds; the page picks the pattern. Each alert
+   sounds once, never on its updates, also across alertd restarts and reconnects (fixed 2026-12-06). In a
    browser it still needs one tap to enable (autoplay rules); an in-car integration must enable sound without the tap.
 5. **De-escalation** → alertd's hold (60 s) still decides when a level is lowered; the panel closes when the level drops.
    The driver can Minimize, which never hides the alert; any escalation re-opens the panel. No separate ALL_CLEAR screen.

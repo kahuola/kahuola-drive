@@ -146,8 +146,12 @@ The screen shows "data out of date" until then. Idea for the team: retry immedia
 - Position privacy on the device: the recommended route line starts near the vehicle, and the screen server is reachable
   from the host network in this QEMU setup.
 - **Supervision (M6):** a crashed or hung daemon is restarted, but the supervisor itself is not supervised; after 5 restarts in
-  60 s (configuration values) a daemon is given up (the screen then shows the grey state). A restarted alertd starts a new alert sequence, so an
-  active WARNING sounds again. The PLMS backend is a stub until QNX confirms the documentation and licence.
+  60 s (configuration values) a daemon is given up (the screen then shows the grey state). A restarted alertd (alone,
+  or with kahuolafs) continues the alert on screen: same numbering, no second tone, and a pending de-escalation waits for
+  its full hold again, counted from the restart, because the part already elapsed is not known (later, never earlier;
+  fixed 2026-12-06/07). After a kahuolafs restart this relies on a RAM copy of the alert section, which a reboot of the
+  target loses. A scene or system start (`kahuola-start.sh`) is deliberately fresh: no level is carried over (decided
+  by the owner 2026-12-07). The PLMS backend is a stub until QNX confirms the documentation and licence.
 - CPU starvation by a rogue high-priority process: the screen link can be cut (it shows "connection lost"); QNX 8.0 offers
   no documented group CPU guarantee.
 

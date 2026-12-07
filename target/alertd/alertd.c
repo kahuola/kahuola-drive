@@ -38,7 +38,7 @@
 #define PULSE_TICK   (_PULSE_CODE_MINAVAIL + 2)
 
 typedef struct {
-    char dev[64], timing_log[200];
+    char dev[64], timing_log[200], state_file[128];
     int deadline_ms, tick_ms, priority, test_delay_ms, heartbeat_ms;
     al_config pol;
 } config;
@@ -53,6 +53,7 @@ static int load_config(const char *path, config *c) {
     if (kconf_load(&k, path)) { logm("cannot read %s", path); return -1; }
     snprintf(c->dev, sizeof c->dev, "%s", kconf_str(&k, "dev", "/dev/kahuola"));
     snprintf(c->timing_log, sizeof c->timing_log, "%s", kconf_str(&k, "timing_log", ""));
+    snprintf(c->state_file, sizeof c->state_file, "%s", kconf_str(&k, "state_file", "/dev/shmem/kahuola-alertd.state"));
     c->deadline_ms = (int)kconf_int(&k, "deadline_ms", 1000);
     c->tick_ms = (int)kconf_int(&k, "tick_ms", 250);
     c->priority = (int)kconf_int(&k, "priority", 63);
@@ -94,6 +95,7 @@ static struct {
     /* last raised alerts, so a screen that was disconnected (e.g. starved link) can show what it missed */
     struct { uint32_t id; al_kind kind; al_level level; int data_ok, stale; char reason[48]; uint64_t mono_ms; } recent[5];
     int nrecent;
+    int resume_tried;
 } A;
 
 static void remember_alert(uint64_t now_ms) {
@@ -119,12 +121,12 @@ static int publish(const config *c, uint64_t now_ms) {
     char rl[200]; json_esc(A.route_label, rl, sizeof rl);
     char buf[3000];
     int n = snprintf(buf, sizeof buf,
-        "alert {\"id\":%u,\"kind\":\"%s\",\"alert\":%s,\"priority\":\"%s\",\"sound\":%s,\"level\":\"%s\",\"last_known\":%s,"
+        "alert {\"id\":%u,\"epoch\":%llu,\"kind\":\"%s\",\"alert\":%s,\"priority\":\"%s\",\"sound\":%s,\"level\":\"%s\",\"last_known\":%s,"
         "\"data\":\"%s\",\"data_reason\":\"%s\",\"reason\":\"%s\",\"pending_deescalation\":%s%s%s,"
         "\"message\":{\"en\":\"%s\",\"fr\":\"%s\",\"es\":\"%s\"},"
         "\"route\":{\"id\":\"%s\",\"label\":\"%s\",\"status\":\"%s\"},\"threat_seq\":%llu,"
         "\"deadline_ms\":%d,\"deadline\":{\"checked\":%u,\"misses\":%u,\"skipped\":%u,\"publish_failures\":%u},\"mono_ms\":%llu}\n",
-        s->alerts_raised, AL_KIND_NAMES[A.last_kind], A.last_is_alert ? "true" : "false", AL_PRIORITY_NAMES[A.last_prio],
+        s->alerts_raised, (unsigned long long)s->epoch, AL_KIND_NAMES[A.last_kind], A.last_is_alert ? "true" : "false", AL_PRIORITY_NAMES[A.last_prio],
         A.last_sound ? "true" : "false", AL_LEVEL_NAMES[s->shown], s->data_ok ? "false" : "true",
         !s->data_ok ? "unavailable" : s->stale ? "stale" : "ok", s->data_reason, s->last_reason,
         s->pending ? "\"" : "null", s->pending ? AL_LEVEL_NAMES[s->pending_level] : "", s->pending ? "\"" : "",
@@ -146,7 +148,78 @@ static int publish(const config *c, uint64_t now_ms) {
     if (fd >= 0) close(fd);
     if (!ok) { A.publish_failures++; A.published = 0; logm("PUBLISH FAILED: %s (will retry)", strerror(errno)); return -1; }  /* retried next tick */
     A.published = 1; A.last_pub_ms = now_ms;
+    /* the same section, kept in RAM for a successor that finds /dev/kahuola empty (kahuolafs restarted): see resume().
+     * One write() in place: /dev/shmem has no rename() on QNX 8.0 (ENOSYS). A copy cut short by a crash during the write
+     * does not parse, and the successor then starts fresh (logged). */
+    if (c->state_file[0]) {
+        int sf = open(c->state_file, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+        if (sf >= 0) { if (write(sf, buf + 6, (size_t)n - 6) != n - 6) logm("state file: short write"); close(sf); }   /* without "alert " */
+    }
     return 0;
+}
+
+/* Restart (SR-9, SR-18). A restarted alertd takes over the alert section its predecessor published: in /dev/kahuola when
+ * only alertd restarted, else in the state file (RAM, /dev/shmem) when /dev/kahuola started empty (kahuolafs restarted by
+ * the supervisor). Same epoch and numbering, level shown, data state, pending de-escalation (its hold restarts in full),
+ * time of the last alert, recent alerts: see al_resume(). kahuola-start.sh deletes the state file, so a system or scene
+ * start is fresh. Returns 1 if resumed. */
+static int resume(const char *js, const kj_tok *t, int pa, const char *src) {
+    if (pa < 0 || t[pa].type != KJ_OBJECT) return 0;
+    uint64_t now_ms = mono_ns() / 1000000ULL;
+    al_resume_info r; memset(&r, 0, sizeof r);
+    double id = kj_num(js, t, kj_get(js, t, pa, "id"), -1), ep = kj_num(js, t, kj_get(js, t, pa, "epoch"), 0);
+    char lv[16] = "", data[16] = "", pend[16] = "", kind[24] = "", prio[16] = "", snd[8] = "", isal[8] = "";
+    kj_str(js, t, kj_get(js, t, pa, "level"), lv, sizeof lv);
+    kj_str(js, t, kj_get(js, t, pa, "data"), data, sizeof data);
+    if (!(id >= 0 && id <= 4e9 && id == (double)(uint32_t)id) || al_level_from_name(lv, &r.shown) != 0) return 0;
+    r.last_id = (uint32_t)id;
+    r.epoch = ep >= 1 && ep <= 9e15 && ep == (double)(uint64_t)ep ? (uint64_t)ep : A.pol.epoch;
+    r.data_ok = strcmp(data, "unavailable") != 0; r.stale = !strcmp(data, "stale");
+    int pi = kj_get(js, t, pa, "pending_deescalation");
+    if (pi >= 0 && t[pi].type == KJ_STRING) { kj_str(js, t, pi, pend, sizeof pend); r.pending = al_level_from_name(pend, &r.pending_level) == 0; }
+    kj_str(js, t, kj_get(js, t, pa, "reason"), r.reason, sizeof r.reason);
+    kj_str(js, t, kj_get(js, t, pa, "data_reason"), r.data_reason, sizeof r.data_reason);
+    /* recent alerts (SR-12), oldest first; the newest gives the time of the last alert (reminders) */
+    int ra = kj_get(js, t, pa, "recent");
+    A.nrecent = 0;
+    if (ra >= 0 && t[ra].type == KJ_ARRAY)
+        for (int i = t[ra].size > 5 ? t[ra].size - 5 : 0; i < t[ra].size; i++) {
+            int e = kj_at(t, ra, i); char k2[24] = "", l2[16] = "", d2[16] = "";
+            double eid = kj_num(js, t, kj_get(js, t, e, "id"), -1), em = kj_num(js, t, kj_get(js, t, e, "mono_ms"), 0);
+            kj_str(js, t, kj_get(js, t, e, "kind"), k2, sizeof k2); kj_str(js, t, kj_get(js, t, e, "level"), l2, sizeof l2);
+            kj_str(js, t, kj_get(js, t, e, "data"), d2, sizeof d2);
+            al_kind ek; al_level el;
+            if (!(eid >= 0 && eid <= 4e9 && eid == (double)(uint32_t)eid) || al_kind_from_name(k2, &ek) || al_level_from_name(l2, &el)) continue;
+            typeof(A.recent[0]) *x = &A.recent[A.nrecent++];
+            x->id = (uint32_t)eid; x->kind = ek; x->level = el; x->data_ok = strcmp(d2, "unavailable") != 0; x->stale = !strcmp(d2, "stale");
+            x->mono_ms = em >= 0 && em <= 9e15 ? (uint64_t)em : 0;
+            kj_str(js, t, kj_get(js, t, e, "reason"), x->reason, sizeof x->reason);
+        }
+    if (A.nrecent) r.last_alert_ms = A.recent[A.nrecent - 1].mono_ms;
+    al_resume(&A.pol, &r, now_ms);
+    /* the section is republished as it was until the policy decides otherwise */
+    kj_str(js, t, kj_get(js, t, pa, "kind"), kind, sizeof kind);
+    kj_str(js, t, kj_get(js, t, pa, "priority"), prio, sizeof prio);
+    kj_str(js, t, kj_get(js, t, pa, "sound"), snd, sizeof snd);
+    kj_str(js, t, kj_get(js, t, pa, "alert"), isal, sizeof isal);
+    if (al_kind_from_name(kind, &A.last_kind)) A.last_kind = AK_UPDATE;
+    A.last_prio = AP_INFO; for (int i = 0; i < 3; i++) if (!strcmp(prio, AL_PRIORITY_NAMES[i])) A.last_prio = (al_priority)i;
+    A.last_sound = !strcmp(snd, "true"); A.last_is_alert = !strcmp(isal, "true");
+    logm("resumed from %s: alert #%u (epoch %llu) %s, data %s%s%s; numbering goes on, a lower level waits for the full hold",
+         src, r.last_id, (unsigned long long)r.epoch, AL_LEVEL_NAMES[r.shown], data[0] ? data : "?", r.pending ? ", pending " : "", r.pending ? pend : "");
+    return 1;
+}
+
+static int resume_file(const config *c) {
+    if (!c->state_file[0]) return 0;
+    static char fb[4096];
+    int fd = open(c->state_file, O_RDONLY); if (fd < 0) return 0;
+    ssize_t n = read(fd, fb, sizeof fb - 1); close(fd);
+    if (n <= 0) return 0;
+    kj_tok *t; if (kj_parse_alloc(fb, (size_t)n, &t) <= 0) { logm("state file unparsable: fresh start"); return 0; }
+    int ok = resume(fb, t, 0, c->state_file);
+    free(t);
+    return ok;
 }
 
 /* Reads the snapshot from fd, runs the policy, publishes, checks the deadline. */
@@ -160,6 +233,10 @@ static void handle(const config *c, int fd) {
 
     uint64_t mono_threat = (uint64_t)kj_num(buf, t, kj_get(buf, t, kj_get(buf, t, 0, "mono_ns"), "threat"), 0);
     uint64_t threat_writes = (uint64_t)kj_num(buf, t, kj_get(buf, t, kj_get(buf, t, 0, "writes"), "threat"), 0);
+    if (!A.pol.started && !A.resume_tried) {             /* (re)start: continue as the uninterrupted alertd would have */
+        A.resume_tried = 1;
+        if (!resume(buf, t, kj_get(buf, t, 0, "alert"), "/dev/kahuola")) resume_file(c);
+    }
     int th = kj_get(buf, t, 0, "threat");
     al_input in = { .now_ms = mono_ns() / 1000000ULL };
     char lv[16] = "";
@@ -235,6 +312,7 @@ int main(int argc, char **argv) {
     config c;
     if (load_config(cfg, &c)) return 1;
     al_init(&A.pol);
+    A.pol.epoch = mono_ns() / 1000000ULL;              /* a new numbering, unless a previous alertd's alert is found (handle) */
 
     if (mlockall(MCL_CURRENT | MCL_FUTURE) != 0) logm("warning: mlockall: %s", strerror(errno));
     struct sched_param sp = { .sched_priority = c.priority };

@@ -475,7 +475,9 @@ test("U25: EVACUATE has its own, more urgent sound, distinct from WARNING; alert
     assert.equal(A.presentation(view(w, lang), w, "ok", { minimizedRank: -1 }, {}).sound, "urgent");
   }
   const app = readFileSync(new URL("../src/app.js", import.meta.url), "utf8");
-  assert.match(app, /beep\(alertSound\(al\)\)/, "the page plays the pattern alertSound picks");
+  assert.match(app, /alertTrack\(st\.track, al\)/, "the page asks alertTrack which record sounds");
+  assert.match(app, /beep\(r\.sound\)/, "and plays the pattern alertSound picks for it");
+  assert.match(readFileSync(new URL("../src/ambient.js", import.meta.url), "utf8"), /out\.sound = alertSound\(al\)/);
   assert.match(app, /AMB_TONES\[kind\]/);
 });
 

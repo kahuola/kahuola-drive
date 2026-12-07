@@ -168,7 +168,6 @@ test("L3: alertd's policy in WebAssembly equals the native build; texts and layo
   for (let i = 0; i < 3; i++) plan.push({ ms: ms += 20000, place: PLACES.WARNING, data: "fresh", silent: true });   /* riskd silent > 15 s */
   const lines = [], snaps = [];
   let seq = 0, lastThreatMs = 0;
-  core.alertReset();
   for (const s of plan) {
     if (!s.silent) lastThreatMs = s.ms;
     const th = core.evaluate(s.place[0], s.place[1], gen + 60 + s.ms / 1000, s.data, 60);
@@ -186,6 +185,10 @@ test("L3: alertd's policy in WebAssembly equals the native build; texts and layo
     kinds.add(a.kind); levels.add(JSON.parse(a.json).level);
   });
   for (const k of ["ESCALATION", "DEESCALATION", "ALL_CLEAR", "DATA_UNAVAILABLE", "DATA_RESTORED", "NOTHING"]) assert.ok(kinds.has(k), `the sequence covers ${k}: ${[...kinds]}`);
+  /* each reset is alertd starting on a fresh /dev/kahuola: a new epoch, numbering from 1 (the HMI keys its tones on both) */
+  assert.equal(JSON.parse(core.alert(snaps[0][1], snaps[0][0]).json).epoch, 1, "first numbering: epoch 1, as the native build's");
+  core.alertReset();
+  { const a = JSON.parse(core.alert(snaps[0][1], snaps[0][0]).json); assert.deepEqual([a.epoch, a.id], [2, 1], "a reset starts a new epoch from #1"); }
   for (const l of ["NONE", "ADVISORY", "WATCH", "WARNING", "EVACUATE"]) assert.ok(levels.has(l), l);
   assert.deepEqual(core.calls, {}, "no WASI call");
 

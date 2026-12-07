@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Renders the HMI's alert tones offline (docs/VIDEO_BUILD.md). Headless capture records no sound, so the tones are made
+     here from the product's own code: AMB_TONES from target/web/src/ambient.js, and the beep() function copied at run time,
+     unchanged, from target/web/src/app.js, run on an OfflineAudioContext instead of the live AudioContext. -->
+<meta charset="utf-8"><title>tones</title>
+<script src="/src/ambient.js"></script>
+<script>
+async function beepSource() {
+  const src = await (await fetch("/src/app.js", { cache: "no-store" })).text();
+  const i = src.indexOf("function beep(kind)");
+  if (i < 0) throw new Error("beep() not found in app.js");
+  let depth = 0, j = src.indexOf("{", i);
+  for (; j < src.length; j++) { if (src[j] === "{") depth++; else if (src[j] === "}" && --depth === 0) break; }
+  return src.slice(i, j + 1);
+}
+async function renderAll() {
+  const code = await beepSource(), rate = 48000, out = {};
+  for (const kind of Object.keys(AMB_TONES)) {
+    const pat = AMB_TONES[kind], secs = (pat.f.length - 1) * pat.step + pat.len + 0.1;
+    const ctx = new OfflineAudioContext(1, Math.ceil(secs * rate), rate);
+    // the HMI's beep() with its two free names bound: st (sound on) and actx (here the offline context)
+    const beep = new Function("st", "AMB_TONES", "let actx = arguments[2];\n" + code + "\nreturn beep;")({ sound: true }, AMB_TONES, ctx);
+    beep(kind);
+    const buf = await ctx.startRendering(), d = buf.getChannelData(0);
+    const u8 = new Uint8Array(d.buffer, d.byteOffset, d.byteLength);
+    let bin = ""; for (let k = 0; k < u8.length; k += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(k, k + 0x8000));
+    out[kind] = { rate, samples: d.length, pattern: pat, b64: btoa(bin) };
+  }
+  return out;
+}
+</script>

@@ -10,6 +10,7 @@ RCONF=${2:-$K/etc/riskd.conf}
 ACONF=${3:-$K/etc/alertd.conf}
 SUP=${KAHUOLA_SUPERVISOR:-watchdog}
 mkdir -p $K/log
+rm -f /dev/shmem/kahuola-alertd.state    # a system (scene) start is fresh: alertd resumes only after a restart (see alertd.c)
 slay -f ksupervisor 2>/dev/null
 for p in riskd hazardd hmi-bridge alertd; do pidin -p $p ar 2>/dev/null | grep -q $p && slay -f $p; done
 if [ "$SUP" != "none" ]; then

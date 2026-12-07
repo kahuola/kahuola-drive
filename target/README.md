@@ -118,9 +118,37 @@ Over `deadline_ms` = miss: counted, logged (`DEADLINE MISS #n`) and shown in the
 Per-update timings go only to `timing_log` on the target and `~/kahuola-drive/internal/` on the host. These are **internal only, not for
 publication** (QNX licence §4.6(i)), and git-ignored. `test_delay_ms` (test only) injects a delay to prove misses are detected.
 
-Alert section: `id, kind, alert, priority, sound, level, last_known, data (ok|stale|unavailable), data_reason, reason,
+Alert section: `id, epoch, kind, alert, priority, sound, level, last_known, data (ok|stale|unavailable), data_reason, reason,
 pending_deescalation, message{en,fr,es}` (fixed templates), `route{id,label,status}`, `threat_seq`, `deadline_ms`,
 `deadline{checked,misses}`, `recent[]` (last 5 alerts, so a screen that was disconnected can show what it missed).
+
+**alertd restarts** (fixed 2026-12-06 and 2026-12-07; found while recording the video). An alert is `(epoch, id)`:
+alertd numbers its alerts 1, 2, … within an epoch. A restarted alertd continues as the uninterrupted alertd would have
+(`al_resume`, test_alert.c restart cases): it takes over its predecessor's alert section (same epoch and numbering, the
+level shown, data state, a pending de-escalation with its highest level, the time of the last alert for reminders, the
+recent alerts). The restart itself raises no alert and no tone. How much of a pending hold had passed is not known, so
+the hold restarts in full: a level is lowered later than without the restart (by up to the part already elapsed), never
+earlier. Escalation stays immediate.
+
+Where the predecessor's section comes from:
+- **alertd alone restarted:** the alert section still in `/dev/kahuola`.
+- **kahuolafs restarted** (the supervisor restarts its dependants, alertd included): `/dev/kahuola` starts empty, so alertd
+  resumes from the RAM copy of its alert section that it rewrites on every publish (`state_file`, configured
+  `/dev/shmem/kahuola-alertd.state`, written in place since `/dev/shmem` has no `rename()`; lost on a reboot of the
+  target). On screen: grey "Connection to vehicle system lost" with the level shown before as "last known" while
+  hmi-bridge restarts (one grey tone), and the screen stays grey until the bridge's first fresh state. If riskd is not
+  back yet, alertd reports data unavailable and the grey card keeps that level as "last known" (SR-2). Then riskd's
+  level: higher → escalation immediately; the same → the level again, no tone; lower → the last known level stays shown and
+  the full hold runs from when data came back. Grey is shown in between in every case; a lower level is never shown
+  before the hold allows it. In S6 (target, parked at a WARNING) the screen was grey for about a second, then the WARNING
+  panel again, no alert tone.
+- **system or scene start** (`kahuola-start.sh`, `kahuola-stop.sh`): both delete the RAM copy, so a start is fresh: new
+  epoch from 1, no level carried (the quiet start of each scene). A page left open across a scene start shows the new
+  scene's levels as alertd raises them; it plays no second tone for the alert it was showing unless the level comes back
+  higher (`alertTrack` in web/src/ambient.js; web/tests/tones.test.mjs).
+
+Before the fixes, the screen kept the old, higher number after a restart and sounded on every update of the new alert,
+and a restarted alertd showed riskd's level immediately, so a pending de-escalation skipped its hold.
 
 ## hmi-bridge (M4)
 
@@ -275,11 +303,16 @@ screen recorded by the harness against the real hmi-bridge:
 | S1b | `slay -s SIGKILL riskd` | same, logged as signal 9 | PASS |
 | S2 | `slay -s SIGSTOP riskd` (hung) | killed at its heartbeat limit (configured 5 s), restarted before alertd's riskd timeout; panel stays | PASS |
 | S3 | `slay hazardd` | restarted; panel stays | PASS |
-| S4 | `slay alertd` | restarted; panel back within 5 s (configured budget) | PASS (panel never left) |
+| S4 | `slay alertd` | restarted; panel back within 5 s (configured budget); since 2026-12-06 also: same epoch, no alert tone; since 2026-12-07 the restart raises no alert (same number) | PASS (panel never left; same epoch and number, no tone) |
 | S5 | `slay hmi-bridge` | restarted; panel back within 5 s (configured budget) | PASS (brief "connection lost") |
-| S6 | `slay kahuolafs` | restarted, dependants restarted once /dev/kahuola is back; panel back within 5 s (configured budget) | PASS (brief grey); before the dependant restart the grey lasted until hazardd's next status ("No hazard data"), fixed |
+| S6 | `slay kahuolafs` | restarted, dependants restarted once /dev/kahuola is back; panel back within 5 s (configured budget); since 2026-12-07 also: alertd resumes from its RAM copy (same epoch, WARNING kept), exactly one grey tone | PASS (brief grey); before the dependant restart the grey lasted until hazardd's next status ("No hazard data"), fixed |
 | S7 | riskd SIGKILLed every second | 5 restarts with back-off, then FAILED, not restarted; screen ends grey | PASS |
 | S8 | `kahuola-stop.sh` | supervisor stops every service, nothing restarted, no process left | PASS |
+| S9 | `kahuola-start.sh` again with the page left open (2026-12-06) | fresh /dev/kahuola, new epoch from #1; the same WARNING comes back with no alert tone; exactly one grey tone (2026-12-07) | PASS |
+| S10 | `slay alertd` during a pending de-escalation (WARNING shown, WATCH pending; 2026-12-07) | WARNING kept until the full hold (configured 60 s) has run after the restart, never lowered earlier than without the restart; no alert tone; the lowering is silent | PASS (with the previous alertd: FAIL, lowered to WATCH immediately) |
+
+Since 2026-12-06 every run also checks the tones the page starts (sound on in the harness): S1-S6, S9 and S10 play no
+alert tone after the inject. Re-run on the target after the fixes of 2026-12-06 and 2026-12-07: all PASS.
 
 ## M4 verification (2026-12-01; expected results written before each run; pass/fail only — timing numbers are internal)
 

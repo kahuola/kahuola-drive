@@ -3,7 +3,7 @@
 (function () {
   const DATA = JSON.parse(document.getElementById("hmi-data").textContent);   // routes, basemap, labels, route names, ui config
   const $ = (id) => document.getElementById(id);
-  const st = { snap: null, bundle: null, bundleKey: "", lang: "en", conn: "connecting", lastBeat: 0, lastAlertId: -1, seen: new Set(),
+  const st = { snap: null, bundle: null, bundleKey: "", lang: "en", conn: "connecting", lastBeat: 0, track: alertTrackInit(),
                missed: new Set(), sound: false, ws: null, backoff: 500, ages: null, ui: { minimizedRank: -1 }, detail: false, lastBg: "", startup: startupInit(Date.now()), coverage: false, covCountry: "", idx: bundleIndex(null) };
   try { const l = localStorage.getItem("kahuola.lang"); if (l && I18N[l]) st.lang = l; } catch (e) {}
   for (const l of Object.keys(I18N)) { I18N[l].amb = I18N_AMB[l]; I18N[l].hz = I18N_HZ[l]; }
@@ -28,15 +28,11 @@
   }
   $("sound").onclick = () => { st.sound = true; $("sound").remove(); beep("tone"); };
 
-  function trackAlerts(al) {
-    if (!al || al.id == null) return;
-    const first = st.lastAlertId < 0;
-    for (const a of al.recent || []) {
-      if (!st.seen.has(a.id) && !first && a.id !== al.id && a.id > st.lastAlertId) st.missed.add(a.id);
-      st.seen.add(a.id);
-    }
-    if (al.alert && al.id !== st.lastAlertId && !first) beep(alertSound(al));
-    st.seen.add(al.id); st.lastAlertId = Math.max(st.lastAlertId, al.id);
+  function trackAlerts(al) {                  /* once per alert record, across alertd restarts (alertTrack, ambient.js) */
+    const r = alertTrack(st.track, al);
+    if (r.renumbered) st.missed.clear();      /* missed ids belong to the old numbering */
+    for (const id of r.missed) st.missed.add(id);
+    if (r.sound !== "none") beep(r.sound);
   }
 
   async function maybeFetchBundle(hz) {
@@ -305,7 +301,9 @@
       st.conn = "lost"; render(); retry();
     };
     ws.fail = fail;
-    ws.onopen = () => { if (st.ws !== ws) return; st.backoff = 500; st.lastBeat = Date.now(); st.conn = "ok"; render(); };
+    /* The link is up, but the screen stays as it is (lost or connecting) until the bridge's first message: the snapshot held
+     * from before is not shown as current (it would flash the old level between two greys, and end a stay in grey). */
+    ws.onopen = () => { if (st.ws !== ws) return; st.backoff = 500; st.lastBeat = Date.now(); };
     ws.onmessage = (e) => {
       if (st.ws !== ws) return;
       const m = JSON.parse(e.data); st.lastBeat = Date.now();

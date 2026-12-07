@@ -14,6 +14,24 @@ int al_level_from_name(const char *n, al_level *out) {
 
 void al_init(al_state *s) { memset(s, 0, sizeof *s); s->data_ok = 1; }
 
+int al_kind_from_name(const char *n, al_kind *out) {
+    for (int i = 0; i <= AK_DATA_STALE; i++) if (!strcmp(n, AL_KIND_NAMES[i])) { *out = (al_kind)i; return 0; }
+    return -1;
+}
+
+void al_resume(al_state *s, const al_resume_info *r, uint64_t now_ms) {
+    s->started = 1;
+    s->epoch = r->epoch; s->alerts_raised = r->last_id;
+    s->shown = r->shown; s->data_ok = r->data_ok ? 1 : 0; s->stale = r->stale ? 1 : 0;
+    snprintf(s->data_reason, sizeof s->data_reason, "%s", s->data_ok ? "" : r->data_reason);
+    snprintf(s->last_reason, sizeof s->last_reason, "%s", r->reason);
+    /* a pending de-escalation: its start is not known -> the full hold from now (later, never earlier) */
+    s->pending = r->pending && s->data_ok && r->pending_level < r->shown;
+    s->pending_level = s->pending ? r->pending_level : AL_NONE; s->pending_since_ms = now_ms;
+    /* reminders count from the last raised alert; unknown or implausible -> now */
+    s->last_alert_ms = r->last_alert_ms && r->last_alert_ms <= now_ms ? r->last_alert_ms : now_ms;
+}
+
 static al_priority level_priority(al_level l) { return l >= AL_WARNING ? AP_URGENT : l == AL_WATCH ? AP_CAUTION : AP_INFO; }
 static int level_sound(al_level l) { return l >= AL_WATCH; }
 

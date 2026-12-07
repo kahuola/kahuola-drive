@@ -2,7 +2,7 @@
 // Node's WebSocket and fetch, against a bridge (mock or real). Records what the screen shows, as transitions.
 //   node web/tests/harness.mjs http://127.0.0.1:8090 [seconds=30] [lang=en]
 // Prints one line per change of: ambient overlay (mode/level/variant/reason, frame), connection, detail-view banner, alert log;
-// then a JSON summary (modes seen, final overlay, normalPillSeen).
+// then the tones the page played (sound switched on) and a JSON summary (modes seen, final overlay, normalPillSeen, tones).
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
@@ -24,20 +24,30 @@ const els = {};
 const getEl = (id) => (els[id] ??= (() => { const e = new El(id); if (id === "unavail") e.children = [new El("unavail-text"), new El("unavailWhy")]; return e; })());
 els.unavailWhy = getEl("unavail").children[1];
 const langBtns = ["en", "fr", "es"].map((l) => { const b = new El(); b.dataset.l = l; return b; });
-const store = { "kahuola.lang": lang };
+const store = { "kahuola.lang": lang }, t0 = Date.now();
+/* Tones: a recording AudioContext; sound is switched on as a driver would (the press's own tone is not counted). beep()
+ * starts oscillator i of a pattern at currentTime + i*step, so index 0 marks one tone; its frequency names the pattern. */
+const KIND_BY_F = { 660: "tone", 880: "urgent", 988: "evacuate", 440: "grey" }, tones = [];
+class RecCtx {
+  constructor() { this.currentTime = 0; this.destination = {}; }
+  createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; }
+  createOscillator() { const o = { frequency: { value: 0 }, connect() {}, stop() {},
+    start: (t) => { if (t === this.currentTime) tones.push({ t: Math.round((Date.now() - t0) / 1000), kind: KIND_BY_F[o.frequency.value] || String(o.frequency.value) }); } }; return o; }
+}
 const ctx = {
   document: { getElementById: getEl, createElement: () => new El(), querySelectorAll: () => langBtns, documentElement: {} },
   window: {}, location: { host: new URL(base).host }, innerWidth: 1280, innerHeight: 720, addEventListener() {},
   localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
-  WebSocket, fetch: (u, o) => fetch(new URL(u, base), o), setTimeout, setInterval, clearInterval, console, JSON, Date, Math, Set, Object, Array, Promise,
+  WebSocket, AudioContext: RecCtx, fetch: (u, o) => fetch(new URL(u, base), o), setTimeout, setInterval, clearInterval, console, JSON, Date, Math, Set, Object, Array, Promise,
 };
 ctx.window = ctx;
 getEl("hmi-data").textContent = data;
 vm.createContext(ctx);
 vm.runInContext(code, ctx);
+getEl("sound").onclick(); tones.length = 0;
 
 let last = "", lines = 0;
-const t0 = Date.now(), seen = { modes: new Set(), overlays: new Set(), final: null, normalPillSeen: false, levels: new Set(), unavailable: false, stale: false, lost: false, missed: 0, maxLog: 0, mapBytes: 0, car: false, fires: 0 };
+const seen = { modes: new Set(), overlays: new Set(), final: null, normalPillSeen: false, levels: new Set(), unavailable: false, stale: false, lost: false, missed: 0, maxLog: 0, mapBytes: 0, car: false, fires: 0 };
 const timer = setInterval(() => {
   const b = getEl("banner"), u = getEl("unavail"), s = getEl("stale"), lost = getEl("lost"), log = getEl("log"), map = getEl("map").innerHTML;
   const state = { conn: getEl("conn").textContent, banner: b.className, lvl: getEl("lvl").textContent + (getEl("lk").textContent ? " " + getEl("lk").textContent : ""),
@@ -59,7 +69,8 @@ const timer = setInterval(() => {
   }
   if (Date.now() - t0 > secs * 1000) {
     clearInterval(timer);
-    console.log("SUMMARY " + JSON.stringify({ ...seen, modes: [...seen.modes], overlays: [...seen.overlays], levels: [...seen.levels] }));
+    for (const x of tones) console.log(`t=${String(x.t).padStart(3)}s TONE ${x.kind}`);
+    console.log("SUMMARY " + JSON.stringify({ ...seen, modes: [...seen.modes], overlays: [...seen.overlays], levels: [...seen.levels], tones }));
     process.exit(0);
   }
 }, 200);

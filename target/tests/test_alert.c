@@ -45,6 +45,101 @@ static const step DRIVE[] = {
     { "NONE for 80 s -> all clear",          621, 621, "NONE",     "NO_THREAT_FOUND",  "",     0, "ALL_CLEAR",      0, "NONE",     1 },
 };
 
+/* alertd restarted by the supervisor (recorded 2026-12-06: numbering back to 1, a tone on every update of the same alert;
+ * and a restart during a pending de-escalation lowered the level at once). al_resume() continues as the uninterrupted alertd
+ * would have: same epoch and numbering, no alert for the restart itself, a lower level only after the full hold counted
+ * from the restart, escalation immediate, reminders from the last alert. Expected results written before the first run. */
+static al_decision rs_step(al_state *s, const al_config *c, uint64_t t_s, const char *lv) {
+    al_input in = { .have_threat = 1, .now_ms = t_s * 1000, .threat_update_ms = t_s * 1000 };
+    in.unknown = al_level_from_name(lv, &in.level) != 0;
+    snprintf(in.reason, sizeof in.reason, "%s", in.unknown ? "NO_HAZARD_DATA" : "FIRE_NEAR_VEHICLE");
+    return al_step(s, c, &in);
+}
+static void rs_init(al_state *s, const char *shown, int data_ok, const char *pending, uint64_t last_alert_s, uint64_t now_s) {
+    al_init(s); s->epoch = 777;                              /* the new alertd's own epoch, replaced by the predecessor's */
+    al_resume_info r = { .epoch = 1234, .last_id = 9, .data_ok = data_ok, .last_alert_ms = last_alert_s * 1000 };
+    al_level_from_name(shown, &r.shown);
+    if (pending) { r.pending = 1; al_level_from_name(pending, &r.pending_level); }
+    snprintf(r.reason, sizeof r.reason, "FIRE_NEAR_VEHICLE"); if (!data_ok) snprintf(r.data_reason, sizeof r.data_reason, "RISKD_SILENT");
+    al_resume(s, &r, now_s * 1000);
+}
+#define RS_CHECK(cond, ...) do { t_checks++; if (!(cond)) { t_fails++; fprintf(stderr, "FAIL resume: " __VA_ARGS__); fputc('\n', stderr); } } while (0)
+static void test_alert_resume(const al_config *c) {
+    al_state s; al_decision d;
+    /* 1. same level after the restart: no alert, no tone, numbering unchanged */
+    const char *lv[] = { "WATCH", "WARNING", "EVACUATE" };
+    for (int i = 0; i < 3; i++) {
+        rs_init(&s, lv[i], 1, NULL, 900, 1000);
+        d = rs_step(&s, c, 1001, lv[i]);
+        RS_CHECK(!d.is_alert && !d.sound && s.alerts_raised == 9 && s.epoch == 1234 && !strcmp(AL_LEVEL_NAMES[s.shown], lv[i]),
+                 "same %s after restart: %s sound=%d #%u epoch %llu", lv[i], AL_KIND_NAMES[d.kind], d.sound, s.alerts_raised, (unsigned long long)s.epoch);
+    }
+    /* 2. escalation stays immediate */
+    rs_init(&s, "WARNING", 1, NULL, 900, 1000);
+    d = rs_step(&s, c, 1001, "EVACUATE");
+    RS_CHECK(d.kind == AK_ESCALATION && d.sound && s.shown == AL_EVACUATE && s.alerts_raised == 10, "escalation after restart: %s #%u", AL_KIND_NAMES[d.kind], s.alerts_raised);
+    /* 3. killed during a pending de-escalation (WARNING shown, WATCH pending): the full hold from the restart */
+    rs_init(&s, "WARNING", 1, "WATCH", 900, 1000);
+    d = rs_step(&s, c, 1001, "WATCH");
+    RS_CHECK(!d.is_alert && s.shown == AL_WARNING && s.pending, "pending at restart: %s shown %s", AL_KIND_NAMES[d.kind], AL_LEVEL_NAMES[s.shown]);
+    d = rs_step(&s, c, 1059, "WATCH");
+    RS_CHECK(!d.is_alert && s.shown == AL_WARNING, "pending: lowered before the full hold (59 s): %s shown %s", AL_KIND_NAMES[d.kind], AL_LEVEL_NAMES[s.shown]);
+    d = rs_step(&s, c, 1060, "WATCH");
+    RS_CHECK(d.kind == AK_DEESCALATION && !d.sound && s.shown == AL_WATCH && s.alerts_raised == 10, "pending: not lowered after the full hold: %s shown %s", AL_KIND_NAMES[d.kind], AL_LEVEL_NAMES[s.shown]);
+    /* 4. the highest level seen during the hold wins, the pending level included */
+    rs_init(&s, "EVACUATE", 1, "WARNING", 900, 1000);
+    rs_step(&s, c, 1001, "ADVISORY");
+    d = rs_step(&s, c, 1060, "ADVISORY");
+    RS_CHECK(d.kind == AK_DEESCALATION && s.shown == AL_WARNING, "pending level kept as the highest seen: %s shown %s", AL_KIND_NAMES[d.kind], AL_LEVEL_NAMES[s.shown]);
+    /* 5. lower level, no pending recorded (killed before it was published): the hold starts at the restart */
+    rs_init(&s, "WARNING", 1, NULL, 900, 1000);
+    rs_step(&s, c, 1001, "NONE");
+    d = rs_step(&s, c, 1050, "NONE");
+    RS_CHECK(!d.is_alert && s.shown == AL_WARNING, "no pending recorded: lowered early: %s shown %s", AL_KIND_NAMES[d.kind], AL_LEVEL_NAMES[s.shown]);
+    d = rs_step(&s, c, 1061, "NONE");
+    RS_CHECK(d.kind == AK_ALL_CLEAR && s.shown == AL_NONE, "no pending recorded: not cleared after the hold: %s", AL_KIND_NAMES[d.kind]);
+    /* 6. the level comes back during the hold: the hold is cancelled, no alert */
+    rs_init(&s, "WARNING", 1, "WATCH", 900, 1000);
+    d = rs_step(&s, c, 1010, "WARNING");
+    RS_CHECK(!d.is_alert && !s.pending && s.shown == AL_WARNING, "level back during hold: %s pending %d", AL_KIND_NAMES[d.kind], s.pending);
+    /* 7. data: lost after the restart -> DATA_UNAVAILABLE, last known level kept; already unavailable -> nothing new */
+    rs_init(&s, "WARNING", 1, NULL, 900, 1000);
+    d = rs_step(&s, c, 1001, "UNKNOWN");
+    RS_CHECK(d.kind == AK_DATA_UNAVAILABLE && s.shown == AL_WARNING && !s.data_ok, "data lost after restart: %s", AL_KIND_NAMES[d.kind]);
+    rs_init(&s, "WARNING", 0, NULL, 900, 1000);
+    d = rs_step(&s, c, 1001, "UNKNOWN");
+    RS_CHECK(!d.is_alert && !d.sound && s.shown == AL_WARNING, "still unavailable after restart: %s sound=%d", AL_KIND_NAMES[d.kind], d.sound);
+    /* 8. unavailable on screen, data back lower (kahuolafs restart: riskd restarts too): last known kept, full hold */
+    rs_init(&s, "WARNING", 0, NULL, 900, 1000);
+    d = rs_step(&s, c, 1005, "WATCH");
+    RS_CHECK(d.kind == AK_DATA_RESTORED && !d.sound && s.shown == AL_WARNING && s.pending, "data back lower: %s shown %s", AL_KIND_NAMES[d.kind], AL_LEVEL_NAMES[s.shown]);
+    d = rs_step(&s, c, 1064, "WATCH");
+    RS_CHECK(!d.is_alert && s.shown == AL_WARNING, "data back lower: lowered before the hold: %s", AL_KIND_NAMES[d.kind]);
+    d = rs_step(&s, c, 1065, "WATCH");
+    RS_CHECK(d.kind == AK_DEESCALATION && s.shown == AL_WATCH, "data back lower: not lowered after the hold: %s", AL_KIND_NAMES[d.kind]);
+    rs_init(&s, "WARNING", 0, NULL, 900, 1000);
+    d = rs_step(&s, c, 1005, "WARNING");
+    RS_CHECK(d.kind == AK_DATA_RESTORED && !d.sound && s.shown == AL_WARNING, "data back same level: %s sound=%d", AL_KIND_NAMES[d.kind], d.sound);
+    rs_init(&s, "WARNING", 0, NULL, 900, 1000);
+    d = rs_step(&s, c, 1005, "EVACUATE");
+    RS_CHECK(d.kind == AK_ESCALATION && d.sound && s.shown == AL_EVACUATE, "data back higher: %s", AL_KIND_NAMES[d.kind]);
+    /* 9. reminders count from the last alert, not from the restart (SR-9: every 5 min) */
+    rs_init(&s, "WARNING", 1, NULL, 750, 1000);             /* last alert 250 s before the restart */
+    d = rs_step(&s, c, 1049, "WARNING");
+    RS_CHECK(!d.is_alert, "reminder too early: %s", AL_KIND_NAMES[d.kind]);
+    d = rs_step(&s, c, 1050, "WARNING");
+    RS_CHECK(d.kind == AK_REMINDER && d.sound && s.alerts_raised == 10, "reminder 300 s after the last alert: %s", AL_KIND_NAMES[d.kind]);
+    rs_init(&s, "WARNING", 1, NULL, 0, 1000);               /* unknown -> counted from the restart */
+    d = rs_step(&s, c, 1299, "WARNING"); RS_CHECK(!d.is_alert, "reminder, unknown last alert: early %s", AL_KIND_NAMES[d.kind]);
+    d = rs_step(&s, c, 1300, "WARNING"); RS_CHECK(d.kind == AK_REMINDER, "reminder, unknown last alert: %s", AL_KIND_NAMES[d.kind]);
+    /* 10. no predecessor: unchanged behaviour (INITIAL WARNING sounds, numbering from 1, own epoch) */
+    al_init(&s); s.epoch = 777;
+    d = rs_step(&s, c, 1, "WARNING");
+    RS_CHECK(d.kind == AK_INITIAL && d.sound && s.alerts_raised == 1 && s.epoch == 777, "fresh start: %s sound=%d #%u", AL_KIND_NAMES[d.kind], d.sound, s.alerts_raised);
+    al_kind k; RS_CHECK(al_kind_from_name("DATA_RESTORED", &k) == 0 && k == AK_DATA_RESTORED && al_kind_from_name("x", &k) != 0, "kind names");
+    printf("  alert policy: restart (resume) cases incl. pending de-escalation and reminders\n");
+}
+
 void test_alert(void) {
     al_state s; al_init(&s);
     al_config c = { .hold_ms = 60000, .reminder_ms = 300000, .threat_timeout_ms = 15000 };
@@ -107,4 +202,5 @@ void test_alert(void) {
       al_state s2; al_init(&s2);
       d = al_step(&s2, &c, &b);
       t_checks++; if (d.kind != AK_DATA_UNAVAILABLE || s2.data_ok) { t_fails++; fprintf(stderr, "FAIL W5 incomplete first threat: got %s\n", AL_KIND_NAMES[d.kind]); } }
+    test_alert_resume(&c);
 }

@@ -1,0 +1,39 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url("fonts/Barlow-400.woff2") format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 500; src: url("fonts/Barlow-500.woff2") format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; src: url("fonts/Barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; src: url("fonts/BarlowSemiCondensed-700.woff2") format("woff2"); }
+:root { --bg: #0e1116; --panel: #161b22; --line: #2a313c; --text: #e6e9ee; --muted: #9aa4b2; --accent: #ffb347; --warn: #ffcc66; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: Barlow, sans-serif; }
+html.caption, body.caption { background: transparent; }   /* caption images: only the text box is opaque */
+.abs { position: absolute; }
+/* hmi: the real HMI (1280x720) left, the /dev/kahuola pane right, a label strip below; captions go under it (y >= 880) */
+#hmi { left: 0; top: 0; width: 1280px; height: 720px; border: 0; background: #000; }
+#pane { left: 1280px; top: 0; width: 640px; height: 720px; box-sizing: border-box; padding: 18px 20px; background: #0b0d10;
+        border-left: 1px solid var(--line); font: 17px/1.38 Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace; color: #d6dde6;
+        white-space: pre-wrap; word-break: break-word; overflow: hidden; }
+#pane .p { color: var(--accent); }
+.strip { left: 0; top: 720px; width: 1920px; height: 150px; box-sizing: border-box; padding: 22px 40px 0; border-top: 1px solid var(--line);
+         background: linear-gradient(180deg, #151b24, var(--bg)); }
+.strip .l1 { font-size: 30px; font-weight: 600; color: var(--warn); }
+.strip .l2 { font-size: 26px; color: var(--muted); margin-top: 6px; }
+/* site: a plain address strip (address only) above the real page */
+#addr { left: 0; top: 0; width: 1920px; height: 56px; box-sizing: border-box; padding: 0 28px; display: flex; align-items: center;
+        background: #1b2027; border-bottom: 1px solid var(--line); }
+#addr span { background: #0e1116; border: 1px solid var(--line); border-radius: 20px; padding: 6px 22px; font-size: 24px; color: var(--text); }
+#site { left: 0; top: 56px; width: 1280px; height: 550px; border: 0; background: var(--bg); transform: scale(1.5); transform-origin: 0 0; }  /* the site at 1280 px wide, shown 1.5x so it reads at 720p */
+/* term: neutral terminal page, prompt "demo $" */
+#term { left: 60px; top: 50px; width: 1800px; height: 800px; box-sizing: border-box; padding: 28px 34px; background: #0b0d10;
+        border: 1px solid var(--line); border-radius: 10px; font: 30px/1.45 Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace;
+        color: #d6dde6; white-space: pre-wrap; overflow: hidden; }
+#term .p { color: var(--accent); }
+/* cards */
+.card { left: 0; top: 0; width: 1920px; height: 880px; display: flex; flex-direction: column; justify-content: center; padding: 0 160px; box-sizing: border-box; }
+.card .k { font-size: 30px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.card h1 { font-family: "Barlow Semi Condensed", Barlow, sans-serif; font-weight: 700; font-size: 132px; margin: 10px 0 0; line-height: 1.02; }
+.card .s { font-size: 48px; margin-top: 18px; }
+.card .w { font-size: 40px; color: var(--warn); margin-top: 36px; font-weight: 600; }
+.card .links { margin-top: 44px; font-size: 40px; color: var(--accent); line-height: 1.5; }
+/* caption: transparent full frame; text box in the reserved band y 890..1060 */
+.cap { left: 0; width: 1920px; top: 892px; height: 170px; display: flex; align-items: center; justify-content: center; }
+.cap span { max-width: 1640px; text-align: center; font-size: 46px; line-height: 1.3; font-weight: 500; color: #fff;
+            background: rgba(0, 0, 0, .78); padding: 10px 26px; border-radius: 10px; }
