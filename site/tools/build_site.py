@@ -7,6 +7,10 @@
   alert (with "Synthetic alert"). The HMI has no wording for synthetic data.
 - rec/NAME.json: the recordings, unchanged.
 - index.html: landing section + player (site/src/index.tpl.html, style.css, player.js, scenes.json, config.json).
+- video/: the demo video and its poster, copied from internal/video/ (kahuola-drive-final.mp4, kahuola-drive-poster.jpg;
+  git-ignored, like every video file) when both are there; the Video box then plays it with the browser's own player
+  (controls, poster, preload="none", no autoplay) and keeps the YouTube link under it. Without them (a fresh clone of the
+  public repository) the Video box shows the YouTube link only.
 - _headers: Content-Security-Policy that allows no network access beyond this site (the hazard Worker cannot be called),
   except on /live/ (below), which may call our hazard Worker's address (config.json live_worker_url) and nothing else.
 - live/: the "Try it live" page. live/index.html (site/src/live.tpl.html, live_page.js, live_engine.js, core.js,
@@ -18,7 +22,11 @@ import html, json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SITE = os.path.join(ROOT, "site"); SRC = os.path.join(SITE, "src"); REC = os.path.join(SITE, "recordings"); OUT = os.path.join(SITE, "public")
 CSP = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
-       "font-src 'self' data:; connect-src 'self'; frame-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+       "font-src 'self' data:; connect-src 'self'; frame-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'")
+# media-src 'self': the demo video from this site only (no other host); the live page plays no media
+VIDEO_DIR = os.environ.get("KAHUOLA_VIDEO_DIR") or os.path.join(ROOT, "internal", "video")   # the tests point it elsewhere
+VIDEO_SRC = os.path.join(VIDEO_DIR, "kahuola-drive-final.mp4")
+POSTER_SRC = os.path.join(VIDEO_DIR, "kahuola-drive-poster.jpg")
 # Favicon, inline (a data: URL, allowed by img-src data:): without one, browsers request /favicon.ico, which does not exist.
 ICON_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='#0e1116'/>"
             "<path d='M16 4 30 28H2z' fill='#ffcc66'/><path d='M16 12v8m0 4v.5' stroke='#0e1116' stroke-width='3.2' stroke-linecap='round'/></svg>")
@@ -29,7 +37,8 @@ def write_page(path, page):      # every built page gets the favicon, right afte
     open(path, "w", encoding="utf-8").write(head.replace("</title>", "</title>\n" + ICON) + sep + body)
 LIVE_HOST_RE = r"https://[a-z0-9.-]+"       # config.json live_worker_url: an https origin, no path (checked below)
 def live_csp(worker):            # + the Worker origin; 'wasm-unsafe-eval' lets the page compile its WebAssembly (and nothing else)
-    return CSP.replace("connect-src 'self'", f"connect-src 'self' {worker}").replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")
+    return (CSP.replace("connect-src 'self'", f"connect-src 'self' {worker}").replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")
+               .replace("media-src 'self'", "media-src 'none'"))
 # Inside the live page only: the HMI's "Live data · simulated drive" lines say there is no drive (texts from live_text.json).
 LIVE_HOOK = ("<script>try{var P=parent.KAHUOLA_LIVE_PAGE&&parent.KAHUOLA_LIVE_PAGE.text;if(P){for(var l in P){var a=I18N_AMB[l];"
              "if(a&&P[l]){a.liveSim=P[l].liveSim;a.liveShort=P[l].liveShort;}}}}catch(e){}</script>")
@@ -97,8 +106,13 @@ def links(cfg):
     return " ".join(out)
 
 
-def video(cfg):
+def video(cfg, local):
     u = cfg.get("video_url", "")
+    if local:      # the file is on this site: the browser's own player; nothing loads before "play"
+        yt = f'<p class="yt"><a href="{html.escape(u)}" rel="noopener">Watch on YouTube</a></p>' if u else ""
+        return ('<div class="player"><video controls preload="none" playsinline width="1280" height="720" '
+                'poster="video/kahuola-drive-poster.jpg" src="video/kahuola-drive.mp4">'
+                'Your browser cannot play this video here.</video></div>' + yt)
     if u:
         return f'<div class="video"><a href="{html.escape(u)}" rel="noopener">Watch the demo video</a></div>'
     return '<div class="video">Demo video: link added at submission.<br>Until then, the replays above show the same scenes.</div>'
@@ -122,6 +136,11 @@ def main():
     raw = hmi_raw()
     write_page(os.path.join(OUT, "hmi.html"), hmi_page(raw))
     worker = build_live(OUT, raw, cfg)
+    local = os.path.isfile(VIDEO_SRC) and os.path.isfile(POSTER_SRC)
+    if local:
+        os.makedirs(os.path.join(OUT, "video"))
+        shutil.copy(VIDEO_SRC, os.path.join(OUT, "video", "kahuola-drive.mp4"))
+        shutil.copy(POSTER_SRC, os.path.join(OUT, "video", "kahuola-drive-poster.jpg"))
     for f in ("Barlow-400.woff2", "Barlow-600.woff2", "OFL.txt"):
         shutil.copy(os.path.join(ROOT, "target", "web", "fonts", f), os.path.join(OUT, "fonts", f))
     arch = read(os.path.join(ROOT, "docs", "architecture.svg"))
@@ -129,7 +148,7 @@ def main():
     data = {"scenes": sc["scenes"], "labels": sc["labels"], "categories": sc["categories"], "gallery": gallery, "recs": recs}
     page = read(os.path.join(SRC, "index.tpl.html"))
     for k, v in (("CSS", read(os.path.join(SRC, "style.css"))), ("PITCH", html.escape(cfg["pitch"])), ("LINKS", links(cfg)),
-                 ("VIDEO", video(cfg)), ("ARCH", arch), ("DATA", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")),
+                 ("VIDEO", video(cfg, local)), ("ARCH", arch), ("DATA", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")),
                  ("JS", read(os.path.join(SRC, "player.js")))):
         assert page.count(f"/*@@{k}@@*/") == 1, k
         page = page.replace(f"/*@@{k}@@*/", v)
@@ -139,7 +158,7 @@ def main():
         f"/*\n  Content-Security-Policy: {CSP}\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  Permissions-Policy: geolocation=(), camera=(), microphone=()\n"
         f"\n/live/*\n  ! Content-Security-Policy\n  ! Permissions-Policy\n  Content-Security-Policy: {live_csp(worker)}\n  Permissions-Policy: geolocation=(self), camera=(), microphone=()\n")
     size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(OUT) for f in fs)
-    print(f"{os.path.relpath(OUT, ROOT)}: {len(names)} recordings, {size // 1024} KiB")
+    print(f"{os.path.relpath(OUT, ROOT)}: {len(names)} recordings, {'video on the site' if local else 'video: YouTube link only (no internal/video/)'}, {size // 1024} KiB")
 
 
 if __name__ == "__main__":

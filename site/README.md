@@ -33,6 +33,7 @@ Deployed: replay at https://demo.kahuola.org, "Try it live" at https://demo.kahu
 | `live/basemap/` | Natural Earth chunks for the live page's maps (`tools/make_live_basemap.py`) |
 | `tests/core.test.mjs`, `tests/live.test.mjs` | WebAssembly = native on every rule and boundary scenario; the live page's grey states, load and headers |
 | `public/` | Built site (not committed): `python3 -I site/tools/build_site.py` |
+| `public/video/` | The demo video and its poster, copied from `internal/video/` by the build when they are there (never in git) |
 
 ## Build and test (no QNX)
 
@@ -42,6 +43,22 @@ node --test site/tests/*.test.mjs                      # replay = recorded run; 
 python3 -I scripts/check_public.py           # includes the site checks (site_*)
 python3 -m http.server -d site/public 8099   # then open http://localhost:8099
 ```
+
+## Demo video
+
+- **On the site, when the file is there.** The build copies `internal/video/kahuola-drive-final.mp4` (the file uploaded to
+  YouTube) and `internal/video/kahuola-drive-poster.jpg` to `public/video/`. The Video box then plays it with the
+  browser's own player: controls, the poster (the WARNING panel at 1:09), `preload="none"` (only the 120 KB poster loads
+  until the visitor presses play), no autoplay. "Watch on YouTube" stays under the player as a plain link; nothing is
+  embedded from YouTube or any other host, and the page contacts only demo.kahuola.org.
+- **Without the file** (a fresh clone of the public repository: `internal/` and every video file are git-ignored), the
+  Video box shows the YouTube link only, as before.
+- **Poster.** Made once from the video, without metadata (ffmpeg on the PATH):
+  `ffmpeg -ss 69 -i internal/video/kahuola-drive-final.mp4 -frames:v 1 -vf scale=1280:720 -q:v 4 -map_metadata -1 -fflags +bitexact -flags:v +bitexact internal/video/kahuola-drive-poster.jpg`
+- **Size.** The video is about 14 MB, under the 25 MiB limit for one static file on Cloudflare.
+- **Checks.** `site/tests/live.test.mjs` L7 (player attributes, only same-site addresses, the link-only fallback) and
+  `scripts/check_public.py` `site_no_qnx_files` (the two files are an MP4 and a JPEG with no path, e-mail address or
+  tool tag in their bytes).
 
 ## Record again (QNX target booted and deployed)
 
@@ -78,9 +95,10 @@ site/tools/record_all.sh all                 # or: us | ca | resilience | galler
   around it (90 km, the same as hazardd) plus 4 random tiles, shuffled; no cookies, no referrer. Neither host sets a
   cookie. Cloudflare's Network Error Logging also applies to the live page (see "Privacy" under hosting, step 3), and
   the page's privacy line says so in EN/FR/ES (`scripts/check_public.py` `site_privacy_claims`).
-- **Security header.** `public/_headers` keeps `connect-src 'self'` and no geolocation for the replay. The rule for
-  `/live/*` replaces that policy with one that also allows `live_worker_url` (and nothing else), `'wasm-unsafe-eval'`
-  (to compile the module) and `geolocation=(self)` ("Use my location").
+- **Security header.** `public/_headers` keeps `connect-src 'self'` and no geolocation for the replay, and allows media
+  from this site only (`media-src 'self'`, the demo video). The rule for `/live/*` replaces that policy with one that also
+  allows `live_worker_url` (and nothing else), `'wasm-unsafe-eval'` (to compile the module) and `geolocation=(self)`
+  ("Use my location"); it plays no media (`media-src 'none'`).
 - **The Worker needs no code change:** it already answers every request with `Access-Control-Allow-Origin: *` (the
   rate-limit answer too). It is served at `https://hazards.kahuola.org` (set up 2026-12-05: SETUP.md §7b, below).
 

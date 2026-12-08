@@ -526,6 +526,9 @@ def no_qnx_files():
     return out
 
 
+SITE_VIDEO = {"video/kahuola-drive.mp4": "kahuola-drive-final.mp4", "video/kahuola-drive-poster.jpg": "kahuola-drive-poster.jpg"}
+
+
 @check
 def site_no_qnx_files():
     """The site holds no QNX files: no binaries, images or SDP paths (tracked site/ files and the built site)."""
@@ -534,10 +537,21 @@ def site_no_qnx_files():
     if built is None:
         return ["site/tools/build_site.py failed"]
     for p, t in list(built.items()) + [(p, t) for p, t in site_tracked()]:
-        if t is None and p not in SITE_FONTS and not p.endswith("kahuola_core.wasm"):
+        if t is None and p not in SITE_FONTS and not p.endswith("kahuola_core.wasm") and p not in SITE_VIDEO:
             out.append(f"{p}: binary file")
         if re.search(r"\.(so|a|o|ifs|qcow2|img|elf)$", p) or (t and re.search(r"qnx800|qnxsdp|/system/lib", t)):
             out.append(p)
+    # The demo video and its poster (copied from git-ignored internal/video/ when present): an MP4 and a JPEG, nothing else,
+    # with no path, e-mail address, account subdomain or encoder library tag in their bytes.
+    for p, src in SITE_VIDEO.items():
+        if p not in built:
+            continue
+        with open(os.path.join(ROOT, "internal", "video", src), "rb") as f:
+            raw = f.read()
+        if (p.endswith(".mp4") and raw[4:8] != b"ftyp") or (p.endswith(".jpg") and raw[:3] != b"\xff\xd8\xff"):
+            out.append(f"{p}: not an MP4 / JPEG")
+        if re.search(rb"/mnt/|/home/|[A-Za-z]:\\Users|AppData|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}|\.workers\.dev|Lavf|LAME", raw):
+            out.append(f"{p}: personal or tool text in the file's bytes")
     # The one other binary: the decision core for the live page, WebAssembly built from target/common by site/core/build.sh
     # (site/tests/core.test.mjs K1 rebuilds it and compares). It must be a WebAssembly module, never anything else.
     wasm = os.path.join(ROOT, "site/core/kahuola_core.wasm")

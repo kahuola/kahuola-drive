@@ -74,3 +74,8 @@ spikes/E/
 
 # ---- Replay site: built output (python3 -I site/tools/build_site.py) ----
 site/public/
+
+# ---- Video files (the demo video lives in internal/video/ and on the site, never in git) ----
+*.mp4
+*.mov
+*.webm

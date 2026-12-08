@@ -293,7 +293,9 @@ test("L6: built site: /live/ may call only our Worker and use geolocation; the r
   assert.match(live[0], new RegExp(`connect-src 'self' ${W.replace(/\./g, "\\.")};`), "exactly our Worker");
   assert.equal((live[0].match(/https?:\/\//g) || []).length, 1, "no other address");
   assert.match(live[0], /script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';/);
-  assert.equal(live[0].replace(` ${W}`, "").replace(" 'wasm-unsafe-eval'", ""), site[0], "otherwise the same policy");
+  assert.match(site[0], /media-src 'self';/, "the replay plays the demo video from this site only");
+  assert.match(live[0], /media-src 'none';/, "the live page plays no media");
+  assert.equal(live[0].replace(` ${W}`, "").replace(" 'wasm-unsafe-eval'", "").replace("media-src 'none'", "media-src 'self'"), site[0], "otherwise the same policy");
   assert.ok(rules["/live/*"].includes("Permissions-Policy: geolocation=(self), camera=(), microphone=()"));
   /* pages */
   const liveHmi = readFileSync(out + "/live/hmi.html", "utf8"), liveIdx = readFileSync(out + "/live/index.html", "utf8");
@@ -320,4 +322,34 @@ test("L6: built site: /live/ may call only our Worker and use geolocation; the r
   assert.match(TX.en.n2, /in your browser .*not the QNX system/);
   assert.match(TX.en.n3, /QNX system is shown in the replay and in the source code/);
   assert.match(readFileSync(SITE + "src/live.tpl.html", "utf8"), /<div id="notice" class="notice" role="note">[\s\S]*data-t="n1"[\s\S]*data-t="n2"[\s\S]*data-t="n3"/);
+});
+
+test("L7: the demo video is played from this site only (browser player, nothing loaded before play), else the YouTube link", () => {
+  const cfg = JSON.parse(readFileSync(SITE + "config.json", "utf8")), Y = cfg.video_url;
+  const build = (videoDir) => {
+    const out = mkdtempSync(tmpdir() + "/kahuola-site-") + "/public";
+    execFileSync("python3", ["-I", SITE + "tools/build_site.py", out], { stdio: "pipe", env: { ...process.env, KAHUOLA_VIDEO_DIR: videoDir } });
+    return out;
+  };
+  /* with the files: a stand-in video and poster (the real ones stay out of git and out of this test) */
+  const vd = mkdtempSync(tmpdir() + "/kahuola-video-");
+  writeFileSync(vd + "/kahuola-drive-final.mp4", "mp4 stand-in"); writeFileSync(vd + "/kahuola-drive-poster.jpg", "jpg stand-in");
+  const out = build(vd), page = readFileSync(out + "/index.html", "utf8");
+  assert.equal(readFileSync(out + "/video/kahuola-drive.mp4", "utf8"), "mp4 stand-in", "the video is copied to the site");
+  assert.equal(readFileSync(out + "/video/kahuola-drive-poster.jpg", "utf8"), "jpg stand-in");
+  const vids = page.match(/<video\b[^>]*>/g) || [];
+  assert.equal(vids.length, 1);
+  const v = vids[0];
+  assert.match(v, /\bcontrols\b/); assert.match(v, /preload="none"/); assert.doesNotMatch(v, /autoplay/);
+  assert.match(v, /src="video\/kahuola-drive\.mp4"/); assert.match(v, /poster="video\/kahuola-drive-poster\.jpg"/);
+  /* network: every address the page can load is on this site; YouTube only as a link the visitor may follow */
+  const loads = [...page.matchAll(/\b(?:src|poster|data)="([^"]*)"/g)].map((m) => m[1]).filter((u) => !u.startsWith("data:"));
+  for (const u of loads) assert.doesNotMatch(u, /^(https?:)?\/\//, `loads only from this site: ${u}`);
+  assert.doesNotMatch(page, /<(iframe|embed|object)\b[^>]*(youtube|youtu\.be|vimeo|https?:)/i, "no embed from another host");
+  assert.ok(page.includes(`<a href="${Y}" rel="noopener">Watch on YouTube</a>`), "the YouTube link stays under the player");
+  assert.equal((page.match(/youtu/g) || []).length, 1, "YouTube appears only in that link");
+  /* without the files (a fresh clone of the public repository): the link only, no player, no video folder */
+  const out2 = build(mkdtempSync(tmpdir() + "/kahuola-novideo-")), page2 = readFileSync(out2 + "/index.html", "utf8");
+  assert.doesNotMatch(page2, /<video\b/); assert.ok(!existsSync(out2 + "/video"));
+  assert.ok(page2.includes(`<a href="${Y}" rel="noopener">Watch the demo video</a>`));
 });
